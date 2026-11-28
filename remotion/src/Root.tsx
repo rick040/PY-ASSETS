@@ -29,6 +29,8 @@ import {DROOG_SIZE, DroogSpot, droogTimeline} from './DroogSpot';
 import {droog} from './droog';
 import {LAAD_SIZE, LaadSpot, laadTimeline} from './LaadSpot';
 import {laden} from './laden';
+import {KLOK_SIZE, KlokSpot, klokTimeline} from './KlokSpot';
+import {klokken} from './klokken';
 import {vraagsets} from './vragen';
 import {
   ARTIS_DUUR,
@@ -246,6 +248,19 @@ export const Root: React.FC = () => (
           fps={60}
           {...LAAD_SIZE[formaat]}
           defaultProps={{laden: s, formaat}}
+        />
+      )),
+    )}
+    {klokken.flatMap((s) =>
+      (['staand', 'liggend'] as const).map((formaat) => (
+        <Composition
+          key={`klok-${formaat}-${s.slug}`}
+          id={`${formaat === 'staand' ? 'Klok' : 'KlokYT'}-${s.slug}`}
+          component={KlokSpot}
+          durationInFrames={klokTimeline().duration}
+          fps={60}
+          {...KLOK_SIZE[formaat]}
+          defaultProps={{klok: s, formaat}}
         />
       )),
     )}

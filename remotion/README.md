@@ -235,3 +235,15 @@ number of charging points or price per kWh, so the video shows neither (no perce
 ```bash
 node scripts/render-locaties.mjs --laad               # to out/laden/ and out/laden-youtube/
 ```
+
+## Day/evening rate spots (KlokSpot, "De klok rond")
+
+`src/KlokSpot.tsx`: an analogue clock runs from three hours before the evening rate starts to two hours after. The sky goes
+from day to night, the sun sinks, the moon comes up, and at the exact hour the price card flips from the day rate to the
+evening rate. Then three facts (`src/Feiten.tsx`, with sun and moon pictograms) and the end screen. 14.5 s, 9:16
+(`Klok-<slug>`) and 16:9 (`KlokYT-<slug>`). `src/klokken.ts` holds the 7 locations whose page gives a cheaper evening or
+night rate; DLL Garage and DLL Parkeerdek are left out (only open in the evening, so no day rate to compare).
+
+```bash
+node scripts/render-locaties.mjs --klok               # to out/klok/ and out/klok-youtube/
+```

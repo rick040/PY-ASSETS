@@ -6,12 +6,12 @@ import {ease, tween, wrap} from './LocatieSpot';
 // Fact cards shared by DroogSpot and LaadSpot: a title block (kicker, "Parking <naam>", city) and three white cards with a
 // pictogram and a text whose [bracketed] parts are bold.
 
-export type FeitIcoon = 'plekken' | 'loop' | 'lift' | 'klok' | 'camera' | 'laden';
+export type FeitIcoon = 'plekken' | 'loop' | 'lift' | 'klok' | 'camera' | 'laden' | 'zon' | 'maan';
 export type Feit = [FeitIcoon, string];
 
 export type FeitenGeo = {titelX: number; titelY: number; titelW: number; titel: number; align: 'center' | 'left'; x: number; y: number; w: number; h: number; gap: number; tekst: number; icoon: number};
 
-const ICOON: Record<Exclude<FeitIcoon, 'klok'>, string> = {
+const ICOON: Record<Exclude<FeitIcoon, 'klok' | 'zon' | 'maan'>, string> = {
   plekken: 'svg/atom/py-atom-symbol-p-garage-outline.svg',
   loop: 'svg/atom/py-atom-figure-walk.svg',
   lift: 'svg/atom/py-atom-picto-lift.svg',
@@ -19,8 +19,27 @@ const ICOON: Record<Exclude<FeitIcoon, 'klok'>, string> = {
   laden: 'svg/atom/py-atom-picto-ev.svg',
 };
 
+/** Sun and moon, drawn so they can be reused in the clock scene. */
+export const Zon: React.FC<{size: number; kleur: string}> = ({size, kleur}) => (
+  <svg width={size} height={size} viewBox="0 0 100 100">
+    <circle cx={50} cy={50} r={22} fill={kleur} />
+    {Array.from({length: 8}, (_, i) => (
+      <line key={i} x1={50} y1={14} x2={50} y2={4} stroke={kleur} strokeWidth={8} strokeLinecap="round" transform={`rotate(${i * 45} 50 50)`} />
+    ))}
+  </svg>
+);
+export const Maan: React.FC<{size: number; kleur: string}> = ({size, kleur}) => (
+  <svg width={size} height={size} viewBox="0 0 100 100">
+    <path d="M62 10 A40 40 0 1 0 90 66 A32 32 0 1 1 62 10 Z" fill={kleur} />
+  </svg>
+);
+
 const Icoon: React.FC<{soort: FeitIcoon; size: number}> = ({soort, size}) =>
-  soort === 'klok' ? (
+  soort === 'zon' ? (
+    <Zon size={size} kleur={colors.blauw} />
+  ) : soort === 'maan' ? (
+    <Maan size={size} kleur={colors.blauw} />
+  ) : soort === 'klok' ? (
     <svg width={size} height={size} viewBox="0 0 100 100">
       <circle cx={50} cy={50} r={42} fill="none" stroke={colors.blauw} strokeWidth={9} />
       <line x1={50} y1={50} x2={50} y2={22} stroke={colors.blauw} strokeWidth={9} strokeLinecap="round" />
