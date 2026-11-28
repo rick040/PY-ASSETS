@@ -247,3 +247,14 @@ night rate; DLL Garage and DLL Parkeerdek are left out (only open in the evening
 ```bash
 node scripts/render-locaties.mjs --klok               # to out/klok/ and out/klok-youtube/
 ```
+
+## Space-counter spots (PlekSpot, "De plekkenteller")
+
+`src/PlekSpot.tsx`: "Hoeveel plekken heeft Parking X?" The bays of a car park seen from above light up one by one (an aqua
+tile with a P: free spaces, never a full car park) while a counter rolls up to the number of spaces; it settles in aqua
+with a pop, plus a line like "Onze grootste garage" only where the page says so. Then three facts and the end screen.
+14.8 s, 9:16 (`Plek-<slug>`) and 16:9 (`PlekYT-<slug>`). `src/plekken.ts` holds the 20 locations with 300 or more spaces.
+
+```bash
+node scripts/render-locaties.mjs --plek               # to out/plekken/ and out/plekken-youtube/
+```

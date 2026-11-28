@@ -23,6 +23,7 @@ parkingyou.nl of gemeten via OpenStreetMap; aantallen locaties geteld op de pagi
 | Droog naar binnen | 21 | `droog` |
 | Stekker erin | 19 | `laden` |
 | De klok rond | 7 | `klok` |
+| De plekkenteller | 20 | `plekken` |
 
 ## Ronde 1, nog te maken
 
@@ -33,7 +34,7 @@ parkingyou.nl of gemeten via OpenStreetMap; aantallen locaties geteld op de pagi
 | 3 | ~~Stekker erin~~ gemaakt | laadpunten | 19 |
 | 4 | ~~De klok rond~~ gemaakt (7: alleen locaties met een goedkoper avond- of nachttarief) | avond- of nachttarief | 7 |
 | 5 | ~~Vraag het maar~~ gemaakt | FAQ op de pagina | 27 |
-| 6 | De plekkenteller | aantal plaatsen | 32 |
+| 6 | ~~De plekkenteller~~ gemaakt (20: alleen 300 plekken of meer) | aantal plaatsen | 20 |
 | 7 | Slagboom gaat vanzelf open (kenteken) | kentekenherkenning | 17 |
 | 8 | Het momentje (koopzondag, kerst, feestdagen) | kalender + tarief | winkellocaties |
 

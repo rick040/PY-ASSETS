@@ -31,6 +31,8 @@ import {LAAD_SIZE, LaadSpot, laadTimeline} from './LaadSpot';
 import {laden} from './laden';
 import {KLOK_SIZE, KlokSpot, klokTimeline} from './KlokSpot';
 import {klokken} from './klokken';
+import {PLEK_SIZE, PlekSpot, plekTimeline} from './PlekSpot';
+import {plekken} from './plekken';
 import {vraagsets} from './vragen';
 import {
   ARTIS_DUUR,
@@ -261,6 +263,19 @@ export const Root: React.FC = () => (
           fps={60}
           {...KLOK_SIZE[formaat]}
           defaultProps={{klok: s, formaat}}
+        />
+      )),
+    )}
+    {plekken.flatMap((s) =>
+      (['staand', 'liggend'] as const).map((formaat) => (
+        <Composition
+          key={`plek-${formaat}-${s.slug}`}
+          id={`${formaat === 'staand' ? 'Plek' : 'PlekYT'}-${s.slug}`}
+          component={PlekSpot}
+          durationInFrames={plekTimeline().duration}
+          fps={60}
+          {...PLEK_SIZE[formaat]}
+          defaultProps={{plek: s, formaat}}
         />
       )),
     )}

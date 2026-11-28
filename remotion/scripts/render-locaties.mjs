@@ -15,6 +15,7 @@
 // node scripts/render-locaties.mjs --droog [slugs]    covered-garage rain spots, 9:16 to out/droog/ and 16:9 to out/droog-youtube/
 // node scripts/render-locaties.mjs --laad [slugs]     EV-charging spots, 9:16 to out/laden/ and 16:9 to out/laden-youtube/
 // node scripts/render-locaties.mjs --klok [slugs]     day/evening rate spots, 9:16 to out/klok/ and 16:9 to out/klok-youtube/
+// node scripts/render-locaties.mjs --plek [slugs]     space-counter spots, 9:16 to out/plekken/ and 16:9 to out/plekken-youtube/
 // node scripts/render-locaties.mjs --rondje [slugs]   search-or-walk split screens, 9:16 to out/rondje/ and 16:9 to out/rondje-youtube/
 // node scripts/render-locaties.mjs --zoek [slugs]     search spots, 9:16 to out/zoek/<slug>.mp4 and 16:9 to out/zoek-youtube/<slug>.mp4
 import {bundle} from '@remotion/bundler';
@@ -42,9 +43,10 @@ const vraag = args.includes('--vraag');
 const droog = args.includes('--droog');
 const laad = args.includes('--laad');
 const klok = args.includes('--klok');
+const plek = args.includes('--plek');
 const wanted = args.filter((a) => !a.startsWith('--'));
-const prefixes = klok ? ['Klok-', 'KlokYT-'] : laad ? ['Laad-', 'LaadYT-'] : droog ? ['Droog-', 'DroogYT-'] : vraag ? ['Vraag-', 'VraagYT-'] : rondje ? ['Rondje-', 'RondjeYT-'] : overstap ? ['Overstap-', 'OverstapYT-'] : rij ? ['Rij-', 'RijYT-'] : strip ? ['Strip-', 'StripYT-'] : vroeg ? ['Vroeg-', 'VroegYT-'] : light ? ['Light-'] : kaart ? ['Kaart-', 'KaartYT-'] : bord ? ['Bord-', 'BordYT-'] : lijst ? ['Lijst-', 'LijstYT-'] : chat ? ['Chat-', 'ChatYT-'] : zoek ? ['Zoek-', 'ZoekYT-'] : [reels ? 'Reel-' : 'Spot-'];
-const dirFor = (p) => ({'Spot-': 'locaties', 'Reel-': 'reels', 'Zoek-': 'zoek', 'ZoekYT-': 'zoek-youtube', 'Chat-': 'chat', 'ChatYT-': 'chat-youtube', 'Lijst-': 'lijstje', 'LijstYT-': 'lijstje-youtube', 'Bord-': 'bordje', 'BordYT-': 'bordje-youtube', 'Kaart-': 'kaartje', 'KaartYT-': 'kaartje-youtube', 'Light-': 'amsterdam-light', 'Vroeg-': 'vroegboeken', 'VroegYT-': 'vroegboeken-youtube', 'Strip-': 'strippenkaart', 'StripYT-': 'strippenkaart-youtube', 'Rij-': 'rijroute', 'RijYT-': 'rijroute-youtube', 'Overstap-': 'overstap', 'OverstapYT-': 'overstap-youtube', 'Rondje-': 'rondje', 'RondjeYT-': 'rondje-youtube', 'Vraag-': 'vraag', 'VraagYT-': 'vraag-youtube', 'Droog-': 'droog', 'DroogYT-': 'droog-youtube', 'Laad-': 'laden', 'LaadYT-': 'laden-youtube', 'Klok-': 'klok', 'KlokYT-': 'klok-youtube'})[p];
+const prefixes = plek ? ['Plek-', 'PlekYT-'] : klok ? ['Klok-', 'KlokYT-'] : laad ? ['Laad-', 'LaadYT-'] : droog ? ['Droog-', 'DroogYT-'] : vraag ? ['Vraag-', 'VraagYT-'] : rondje ? ['Rondje-', 'RondjeYT-'] : overstap ? ['Overstap-', 'OverstapYT-'] : rij ? ['Rij-', 'RijYT-'] : strip ? ['Strip-', 'StripYT-'] : vroeg ? ['Vroeg-', 'VroegYT-'] : light ? ['Light-'] : kaart ? ['Kaart-', 'KaartYT-'] : bord ? ['Bord-', 'BordYT-'] : lijst ? ['Lijst-', 'LijstYT-'] : chat ? ['Chat-', 'ChatYT-'] : zoek ? ['Zoek-', 'ZoekYT-'] : [reels ? 'Reel-' : 'Spot-'];
+const dirFor = (p) => ({'Spot-': 'locaties', 'Reel-': 'reels', 'Zoek-': 'zoek', 'ZoekYT-': 'zoek-youtube', 'Chat-': 'chat', 'ChatYT-': 'chat-youtube', 'Lijst-': 'lijstje', 'LijstYT-': 'lijstje-youtube', 'Bord-': 'bordje', 'BordYT-': 'bordje-youtube', 'Kaart-': 'kaartje', 'KaartYT-': 'kaartje-youtube', 'Light-': 'amsterdam-light', 'Vroeg-': 'vroegboeken', 'VroegYT-': 'vroegboeken-youtube', 'Strip-': 'strippenkaart', 'StripYT-': 'strippenkaart-youtube', 'Rij-': 'rijroute', 'RijYT-': 'rijroute-youtube', 'Overstap-': 'overstap', 'OverstapYT-': 'overstap-youtube', 'Rondje-': 'rondje', 'RondjeYT-': 'rondje-youtube', 'Vraag-': 'vraag', 'VraagYT-': 'vraag-youtube', 'Droog-': 'droog', 'DroogYT-': 'droog-youtube', 'Laad-': 'laden', 'LaadYT-': 'laden-youtube', 'Klok-': 'klok', 'KlokYT-': 'klok-youtube', 'Plek-': 'plekken', 'PlekYT-': 'plekken-youtube'})[p];
 
 let browserExecutable = process.env.BROWSER_EXECUTABLE ?? null;
 if (!browserExecutable && existsSync('/opt/pw-browsers')) {
