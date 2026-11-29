@@ -47,6 +47,8 @@ import {veilig} from './veilig';
 import {PRIJS_SIZE, PrijsSpot, prijsTimeline} from './PrijsSpot';
 import {prijsvragen} from './prijsvragen';
 import {WEER_SIZE, WeerSpot, weerTimeline} from './WeerSpot';
+import {RESERVEER_SIZE, ReserveerSpot, reserveerTimeline} from './ReserveerSpot';
+import {reserveringen} from './reserveringen';
 import {vraagsets} from './vragen';
 import {
   ARTIS_DUUR,
@@ -398,6 +400,19 @@ export const Root: React.FC = () => (
           />
         )),
       ),
+    )}
+    {reserveringen.flatMap((s) =>
+      (['staand', 'liggend'] as const).map((formaat) => (
+        <Composition
+          key={`res-${formaat}-${s.slug}`}
+          id={`${formaat === 'staand' ? 'Res' : 'ResYT'}-${s.slug}`}
+          component={ReserveerSpot}
+          durationInFrames={reserveerTimeline().duration}
+          fps={60}
+          {...RESERVEER_SIZE[formaat]}
+          defaultProps={{res: s, formaat}}
+        />
+      )),
     )}
     <Composition id="Light-1-lichten-aan" component={LichtenAan} durationInFrames={LICHTEN_DUUR} fps={60} {...LIGHT_SIZE} />
     <Composition id="Light-2-een-lichtlijn" component={LichtLijn} durationInFrames={LIJN_DUUR} fps={60} {...LIGHT_SIZE} />

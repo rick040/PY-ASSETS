@@ -32,6 +32,7 @@ parkingyou.nl of gemeten via OpenStreetMap; aantallen locaties geteld op de pagi
 | Veilig geparkeerd (cameratoezicht, openingstijden) | 12 | `veilig` |
 | Raad de prijs (quiz) | 31 | `raad-de-prijs` |
 | Het weerbericht (vorst en hitte; regen = Droog naar binnen) | 21 x 2 | `weerbericht` |
+| Reserveren in 3 tikken (per locatie) | 13 | `reserveren` |
 
 ## Ronde 1, nog te maken
 
@@ -60,6 +61,14 @@ parkingyou.nl of gemeten via OpenStreetMap; aantallen locaties geteld op de pagi
 | 18 | ~~Het weerbericht~~ gemaakt (vorst en hitte, 21 x 2; regen = Droog naar binnen) | Uitbreiding van Droog naar binnen: drie varianten (regen, vorst met ruiten krabben, hitte met een koele auto). Inzetten met een weertrigger. | overdekte garage | 21 |
 | 19 | Uitgaansagenda | Het kaartje met een datum: "Za 14 dec, concert in De Doelen? Parkeer bij Hofplein." Alleen in de dagen ervoor inzetten. | lijst met evenementen per plek (input nodig) | 20 plekken |
 | 20 | Wat parkeerders zeggen | Een echte recensie in beeld met sterren en de locatie, daarna de feiten en de CTA. Recensies doen het meestal sterk in advertenties. | echte recensies, bijvoorbeeld Google (input nodig) | per locatie met recensies |
+
+## Ronde 3
+
+| # | Serie | Zo werkt het | Data | Locaties |
+|---|---|---|---|---|
+| 21 | ~~Reserveren in 3 tikken~~ gemaakt (13) | De telefoon uit de Light-video per boekbare locatie: datum kiezen, prijs zonder reservering doorgestreept naast de prijs met reservering, plek bevestigd. | tarief met en zonder reservering, kentekenherkenning | 13 boekbaar (zonder DLL) |
+
+Nog open (input nodig): #19 Uitgaansagenda (lijst met evenementen per plek), #20 Wat parkeerders zeggen (echte recensies), #8 Het momentje koopzondag (data koopzondagen).
 
 ## Spelregels voor alle series
 

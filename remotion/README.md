@@ -358,3 +358,16 @@ stands in the shade. Then "Geen ruiten krabben" / "Je auto uit de zon", three fa
 node scripts/render-locaties.mjs --weer                     # to out/weerbericht/ and out/weerbericht-youtube/
 node scripts/render-locaties.mjs --weer hofplein-vorst      # one version
 ```
+
+## Booking spots (ReserveerSpot, "Reserveren in 3 tikken")
+
+`src/ReserveerSpot.tsx`: the phone from the Light video "Reserveren in 3 tikken", now per bookable location. Tap 1: a date
+in a calendar without a month name (so it does not date). Tap 2: the price card with the rate without booking struck
+through and the rate with booking, then "Reserveer". Tap 3: "Plek bevestigd" and the reservation card ("Je kenteken is je
+ticket" only where the page says you drive in on your plate). Screens switch with opacity only. Then three facts and the
+end screen. 14 s, 9:16 (`Res-<slug>`) and 16:9 (`ResYT-<slug>`). `src/reserveringen.ts` holds the 13 bookable locations
+(DLL garage and deck left out: closed on weekdays during office hours).
+
+```bash
+node scripts/render-locaties.mjs --res                # to out/reserveren/ and out/reserveren-youtube/
+```
