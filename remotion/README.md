@@ -331,3 +331,16 @@ facts and the shared end screen. 14.2 s, 9:16 (`Veilig-<slug>`) and 16:9 (`Veili
 ```bash
 node scripts/render-locaties.mjs --veilig             # to out/veilig/ and out/veilig-youtube/
 ```
+
+## Price quiz spots (PrijsSpot, "Raad de prijs")
+
+`src/PrijsSpot.tsx`: a quiz for Instagram. "Wat kost een dag parkeren <waar>?" Three answers (A, B, C) slide in, a timer
+bar runs out ("Wat denk jij? 3, 2, 1"), then the right answer turns aqua with a check and the page's label and the wrong
+ones are struck through (solid muted colour, no opacity, to avoid Chrome banding). Then three facts and the shared end
+screen. 14.2 s, 9:16 (`Prijs-<slug>`) and 16:9 (`PrijsYT-<slug>`). `src/prijsvragen.ts` holds 31 locations; the right
+answer is the page price (with booking where the page has one), the two wrong answers are made up and always higher.
+Left out: DLL garage and deck (closed on weekdays during office hours) and Houthavenkade (no day rate).
+
+```bash
+node scripts/render-locaties.mjs --prijs              # to out/raad-de-prijs/ and out/raad-de-prijs-youtube/
+```

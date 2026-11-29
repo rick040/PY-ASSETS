@@ -30,6 +30,7 @@ parkingyou.nl of gemeten via OpenStreetMap; aantallen locaties geteld op de pagi
 | De passrekening (ParkingPass 10 en 25 strippen) | 21 (11 x 25, 10 x 10) | `passrekening` |
 | Zonder trappen (lift, rolstoeltoegang) | 17 | `zonder-trappen` |
 | Veilig geparkeerd (cameratoezicht, openingstijden) | 12 | `veilig` |
+| Raad de prijs (quiz) | 31 | `raad-de-prijs` |
 
 ## Ronde 1, nog te maken
 
@@ -52,7 +53,7 @@ parkingyou.nl of gemeten via OpenStreetMap; aantallen locaties geteld op de pagi
 | 12 | ~~Parkeer en stap over~~ gemaakt (6, zie Ronde 1-tabel `overstap`) | Auto rijdt de garage in, stippellijn naar het station of de metro met looptijd, dan een trein of metro die vertrekt. "Zonder file de stad in." | station, metro of P+R op de pagina, looptijd uit pagina of OSM | 10 |
 | 13 | ~~Zonder trappen~~ gemaakt (17: locaties met lift; 12 ook met rolstoeltoegang) | Pictogrammen klikken één voor één aan: rolstoeltoegang, lift, gehandicaptenplekken. Voor wie slecht ter been is, of voor mantelzorgers. | faciliteiten | 21 (lift: 17) |
 | 14 | ~~Veilig geparkeerd~~ gemaakt (12) | Nachtscène, het camerabord uit de bibliotheek zwenkt, "Cameratoezicht" en de openingstijden komen in beeld. | cameratoezicht | 12 |
-| 15 | Raad de prijs | Quizvorm voor Instagram: "Wat kost een dag parkeren naast Artis?" Drie antwoorden, het goede licht op (€17,50 met Artis-dagkaart). Lokt reacties uit. | tarieven | 34 |
+| 15 | ~~Raad de prijs~~ gemaakt (31) | Quizvorm voor Instagram: "Wat kost een dag parkeren naast Artis?" Drie antwoorden, het goede licht op (€17,50 met Artis-dagkaart). Lokt reacties uit. | tarieven | 34 |
 | 16 | Rondje zoeken per locatie | De split-screen uit de Light-campagne als bulkversie: links een auto die rondjes rijdt, rechts iemand die vanaf onze parking naar een bekende plek loopt (route uit Het kaartje). | kaartjes-data | 20+ |
 | 17 | Zo rijd je erin | Echte kaart, de autoroute van de laatste kilometer naar de inrit wordt getekend (OpenStreetMap, autoprofiel), met de straatnaam van de inrit. Neemt de spanning weg van "waar moet ik naar binnen?". | adres, inrit op de pagina | 34 (inrit benoemd: 8) |
 | 18 | Het weerbericht | Uitbreiding van Droog naar binnen: drie varianten (regen, vorst met ruiten krabben, hitte met een koele auto). Inzetten met een weertrigger. | overdekte garage | 21 |
