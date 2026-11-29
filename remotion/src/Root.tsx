@@ -37,6 +37,8 @@ import {SLAGBOOM_SIZE, SlagboomSpot, slagboomTimeline} from './SlagboomSpot';
 import {slagbomen} from './slagbomen';
 import {MOMENT_SIZE, MomentSpot, momentTimeline} from './MomentSpot';
 import {momentjes} from './momentjes';
+import {MAAND_SIZE, MaandSpot, maandTimeline} from './MaandSpot';
+import {maanden} from './maandrekeningen';
 import {vraagsets} from './vragen';
 import {
   ARTIS_DUUR,
@@ -306,6 +308,19 @@ export const Root: React.FC = () => (
           fps={60}
           {...MOMENT_SIZE[formaat]}
           defaultProps={{momentje: s, formaat}}
+        />
+      )),
+    )}
+    {maanden.flatMap((s) =>
+      (['staand', 'liggend'] as const).map((formaat) => (
+        <Composition
+          key={`maand-${formaat}-${s.slug}`}
+          id={`${formaat === 'staand' ? 'Maand' : 'MaandYT'}-${s.slug}`}
+          component={MaandSpot}
+          durationInFrames={maandTimeline().duration}
+          fps={60}
+          {...MAAND_SIZE[formaat]}
+          defaultProps={{maand: s, formaat}}
         />
       )),
     )}

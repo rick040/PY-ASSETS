@@ -282,3 +282,15 @@ opening hours: they are not on the pages.
 ```bash
 node scripts/render-locaties.mjs --moment             # to out/momentje/ and out/momentje-youtube/
 ```
+
+## Subscription spots (MaandSpot, "De maandrekening")
+
+`src/MaandSpot.tsx`: "Elke werkdag hier?" A month calendar (31 days starting on a Saturday, so 21 working days) fills its
+working days with a day ticket each while the total runs up; the subscription card slides in, the total is struck through
+and a badge says how much it saves per month. Then three facts and an end screen "Vraag een abonnement aan". 15.8 s, 9:16
+(`Maand-<slug>`) and 16:9 (`MaandYT-<slug>`). `src/maandrekeningen.ts` holds the 23 locations where the subscription
+(Office/kantoor, else 24/7) is cheaper than 21 regular day rates.
+
+```bash
+node scripts/render-locaties.mjs --maand              # to out/maandrekening/ and out/maandrekening-youtube/
+```

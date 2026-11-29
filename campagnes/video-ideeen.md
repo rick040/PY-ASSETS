@@ -26,6 +26,7 @@ parkingyou.nl of gemeten via OpenStreetMap; aantallen locaties geteld op de pagi
 | De plekkenteller | 20 | `plekken` |
 | Slagboom gaat vanzelf open | 15 | `slagboom` |
 | Het momentje (december, cadeaus kopen) | 12 | `momentje` |
+| De maandrekening | 23 | `maandrekening` |
 
 ## Ronde 1, nog te maken
 
@@ -44,7 +45,7 @@ parkingyou.nl of gemeten via OpenStreetMap; aantallen locaties geteld op de pagi
 
 | # | Serie | Zo werkt het | Data | Locaties |
 |---|---|---|---|---|
-| 11 | De maandrekening | Een maandkalender vult zich met werkdagen; de losse dagkaarten tellen op tegen het abonnement per maand. "Elke dag hier? Dan is dit goedkoper." | abonnementen (24/7, Office, Winkel, Bewoner) en dagtarief | 26 |
+| 11 | ~~De maandrekening~~ gemaakt (23) | Een maandkalender vult zich met werkdagen; de losse dagkaarten tellen op tegen het abonnement per maand. "Elke dag hier? Dan is dit goedkoper." | abonnementen (24/7, Office, Winkel, Bewoner) en dagtarief | 26 |
 | 12 | Parkeer en stap over | Auto rijdt de garage in, stippellijn naar het station of de metro met looptijd, dan een trein of metro die vertrekt. "Zonder file de stad in." | station, metro of P+R op de pagina, looptijd uit pagina of OSM | 10 |
 | 13 | Zonder trappen | Pictogrammen klikken één voor één aan: rolstoeltoegang, lift, gehandicaptenplekken. Voor wie slecht ter been is, of voor mantelzorgers. | faciliteiten | 21 (lift: 17) |
 | 14 | Veilig geparkeerd | Nachtscène, het camerabord uit de bibliotheek zwenkt, "Cameratoezicht" en de openingstijden komen in beeld. | cameratoezicht | 12 |
