@@ -23,7 +23,7 @@ type Geo = {
   auto: {x: number; y0: number; w0: number; y1: number; w1: number};
   /** Barrier: post x, foot y, arm height, arm length. */
   boom: {x: number; voet: number; hoogte: number; lengte: number};
-  camera: {x: number; y: number};
+  camera: {x: number; y: number; s: number};
   feiten: FeitenGeo;
 };
 
@@ -35,7 +35,7 @@ const GEO: Record<ZoekFormaat, Geo> = {
     horizon: 1000,
     auto: {x: 570, y0: 1010, w0: 100, y1: 1430, w1: 500},
     boom: {x: 230, voet: 1500, hoogte: 250, lengte: 640},
-    camera: {x: 930, y: 1040},
+    camera: {x: 1040, y: 1120, s: 0.7},
     feiten: {titelX: 70, titelY: 330, titelW: 940, titel: 96, align: 'center', x: 70, y: 820, w: 940, h: 190, gap: 34, tekst: 54, icoon: 120},
   },
   liggend: {
@@ -45,7 +45,7 @@ const GEO: Record<ZoekFormaat, Geo> = {
     horizon: 560,
     auto: {x: 1005, y0: 570, w0: 70, y1: 890, w1: 380},
     boom: {x: 740, voet: 950, hoogte: 190, lengte: 520},
-    camera: {x: 1500, y: 560},
+    camera: {x: 1420, y: 640, s: 0.75},
     feiten: {titelX: 100, titelY: 330, titelW: 700, titel: 96, align: 'left', x: 860, y: 240, w: 960, h: 170, gap: 30, tekst: 50, icoon: 110},
   },
 };
@@ -53,6 +53,34 @@ const GEO: Record<ZoekFormaat, Geo> = {
 const T = {nadert: [40, 200], scan: [205, 265], herkend: 265, open: [280, 330], weg: [340, 430], feiten: 500, cta: 700, duration: 870};
 export const slagboomTimeline = () => T;
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+
+/** Number-plate camera in side view on a slim pole: white housing with a sun visor, dark bezel and lens (aqua while it
+ * scans), a status light and a bracket. Faces left, tilted down towards the car. Returns nothing but draws at `x, y`
+ * (the bracket on top of the pole); the lens position comes from `lens()`. */
+const KANTEL = -12;
+const LENS = {x: -214, y: 0};
+export const lens = (x: number, y: number, s: number) => {
+  const r = (KANTEL * Math.PI) / 180;
+  return [x + s * (LENS.x * Math.cos(r) - LENS.y * Math.sin(r)), y + s * (LENS.x * Math.sin(r) + LENS.y * Math.cos(r))];
+};
+const Camera: React.FC<{x: number; y: number; s: number; voet: number; scant: boolean; frame: number}> = ({x, y, s, voet, scant, frame}) => (
+  <g>
+    <rect x={x - 9 * s} y={y} width={18 * s} height={voet - y} rx={4} fill="#2A4290" />
+    <rect x={x - 26 * s} y={voet - 10 * s} width={52 * s} height={10 * s} rx={3} fill="#2A4290" />
+    <g transform={`translate(${x} ${y}) scale(${s}) rotate(${KANTEL})`}>
+      <rect x={-40} y={-9} width={44} height={18} rx={6} fill="#2A4290" />
+      <circle cx={-40} cy={0} r={13} fill="#2A4290" />
+      <rect x={-210} y={-34} width={172} height={68} rx={20} fill={colors.wit} />
+      <rect x={-238} y={-48} width={204} height={20} rx={10} fill="#C9D6EE" />
+      <rect x={-226} y={-30} width={30} height={60} rx={12} fill={colors.blauw} />
+      <circle cx={LENS.x} cy={LENS.y} r={21} fill="#0F1D45" />
+      <circle cx={LENS.x} cy={LENS.y} r={11} fill={scant ? colors.aqua : '#3A519A'} />
+      <circle cx={LENS.x - 5} cy={LENS.y - 6} r={4} fill={colors.wit} opacity={0.8} />
+      <rect x={-180} y={8} width={90} height={6} rx={3} fill="#C9D6EE" />
+      <circle cx={-62} cy={16} r={6} fill={scant || Math.floor(frame / 30) % 2 === 0 ? colors.aqua : '#6C7FB5'} />
+    </g>
+  </g>
+);
 
 export const SlagboomSpot: React.FC<{slagboom: Slagboom; formaat?: ZoekFormaat}> = ({slagboom: d, formaat = 'staand'}) => {
   const frame = useCurrentFrame();
@@ -93,6 +121,7 @@ export const SlagboomSpot: React.FC<{slagboom: Slagboom; formaat?: ZoekFormaat}>
   const B = g.boom;
   const armY = B.voet - B.hoogte;
   const C = g.camera;
+  const [lx, ly] = lens(C.x, C.y, C.s);
   const direct = d.soort === 'direct';
 
   return (
@@ -105,11 +134,9 @@ export const SlagboomSpot: React.FC<{slagboom: Slagboom; formaat?: ZoekFormaat}>
           <line key={s} x1={g.auto.x + s * 40} y1={g.horizon} x2={g.auto.x + s * W * 0.75} y2={H} stroke={colors.wit} strokeWidth={6} opacity={0.35} />
         ))}
         <line x1={g.auto.x} y1={g.horizon} x2={g.auto.x} y2={H} stroke={colors.aqua} strokeWidth={8} strokeDasharray="40 34" opacity={0.6} />
-        {/* Camera on a pole */}
-        <rect x={C.x - 8} y={C.y} width={16} height={B.voet - C.y} fill="#2A4290" />
-        <rect x={C.x - 70} y={C.y - 46} width={110} height={60} rx={14} fill={colors.wit} />
-        <circle cx={C.x - 72} cy={C.y - 16} r={18} fill={colors.blauw} />
-        <circle cx={C.x - 72} cy={C.y - 16} r={8} fill={scan > 0 ? colors.aqua : '#6C7FB5'} />
+      </svg>
+      <svg width={W} height={H} style={{position: 'absolute', left: 0, top: 0}}>
+        <Camera x={C.x} y={C.y} s={C.s} voet={B.voet} scant={scan > 0} frame={frame} />
       </svg>
 
       {/* Car and plate */}
@@ -128,8 +155,8 @@ export const SlagboomSpot: React.FC<{slagboom: Slagboom; formaat?: ZoekFormaat}>
       {/* Scan beam from the camera to the plate, with a sweeping line */}
       {scan > 0 ? (
         <svg width={W} height={H} style={{position: 'absolute', left: 0, top: 0, opacity: scan}}>
-          <polygon points={`${C.x - 72},${C.y - 16} ${px},${py} ${px},${py + ph}`} fill={colors.aqua} opacity={0.25} />
-          <polygon points={`${C.x - 72},${C.y - 16} ${px + pw},${py} ${px + pw},${py + ph}`} fill={colors.aqua} opacity={0.25} />
+          <polygon points={`${lx},${ly} ${px},${py} ${px},${py + ph}`} fill={colors.aqua} opacity={0.25} />
+          <polygon points={`${lx},${ly} ${px + pw},${py} ${px + pw},${py + ph}`} fill={colors.aqua} opacity={0.25} />
           <rect x={px - 6} y={py - 6} width={pw + 12} height={ph + 12} rx={8} fill="none" stroke={colors.aqua} strokeWidth={5} />
           <line x1={px + pw * lijn} y1={py - 10} x2={px + pw * lijn} y2={py + ph + 10} stroke={colors.aqua} strokeWidth={6} />
         </svg>
