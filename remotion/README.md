@@ -319,3 +319,15 @@ mentions a lift; pictogram paths are inlined in `src/pictoPaden.ts`.
 ```bash
 node scripts/render-locaties.mjs --trap               # to out/zonder-trappen/ and out/zonder-trappen-youtube/
 ```
+
+## Camera-supervision spots (VeiligSpot, "Veilig geparkeerd")
+
+`src/VeiligSpot.tsx`: "Met een gerust hart parkeren? Ook als het donker is." A night scene in one SVG (stars, moon, the
+garage front, two parked cars under a street lamp) with a camera on a pole that sweeps its view cone across the cars; the
+round camera sign (inlined from `py-atom-sign-camera.svg`) pops on the pole and an opening-hours card comes in. Then three
+facts and the shared end screen. 14.2 s, 9:16 (`Veilig-<slug>`) and 16:9 (`VeiligYT-<slug>`). `src/veilig.ts` holds the
+12 locations with "Cameratoezicht" and their opening hours as the page states them.
+
+```bash
+node scripts/render-locaties.mjs --veilig             # to out/veilig/ and out/veilig-youtube/
+```

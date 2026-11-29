@@ -42,6 +42,8 @@ import {maanden} from './maandrekeningen';
 import {PASS_SIZE, PassSpot, passTimeline, passen} from './PassSpot';
 import {TRAP_SIZE, TrapSpot, trapTimeline} from './TrapSpot';
 import {trappen} from './trappen';
+import {VEILIG_SIZE, VeiligSpot, veiligTimeline} from './VeiligSpot';
+import {veilig} from './veilig';
 import {vraagsets} from './vragen';
 import {
   ARTIS_DUUR,
@@ -350,6 +352,19 @@ export const Root: React.FC = () => (
           fps={60}
           {...TRAP_SIZE[formaat]}
           defaultProps={{trap: s, formaat}}
+        />
+      )),
+    )}
+    {veilig.flatMap((s) =>
+      (['staand', 'liggend'] as const).map((formaat) => (
+        <Composition
+          key={`veilig-${formaat}-${s.slug}`}
+          id={`${formaat === 'staand' ? 'Veilig' : 'VeiligYT'}-${s.slug}`}
+          component={VeiligSpot}
+          durationInFrames={veiligTimeline().duration}
+          fps={60}
+          {...VEILIG_SIZE[formaat]}
+          defaultProps={{veilig: s, formaat}}
         />
       )),
     )}
