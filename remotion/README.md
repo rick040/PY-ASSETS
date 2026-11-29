@@ -371,3 +371,15 @@ end screen. 14 s, 9:16 (`Res-<slug>`) and 16:9 (`ResYT-<slug>`). `src/reserverin
 ```bash
 node scripts/render-locaties.mjs --res                # to out/reserveren/ and out/reserveren-youtube/
 ```
+
+## Cinema spots (FilmSpot, "Filmavond")
+
+`src/FilmSpot.tsx`: "Filmavond? Parkeer naast Pathé ...". A cinema hall in one SVG (screen, curtains, projector beam,
+rows of seats, a popcorn bucket with popping kernels). The screen runs a film-leader countdown 3-2-1, flashes and shows
+the parking rate for Pathé visitors ("kaart afwaarderen bij de balie" where the page says so). Then "€X voor je film",
+three facts and the shared end screen. 14.2 s, 9:16 (`Film-<slug>`) and 16:9 (`FilmYT-<slug>`). `src/filmavonden.ts`
+holds the 4 locations with a Pathé rate (Ypenburg, Schiedam, Lentse plas, Pathé Ede). Pathé as text only.
+
+```bash
+node scripts/render-locaties.mjs --film               # to out/filmavond/ and out/filmavond-youtube/
+```

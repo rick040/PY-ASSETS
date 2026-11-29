@@ -49,6 +49,8 @@ import {prijsvragen} from './prijsvragen';
 import {WEER_SIZE, WeerSpot, weerTimeline} from './WeerSpot';
 import {RESERVEER_SIZE, ReserveerSpot, reserveerTimeline} from './ReserveerSpot';
 import {reserveringen} from './reserveringen';
+import {FILM_SIZE, FilmSpot, filmTimeline} from './FilmSpot';
+import {filmavonden} from './filmavonden';
 import {vraagsets} from './vragen';
 import {
   ARTIS_DUUR,
@@ -411,6 +413,19 @@ export const Root: React.FC = () => (
           fps={60}
           {...RESERVEER_SIZE[formaat]}
           defaultProps={{res: s, formaat}}
+        />
+      )),
+    )}
+    {filmavonden.flatMap((s) =>
+      (['staand', 'liggend'] as const).map((formaat) => (
+        <Composition
+          key={`film-${formaat}-${s.slug}`}
+          id={`${formaat === 'staand' ? 'Film' : 'FilmYT'}-${s.slug}`}
+          component={FilmSpot}
+          durationInFrames={filmTimeline().duration}
+          fps={60}
+          {...FILM_SIZE[formaat]}
+          defaultProps={{film: s, formaat}}
         />
       )),
     )}
