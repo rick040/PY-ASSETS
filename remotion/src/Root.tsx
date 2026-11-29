@@ -39,6 +39,7 @@ import {MOMENT_SIZE, MomentSpot, momentTimeline} from './MomentSpot';
 import {momentjes} from './momentjes';
 import {MAAND_SIZE, MaandSpot, maandTimeline} from './MaandSpot';
 import {maanden} from './maandrekeningen';
+import {PASS_SIZE, PassSpot, passTimeline, passen} from './PassSpot';
 import {vraagsets} from './vragen';
 import {
   ARTIS_DUUR,
@@ -321,6 +322,19 @@ export const Root: React.FC = () => (
           fps={60}
           {...MAAND_SIZE[formaat]}
           defaultProps={{maand: s, formaat}}
+        />
+      )),
+    )}
+    {passen(strippenkaarten).flatMap((s) =>
+      (['staand', 'liggend'] as const).map((formaat) => (
+        <Composition
+          key={`pass-${formaat}-${s.strip.slug}-${s.strippen}`}
+          id={`${formaat === 'staand' ? 'Pass' : 'PassYT'}-${s.strip.slug}-${s.strippen}`}
+          component={PassSpot}
+          durationInFrames={passTimeline().duration}
+          fps={60}
+          {...PASS_SIZE[formaat]}
+          defaultProps={{pass: s, formaat}}
         />
       )),
     )}

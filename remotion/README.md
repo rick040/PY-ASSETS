@@ -294,3 +294,16 @@ and a badge says how much it saves per month. Then three facts and an end screen
 ```bash
 node scripts/render-locaties.mjs --maand              # to out/maandrekening/ and out/maandrekening-youtube/
 ```
+
+## ParkingPass sums (PassSpot, "De passrekening")
+
+`src/PassSpot.tsx`: "10 (or 25) dagen hier parkeren?" A card with 10 or 25 day slots fills with a loose day ticket each
+while the total runs up; the ParkingPass card (10 or 25 strips, one strip = one day, with the price per day) slides in,
+the total is struck through and a badge says how much it saves over those days. Then three facts and the end screen
+"Bestel je ParkingPass". Same timing as MaandSpot. 9:16 (`Pass-<slug>-10|25`) and 16:9 (`PassYT-<slug>-10|25`). Prices
+come from `src/strippenkaarten.ts`; a 10-strip version is only made where 10 strips beat 10 day tickets (not Evoluon).
+
+```bash
+node scripts/render-locaties.mjs --pass               # to out/passrekening/ and out/passrekening-youtube/
+node scripts/render-locaties.mjs --pass plantage-10   # one version
+```

@@ -27,6 +27,7 @@ parkingyou.nl of gemeten via OpenStreetMap; aantallen locaties geteld op de pagi
 | Slagboom gaat vanzelf open | 15 | `slagboom` |
 | Het momentje (december, cadeaus kopen) | 12 | `momentje` |
 | De maandrekening | 23 | `maandrekening` |
+| De passrekening (ParkingPass 10 en 25 strippen) | 21 (11 x 25, 10 x 10) | `passrekening` |
 
 ## Ronde 1, nog te maken
 
