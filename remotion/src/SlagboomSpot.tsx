@@ -124,6 +124,23 @@ export const SlagboomSpot: React.FC<{slagboom: Slagboom; formaat?: ZoekFormaat}>
   const [lx, ly] = lens(C.x, C.y, C.s);
   const direct = d.soort === 'direct';
 
+  // Car and plate. A dark backing inside the outline fills the pictogram's cut-outs (windscreen, grille, headlights), so
+  // nothing shows through. Once it drives off it is drawn in front of the barrier.
+  const voorBoom = frame >= T.weg[0];
+  const auto =
+    frame >= T.nadert[0] - 1 ? (
+      <>
+        <svg width={autoW} height={autoH} viewBox={`0 0 ${AUTO_VB.w} ${AUTO_VB.h}`} style={{position: 'absolute', left: g.auto.x - autoW / 2, top: autoY - autoH}}>
+          <polygon points="6.4,0.8 21.6,0.8 24.3,5.9 26.5,9 26.6,16.4 1.4,16.4 1.5,9 3.7,5.9" fill="#0F1D45" />
+          <path d={AUTO_PAD} fill={colors.wit} />
+        </svg>
+        <div style={{position: 'absolute', left: px, top: py, width: pw, height: ph, borderRadius: ph * 0.15, background: '#F5C400', border: `${Math.max(1, ph * 0.06)}px solid #0F1D45`, boxSizing: 'border-box', overflow: 'hidden', display: 'flex', alignItems: 'center'}}>
+          <div style={{width: ph * 0.42, height: '100%', background: '#1F4AA8'}} />
+          <div style={{flex: 1, textAlign: 'center', color: '#0F1D45', fontSize: ph * 0.62, fontWeight: 700, letterSpacing: ph * 0.02}}>PY-123-K</div>
+        </div>
+      </>
+    ) : null;
+
   return (
     <AbsoluteFill style={{background: colors.blauw, fontFamily: font, overflow: 'hidden'}}>
       <Fonts />
@@ -139,18 +156,7 @@ export const SlagboomSpot: React.FC<{slagboom: Slagboom; formaat?: ZoekFormaat}>
         <Camera x={C.x} y={C.y} s={C.s} voet={B.voet} scant={scan > 0} frame={frame} />
       </svg>
 
-      {/* Car and plate */}
-      {frame >= T.nadert[0] - 1 ? (
-        <>
-          <svg width={autoW} height={autoH} viewBox={`0 0 ${AUTO_VB.w} ${AUTO_VB.h}`} style={{position: 'absolute', left: g.auto.x - autoW / 2, top: autoY - autoH}}>
-            <path d={AUTO_PAD} fill={colors.wit} />
-          </svg>
-          <div style={{position: 'absolute', left: px, top: py, width: pw, height: ph, borderRadius: ph * 0.15, background: '#F5C400', border: `${Math.max(1, ph * 0.06)}px solid #0F1D45`, boxSizing: 'border-box', overflow: 'hidden', display: 'flex', alignItems: 'center'}}>
-            <div style={{width: ph * 0.42, height: '100%', background: '#1F4AA8'}} />
-            <div style={{flex: 1, textAlign: 'center', color: '#0F1D45', fontSize: ph * 0.62, fontWeight: 700, letterSpacing: ph * 0.02}}>PY-123-K</div>
-          </div>
-        </>
-      ) : null}
+      {voorBoom ? null : auto}
 
       {/* Scan beam from the camera to the plate, with a sweeping line */}
       {scan > 0 ? (
@@ -173,6 +179,8 @@ export const SlagboomSpot: React.FC<{slagboom: Slagboom; formaat?: ZoekFormaat}>
         <rect x={B.x - 10} y={armY - 40} width={80} height={B.hoogte + 40} rx={14} fill={colors.wit} />
         <circle cx={B.x + 30} cy={armY + 20} r={16} fill={colors.blauw} />
       </svg>
+
+      {voorBoom ? auto : null}
 
       {/* "Kenteken herkend" */}
       {herkend > 0 ? (
