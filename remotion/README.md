@@ -307,3 +307,15 @@ come from `src/strippenkaarten.ts`; a 10-strip version is only made where 10 str
 node scripts/render-locaties.mjs --pass               # to out/passrekening/ and out/passrekening-youtube/
 node scripts/render-locaties.mjs --pass plantage-10   # one version
 ```
+
+## No-stairs spots (TrapSpot, "Zonder trappen")
+
+`src/TrapSpot.tsx`: "Slecht ter been?" A cross-section of the garage in one SVG: the car on the parking level, a
+crossed-out stairs badge, and a figure (wheelchair pictogram where the page lists wheelchair access, otherwise the walking
+figure) that goes into the lift, rides up one floor and leaves through a doorway. Then three facts and the shared end
+screen. 14.2 s, 9:16 (`Trap-<slug>`) and 16:9 (`TrapYT-<slug>`). `src/trappen.ts` holds the 17 locations whose page
+mentions a lift; pictogram paths are inlined in `src/pictoPaden.ts`.
+
+```bash
+node scripts/render-locaties.mjs --trap               # to out/zonder-trappen/ and out/zonder-trappen-youtube/
+```

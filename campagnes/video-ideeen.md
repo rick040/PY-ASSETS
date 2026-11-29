@@ -28,6 +28,7 @@ parkingyou.nl of gemeten via OpenStreetMap; aantallen locaties geteld op de pagi
 | Het momentje (december, cadeaus kopen) | 12 | `momentje` |
 | De maandrekening | 23 | `maandrekening` |
 | De passrekening (ParkingPass 10 en 25 strippen) | 21 (11 x 25, 10 x 10) | `passrekening` |
+| Zonder trappen (lift, rolstoeltoegang) | 17 | `zonder-trappen` |
 
 ## Ronde 1, nog te maken
 
@@ -47,8 +48,8 @@ parkingyou.nl of gemeten via OpenStreetMap; aantallen locaties geteld op de pagi
 | # | Serie | Zo werkt het | Data | Locaties |
 |---|---|---|---|---|
 | 11 | ~~De maandrekening~~ gemaakt (23) | Een maandkalender vult zich met werkdagen; de losse dagkaarten tellen op tegen het abonnement per maand. "Elke dag hier? Dan is dit goedkoper." | abonnementen (24/7, Office, Winkel, Bewoner) en dagtarief | 26 |
-| 12 | Parkeer en stap over | Auto rijdt de garage in, stippellijn naar het station of de metro met looptijd, dan een trein of metro die vertrekt. "Zonder file de stad in." | station, metro of P+R op de pagina, looptijd uit pagina of OSM | 10 |
-| 13 | Zonder trappen | Pictogrammen klikken één voor één aan: rolstoeltoegang, lift, gehandicaptenplekken. Voor wie slecht ter been is, of voor mantelzorgers. | faciliteiten | 21 (lift: 17) |
+| 12 | ~~Parkeer en stap over~~ gemaakt (6, zie Ronde 1-tabel `overstap`) | Auto rijdt de garage in, stippellijn naar het station of de metro met looptijd, dan een trein of metro die vertrekt. "Zonder file de stad in." | station, metro of P+R op de pagina, looptijd uit pagina of OSM | 10 |
+| 13 | ~~Zonder trappen~~ gemaakt (17: locaties met lift; 12 ook met rolstoeltoegang) | Pictogrammen klikken één voor één aan: rolstoeltoegang, lift, gehandicaptenplekken. Voor wie slecht ter been is, of voor mantelzorgers. | faciliteiten | 21 (lift: 17) |
 | 14 | Veilig geparkeerd | Nachtscène, het camerabord uit de bibliotheek zwenkt, "Cameratoezicht" en de openingstijden komen in beeld. | cameratoezicht | 12 |
 | 15 | Raad de prijs | Quizvorm voor Instagram: "Wat kost een dag parkeren naast Artis?" Drie antwoorden, het goede licht op (€17,50 met Artis-dagkaart). Lokt reacties uit. | tarieven | 34 |
 | 16 | Rondje zoeken per locatie | De split-screen uit de Light-campagne als bulkversie: links een auto die rondjes rijdt, rechts iemand die vanaf onze parking naar een bekende plek loopt (route uit Het kaartje). | kaartjes-data | 20+ |

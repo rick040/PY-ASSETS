@@ -6,7 +6,7 @@ import {ease, tween, wrap} from './LocatieSpot';
 // Fact cards shared by DroogSpot and LaadSpot: a title block (kicker, "Parking <naam>", city) and three white cards with a
 // pictogram and a text whose [bracketed] parts are bold.
 
-export type FeitIcoon = 'plekken' | 'loop' | 'lift' | 'klok' | 'camera' | 'laden' | 'zon' | 'maan' | '1' | '2' | '3';
+export type FeitIcoon = 'plekken' | 'loop' | 'lift' | 'rolstoel' | 'klok' | 'camera' | 'laden' | 'zon' | 'maan' | '1' | '2' | '3';
 export type Feit = [FeitIcoon, string];
 
 export type FeitenGeo = {titelX: number; titelY: number; titelW: number; titel: number; align: 'center' | 'left'; x: number; y: number; w: number; h: number; gap: number; tekst: number; icoon: number};
@@ -15,6 +15,7 @@ const ICOON: Record<Exclude<FeitIcoon, 'klok' | 'zon' | 'maan' | '1' | '2' | '3'
   plekken: 'svg/atom/py-atom-symbol-p-garage-outline.svg',
   loop: 'svg/atom/py-atom-figure-walk.svg',
   lift: 'svg/atom/py-atom-picto-lift.svg',
+  rolstoel: 'svg/atom/py-atom-picto-accessible.svg',
   camera: 'svg/atom/py-atom-sign-camera.svg',
   laden: 'svg/atom/py-atom-picto-ev.svg',
 };

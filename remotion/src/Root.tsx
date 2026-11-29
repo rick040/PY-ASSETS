@@ -40,6 +40,8 @@ import {momentjes} from './momentjes';
 import {MAAND_SIZE, MaandSpot, maandTimeline} from './MaandSpot';
 import {maanden} from './maandrekeningen';
 import {PASS_SIZE, PassSpot, passTimeline, passen} from './PassSpot';
+import {TRAP_SIZE, TrapSpot, trapTimeline} from './TrapSpot';
+import {trappen} from './trappen';
 import {vraagsets} from './vragen';
 import {
   ARTIS_DUUR,
@@ -335,6 +337,19 @@ export const Root: React.FC = () => (
           fps={60}
           {...PASS_SIZE[formaat]}
           defaultProps={{pass: s, formaat}}
+        />
+      )),
+    )}
+    {trappen.flatMap((s) =>
+      (['staand', 'liggend'] as const).map((formaat) => (
+        <Composition
+          key={`trap-${formaat}-${s.slug}`}
+          id={`${formaat === 'staand' ? 'Trap' : 'TrapYT'}-${s.slug}`}
+          component={TrapSpot}
+          durationInFrames={trapTimeline().duration}
+          fps={60}
+          {...TRAP_SIZE[formaat]}
+          defaultProps={{trap: s, formaat}}
         />
       )),
     )}
