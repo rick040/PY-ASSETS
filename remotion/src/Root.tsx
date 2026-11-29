@@ -46,6 +46,7 @@ import {VEILIG_SIZE, VeiligSpot, veiligTimeline} from './VeiligSpot';
 import {veilig} from './veilig';
 import {PRIJS_SIZE, PrijsSpot, prijsTimeline} from './PrijsSpot';
 import {prijsvragen} from './prijsvragen';
+import {WEER_SIZE, WeerSpot, weerTimeline} from './WeerSpot';
 import {vraagsets} from './vragen';
 import {
   ARTIS_DUUR,
@@ -382,6 +383,21 @@ export const Root: React.FC = () => (
           defaultProps={{vraag: s, formaat}}
         />
       )),
+    )}
+    {(['vorst', 'hitte'] as const).flatMap((weer) =>
+      droog.flatMap((s) =>
+        (['staand', 'liggend'] as const).map((formaat) => (
+          <Composition
+            key={`weer-${weer}-${formaat}-${s.slug}`}
+            id={`${formaat === 'staand' ? 'Weer' : 'WeerYT'}-${s.slug}-${weer}`}
+            component={WeerSpot}
+            durationInFrames={weerTimeline().duration}
+            fps={60}
+            {...WEER_SIZE[formaat]}
+            defaultProps={{droog: s, weer, formaat}}
+          />
+        )),
+      ),
     )}
     <Composition id="Light-1-lichten-aan" component={LichtenAan} durationInFrames={LICHTEN_DUUR} fps={60} {...LIGHT_SIZE} />
     <Composition id="Light-2-een-lichtlijn" component={LichtLijn} durationInFrames={LIJN_DUUR} fps={60} {...LIGHT_SIZE} />

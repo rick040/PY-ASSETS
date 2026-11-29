@@ -31,6 +31,7 @@ parkingyou.nl of gemeten via OpenStreetMap; aantallen locaties geteld op de pagi
 | Zonder trappen (lift, rolstoeltoegang) | 17 | `zonder-trappen` |
 | Veilig geparkeerd (cameratoezicht, openingstijden) | 12 | `veilig` |
 | Raad de prijs (quiz) | 31 | `raad-de-prijs` |
+| Het weerbericht (vorst en hitte; regen = Droog naar binnen) | 21 x 2 | `weerbericht` |
 
 ## Ronde 1, nog te maken
 
@@ -54,9 +55,9 @@ parkingyou.nl of gemeten via OpenStreetMap; aantallen locaties geteld op de pagi
 | 13 | ~~Zonder trappen~~ gemaakt (17: locaties met lift; 12 ook met rolstoeltoegang) | Pictogrammen klikken één voor één aan: rolstoeltoegang, lift, gehandicaptenplekken. Voor wie slecht ter been is, of voor mantelzorgers. | faciliteiten | 21 (lift: 17) |
 | 14 | ~~Veilig geparkeerd~~ gemaakt (12) | Nachtscène, het camerabord uit de bibliotheek zwenkt, "Cameratoezicht" en de openingstijden komen in beeld. | cameratoezicht | 12 |
 | 15 | ~~Raad de prijs~~ gemaakt (31) | Quizvorm voor Instagram: "Wat kost een dag parkeren naast Artis?" Drie antwoorden, het goede licht op (€17,50 met Artis-dagkaart). Lokt reacties uit. | tarieven | 34 |
-| 16 | Rondje zoeken per locatie | De split-screen uit de Light-campagne als bulkversie: links een auto die rondjes rijdt, rechts iemand die vanaf onze parking naar een bekende plek loopt (route uit Het kaartje). | kaartjes-data | 20+ |
-| 17 | Zo rijd je erin | Echte kaart, de autoroute van de laatste kilometer naar de inrit wordt getekend (OpenStreetMap, autoprofiel), met de straatnaam van de inrit. Neemt de spanning weg van "waar moet ik naar binnen?". | adres, inrit op de pagina | 34 (inrit benoemd: 8) |
-| 18 | Het weerbericht | Uitbreiding van Droog naar binnen: drie varianten (regen, vorst met ruiten krabben, hitte met een koele auto). Inzetten met een weertrigger. | overdekte garage | 21 |
+| 16 | ~~Rondje zoeken per locatie~~ gemaakt (23, `rondje`) | De split-screen uit de Light-campagne als bulkversie: links een auto die rondjes rijdt, rechts iemand die vanaf onze parking naar een bekende plek loopt (route uit Het kaartje). | kaartjes-data | 20+ |
+| 17 | ~~Zo rijd je erin~~ gemaakt (6, `rijroute`) | Echte kaart, de autoroute van de laatste kilometer naar de inrit wordt getekend (OpenStreetMap, autoprofiel), met de straatnaam van de inrit. Neemt de spanning weg van "waar moet ik naar binnen?". | adres, inrit op de pagina | 34 (inrit benoemd: 8) |
+| 18 | ~~Het weerbericht~~ gemaakt (vorst en hitte, 21 x 2; regen = Droog naar binnen) | Uitbreiding van Droog naar binnen: drie varianten (regen, vorst met ruiten krabben, hitte met een koele auto). Inzetten met een weertrigger. | overdekte garage | 21 |
 | 19 | Uitgaansagenda | Het kaartje met een datum: "Za 14 dec, concert in De Doelen? Parkeer bij Hofplein." Alleen in de dagen ervoor inzetten. | lijst met evenementen per plek (input nodig) | 20 plekken |
 | 20 | Wat parkeerders zeggen | Een echte recensie in beeld met sterren en de locatie, daarna de feiten en de CTA. Recensies doen het meestal sterk in advertenties. | echte recensies, bijvoorbeeld Google (input nodig) | per locatie met recensies |
 

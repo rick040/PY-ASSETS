@@ -344,3 +344,17 @@ Left out: DLL garage and deck (closed on weekdays during office hours) and Houth
 ```bash
 node scripts/render-locaties.mjs --prijs              # to out/raad-de-prijs/ and out/raad-de-prijs-youtube/
 ```
+
+## Weather spots (WeerSpot, "Het weerbericht")
+
+`src/WeerSpot.tsx`: frost and heat versions next to "Droog naar binnen" (rain), for the same 21 covered garages
+(`src/droog.ts`). Two panels, "Buiten" and "In de garage", each one SVG. Vorst ("Vriest het vannacht?"): outside the
+windscreen is frozen and a scraper slowly clears it while snow falls; in the garage the windscreen is clear. Hitte ("Wordt
+het warm vandaag?"): outside the sun burns, heat shimmers above the car and a thermometer climbs; in the garage the car
+stands in the shade. Then "Geen ruiten krabben" / "Je auto uit de zon", three facts and the shared end screen. 14.2 s,
+9:16 (`Weer-<slug>-vorst|hitte`) and 16:9 (`WeerYT-<slug>-vorst|hitte`). Meant to run with a weather trigger.
+
+```bash
+node scripts/render-locaties.mjs --weer                     # to out/weerbericht/ and out/weerbericht-youtube/
+node scripts/render-locaties.mjs --weer hofplein-vorst      # one version
+```
