@@ -270,3 +270,15 @@ ticket") and 3 where you drive straight in (B. Amsterdam, P1 Carlton WTC, P2 Man
 ```bash
 node scripts/render-locaties.mjs --slagboom           # to out/slagboom/ and out/slagboom-youtube/
 ```
+
+## December shopping spots (MomentSpot, "Het momentje")
+
+`src/MomentSpot.tsx`: light snow, a December calendar whose days light up towards the holidays (24-26 get a star), then a
+card where a figure with shopping bags walks from the P to a shop front with the walking time ("2 min. naar het
+Stadshart"). Then three facts and the end screen. 15 s, 9:16 (`Moment-<slug>`) and 16:9 (`MomentYT-<slug>`).
+`src/momentjes.ts` holds the 12 locations whose page names the shops close by. No shopping-Sunday dates or holiday
+opening hours: they are not on the pages.
+
+```bash
+node scripts/render-locaties.mjs --moment             # to out/momentje/ and out/momentje-youtube/
+```

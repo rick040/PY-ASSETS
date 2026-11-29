@@ -35,6 +35,8 @@ import {PLEK_SIZE, PlekSpot, plekTimeline} from './PlekSpot';
 import {plekken} from './plekken';
 import {SLAGBOOM_SIZE, SlagboomSpot, slagboomTimeline} from './SlagboomSpot';
 import {slagbomen} from './slagbomen';
+import {MOMENT_SIZE, MomentSpot, momentTimeline} from './MomentSpot';
+import {momentjes} from './momentjes';
 import {vraagsets} from './vragen';
 import {
   ARTIS_DUUR,
@@ -291,6 +293,19 @@ export const Root: React.FC = () => (
           fps={60}
           {...SLAGBOOM_SIZE[formaat]}
           defaultProps={{slagboom: s, formaat}}
+        />
+      )),
+    )}
+    {momentjes.flatMap((s) =>
+      (['staand', 'liggend'] as const).map((formaat) => (
+        <Composition
+          key={`moment-${formaat}-${s.slug}`}
+          id={`${formaat === 'staand' ? 'Moment' : 'MomentYT'}-${s.slug}`}
+          component={MomentSpot}
+          durationInFrames={momentTimeline().duration}
+          fps={60}
+          {...MOMENT_SIZE[formaat]}
+          defaultProps={{momentje: s, formaat}}
         />
       )),
     )}

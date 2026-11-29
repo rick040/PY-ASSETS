@@ -25,6 +25,7 @@ parkingyou.nl of gemeten via OpenStreetMap; aantallen locaties geteld op de pagi
 | De klok rond | 7 | `klok` |
 | De plekkenteller | 20 | `plekken` |
 | Slagboom gaat vanzelf open | 15 | `slagboom` |
+| Het momentje (december, cadeaus kopen) | 12 | `momentje` |
 
 ## Ronde 1, nog te maken
 
@@ -37,7 +38,7 @@ parkingyou.nl of gemeten via OpenStreetMap; aantallen locaties geteld op de pagi
 | 5 | ~~Vraag het maar~~ gemaakt | FAQ op de pagina | 27 |
 | 6 | ~~De plekkenteller~~ gemaakt (20: alleen 300 plekken of meer) | aantal plaatsen | 20 |
 | 7 | ~~Slagboom gaat vanzelf open~~ gemaakt (15: 12 met reserveren, 3 direct inrijden) | kentekenherkenning | 15 |
-| 8 | Het momentje (koopzondag, kerst, feestdagen) | kalender + tarief | winkellocaties |
+| 8 | Het momentje: decemberversie gemaakt (12 winkellocaties); koopzondag-versie wacht op data (data koopzondagen en feestdagopeningstijden staan niet op de pagina's) | kalender + tarief | winkellocaties |
 
 ## Ronde 2, nieuw
 
