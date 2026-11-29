@@ -1,5 +1,6 @@
 import React from 'react';
-import {AbsoluteFill, Img, staticFile, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, useCurrentFrame} from 'remotion';
+import {TASSEN_PADEN, TASSEN_VB} from './figuurPad';
 import {Fonts} from './components';
 import {colors, font} from './theme';
 import {ease, tween, useUbuntu} from './LocatieSpot';
@@ -114,32 +115,38 @@ const Route: React.FC<{g: Geo; frame: number; loop: string; winkels: string}> = 
   const fig = R.h * 0.42;
   const stap = Math.sin(frame * 0.5) * 4 * (p > 0 && p < 1 ? 1 : 0);
   const winkel = R.w * 0.2;
+  // Everything in one SVG (card, sign, shop, figure, text): a clipped HTML card with a moving image inside made Chrome
+  // paint only part of the card in some frames.
+  const fs = fig / TASSEN_VB.h;
+  const fx = lerp(x0, x1, p) - fig * 0.45;
+  const fy = grond + 18 - fig + stap * 0.3;
   return (
-    <div style={{position: 'absolute', left: R.x, top: R.y, width: R.w, height: R.h, borderRadius: 40, background: colors.wit, overflow: 'hidden'}}>
-      <svg width={R.w} height={R.h} style={{position: 'absolute', left: 0, top: 0}}>
-        <line x1={x0} y1={grond + 18} x2={x1} y2={grond + 18} stroke={colors.aqua} strokeWidth={10} strokeLinecap="round" strokeDasharray="2 26" />
-        {/* P sign */}
-        <rect x={R.w * 0.05} y={grond - R.h * 0.42} width={R.h * 0.3} height={R.h * 0.3} rx={18} fill={colors.blauw} />
-        <text x={R.w * 0.05 + R.h * 0.15} y={grond - R.h * 0.42 + R.h * 0.235} textAnchor="middle" fontFamily="Ubuntu" fontWeight={700} fontSize={R.h * 0.24} fill={colors.wit}>P</text>
-        <rect x={R.w * 0.05 + R.h * 0.15 - 6} y={grond - R.h * 0.12} width={12} height={R.h * 0.12 + 18} fill={colors.blauw} />
-        {/* Shop front with a striped awning */}
-        <g transform={`translate(${R.w * 0.95 - winkel} ${grond - R.h * 0.5})`}>
-          <rect x={0} y={R.h * 0.12} width={winkel} height={R.h * 0.38 + 18} fill="#E3F5F8" />
-          {Array.from({length: 5}, (_, i) => (
-            <path key={i} d={`M${(i * winkel) / 5} 0 h${winkel / 5} v${R.h * 0.1} a${winkel / 10} ${winkel / 10} 0 0 1 ${-winkel / 5} 0 Z`} fill={i % 2 === 0 ? colors.aqua : colors.blauw} />
-          ))}
-          <rect x={winkel * 0.12} y={R.h * 0.22} width={winkel * 0.34} height={R.h * 0.2} rx={6} fill={colors.wit} />
-          <rect x={winkel * 0.56} y={R.h * 0.22} width={winkel * 0.32} height={R.h * 0.28 + 18} rx={6} fill={colors.blauw} />
-        </g>
-      </svg>
-      <div style={{position: 'absolute', left: lerp(x0, x1, p) - fig * 0.45, top: grond + 18 - fig + stap * 0.3}}>
-        <Img src={staticFile('svg/atom/py-atom-figure-bags-walk.svg')} style={{height: fig, display: 'block'}} />
-      </div>
-      <div style={{position: 'absolute', left: 0, width: R.w, top: R.h * 0.06, textAlign: 'center', color: colors.blauw}}>
-        <span style={{fontSize: R.h * 0.13, fontWeight: 700}}>{loop}</span>
-        <span style={{fontSize: R.h * 0.09, fontWeight: 400}}> {loop === 'Direct' ? 'bij' : 'naar'} {winkels}</span>
-      </div>
-    </div>
+    <svg width={R.w} height={R.h} style={{position: 'absolute', left: R.x, top: R.y}}>
+      <rect width={R.w} height={R.h} rx={40} fill={colors.wit} />
+      <line x1={x0} y1={grond + 18} x2={x1} y2={grond + 18} stroke={colors.aqua} strokeWidth={10} strokeLinecap="round" strokeDasharray="2 26" />
+      {/* P sign */}
+      <rect x={R.w * 0.05} y={grond - R.h * 0.42} width={R.h * 0.3} height={R.h * 0.3} rx={18} fill={colors.blauw} />
+      <text x={R.w * 0.05 + R.h * 0.15} y={grond - R.h * 0.42 + R.h * 0.235} textAnchor="middle" fontFamily="Ubuntu" fontWeight={700} fontSize={R.h * 0.24} fill={colors.wit}>P</text>
+      <rect x={R.w * 0.05 + R.h * 0.15 - 6} y={grond - R.h * 0.12} width={12} height={R.h * 0.12 + 18} fill={colors.blauw} />
+      {/* Shop front with a striped awning */}
+      <g transform={`translate(${R.w * 0.95 - winkel} ${grond - R.h * 0.5})`}>
+        <rect x={0} y={R.h * 0.12} width={winkel} height={R.h * 0.38 + 18} fill="#E3F5F8" />
+        {Array.from({length: 5}, (_, i) => (
+          <path key={i} d={`M${(i * winkel) / 5} 0 h${winkel / 5} v${R.h * 0.1} a${winkel / 10} ${winkel / 10} 0 0 1 ${-winkel / 5} 0 Z`} fill={i % 2 === 0 ? colors.aqua : colors.blauw} />
+        ))}
+        <rect x={winkel * 0.12} y={R.h * 0.22} width={winkel * 0.34} height={R.h * 0.2} rx={6} fill={colors.wit} />
+        <rect x={winkel * 0.56} y={R.h * 0.22} width={winkel * 0.32} height={R.h * 0.28 + 18} rx={6} fill={colors.blauw} />
+      </g>
+      <g transform={`translate(${fx} ${fy}) scale(${fs})`}>
+        {TASSEN_PADEN.map((d, i) => (
+          <path key={i} d={d} fill={colors.blauw} />
+        ))}
+      </g>
+      <text x={R.w / 2} y={R.h * 0.06 + R.h * 0.13} textAnchor="middle" fontFamily="Ubuntu" fill={colors.blauw}>
+        <tspan fontSize={R.h * 0.13} fontWeight={700}>{loop}</tspan>
+        <tspan fontSize={R.h * 0.09} fontWeight={400}> {loop === 'Direct' ? 'bij' : 'naar'} {winkels}</tspan>
+      </text>
+    </svg>
   );
 };
 
@@ -174,11 +181,11 @@ export const MomentSpot: React.FC<{momentje: Momentje; formaat?: ZoekFormaat}> =
         })}
       </svg>
 
-      <div style={{opacity: kalIn * (1 - kalUit), transform: `translateY(${(1 - kalIn) * 80 - kalUit * 60}px) scale(${1 - 0.06 * kalUit})`}}>
+      {frame < T.wissel + 12 ? <div style={{opacity: kalIn * (1 - kalUit), transform: `translateY(${(1 - kalIn) * 80 - kalUit * 60}px) scale(${1 - 0.06 * kalUit})`}}>
         <Kalender g={g} frame={frame} />
-      </div>
-      {frame >= T.wissel ? (
-        <div style={{opacity: routeIn, transform: `translateY(${(1 - routeIn) * 80}px)`}}>
+      </div> : null}
+      {frame >= T.wissel && frame < T.feiten + 12 ? (
+        <div style={routeIn < 1 ? {opacity: routeIn, transform: `translateY(${(1 - routeIn) * 80}px)`} : undefined}>
           <Route g={g} frame={frame} loop={d.loop} winkels={d.winkels} />
         </div>
       ) : null}

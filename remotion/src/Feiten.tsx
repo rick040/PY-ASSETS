@@ -68,7 +68,7 @@ export const Feiten: React.FC<{frame: number; start: number; F: FeitenGeo; kicke
         const tekstW = F.w - F.icoon - 3 * 36;
         const regels = wrap(tekst.replace(/[[\]]/g, ''), F.tekst, '700', tekstW);
         return (
-          <div key={i} style={{position: 'absolute', left: F.x, top: F.y + i * (F.h + F.gap), width: F.w, height: F.h, borderRadius: 32, background: colors.wit, opacity: Math.min(1, v * 1.5), transform: `translateX(${(1 - v) * 60}px)`}}>
+          <div key={i} style={{position: 'absolute', left: F.x, top: F.y + i * (F.h + F.gap), width: F.w, height: F.h, borderRadius: 32, background: colors.wit, ...(v < 1 ? {opacity: Math.min(1, v * 1.5), transform: `translateX(${(1 - v) * 60}px)`} : {})}}>
             <div style={{position: 'absolute', left: 36, top: (F.h - F.icoon) / 2, width: F.icoon, height: F.icoon, borderRadius: 26, background: '#E3F5F8', display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
               <Icoon soort={soort} size={F.icoon * 0.62} />
             </div>
