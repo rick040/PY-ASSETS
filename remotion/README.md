@@ -258,3 +258,15 @@ with a pop, plus a line like "Onze grootste garage" only where the page says so.
 ```bash
 node scripts/render-locaties.mjs --plek               # to out/plekken/ and out/plekken-youtube/
 ```
+
+## Number-plate barrier spots (SlagboomSpot, "Slagboom gaat vanzelf open")
+
+`src/SlagboomSpot.tsx`: seen from inside the entrance, a car comes up to the barrier, a camera scans the (made-up) number
+plate, "Kenteken herkend" ticks in, the barrier swings up and the car drives in past the viewer. Then the three steps as
+numbered cards and the end screen. 14.5 s, 9:16 (`Slagboom-<slug>`) and 16:9 (`SlagboomYT-<slug>`). `src/slagbomen.ts`
+holds the 15 locations whose page says the plate is recognised: 12 bookable ones ("Reserveer online, je kenteken is je
+ticket") and 3 where you drive straight in (B. Amsterdam, P1 Carlton WTC, P2 Mandela WTC).
+
+```bash
+node scripts/render-locaties.mjs --slagboom           # to out/slagboom/ and out/slagboom-youtube/
+```

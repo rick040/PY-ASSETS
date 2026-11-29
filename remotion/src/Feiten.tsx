@@ -6,12 +6,12 @@ import {ease, tween, wrap} from './LocatieSpot';
 // Fact cards shared by DroogSpot and LaadSpot: a title block (kicker, "Parking <naam>", city) and three white cards with a
 // pictogram and a text whose [bracketed] parts are bold.
 
-export type FeitIcoon = 'plekken' | 'loop' | 'lift' | 'klok' | 'camera' | 'laden' | 'zon' | 'maan';
+export type FeitIcoon = 'plekken' | 'loop' | 'lift' | 'klok' | 'camera' | 'laden' | 'zon' | 'maan' | '1' | '2' | '3';
 export type Feit = [FeitIcoon, string];
 
 export type FeitenGeo = {titelX: number; titelY: number; titelW: number; titel: number; align: 'center' | 'left'; x: number; y: number; w: number; h: number; gap: number; tekst: number; icoon: number};
 
-const ICOON: Record<Exclude<FeitIcoon, 'klok' | 'zon' | 'maan'>, string> = {
+const ICOON: Record<Exclude<FeitIcoon, 'klok' | 'zon' | 'maan' | '1' | '2' | '3'>, string> = {
   plekken: 'svg/atom/py-atom-symbol-p-garage-outline.svg',
   loop: 'svg/atom/py-atom-figure-walk.svg',
   lift: 'svg/atom/py-atom-picto-lift.svg',
@@ -35,7 +35,9 @@ export const Maan: React.FC<{size: number; kleur: string}> = ({size, kleur}) => 
 );
 
 const Icoon: React.FC<{soort: FeitIcoon; size: number}> = ({soort, size}) =>
-  soort === 'zon' ? (
+  soort === '1' || soort === '2' || soort === '3' ? (
+    <div style={{width: size, height: size, display: 'flex', alignItems: 'center', justifyContent: 'center', color: colors.blauw, fontSize: size * 0.9, fontWeight: 700, lineHeight: 1}}>{soort}</div>
+  ) : soort === 'zon' ? (
     <Zon size={size} kleur={colors.blauw} />
   ) : soort === 'maan' ? (
     <Maan size={size} kleur={colors.blauw} />

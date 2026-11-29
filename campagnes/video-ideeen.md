@@ -24,6 +24,7 @@ parkingyou.nl of gemeten via OpenStreetMap; aantallen locaties geteld op de pagi
 | Stekker erin | 19 | `laden` |
 | De klok rond | 7 | `klok` |
 | De plekkenteller | 20 | `plekken` |
+| Slagboom gaat vanzelf open | 15 | `slagboom` |
 
 ## Ronde 1, nog te maken
 
@@ -35,7 +36,7 @@ parkingyou.nl of gemeten via OpenStreetMap; aantallen locaties geteld op de pagi
 | 4 | ~~De klok rond~~ gemaakt (7: alleen locaties met een goedkoper avond- of nachttarief) | avond- of nachttarief | 7 |
 | 5 | ~~Vraag het maar~~ gemaakt | FAQ op de pagina | 27 |
 | 6 | ~~De plekkenteller~~ gemaakt (20: alleen 300 plekken of meer) | aantal plaatsen | 20 |
-| 7 | Slagboom gaat vanzelf open (kenteken) | kentekenherkenning | 17 |
+| 7 | ~~Slagboom gaat vanzelf open~~ gemaakt (15: 12 met reserveren, 3 direct inrijden) | kentekenherkenning | 15 |
 | 8 | Het momentje (koopzondag, kerst, feestdagen) | kalender + tarief | winkellocaties |
 
 ## Ronde 2, nieuw

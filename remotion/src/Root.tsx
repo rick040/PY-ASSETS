@@ -33,6 +33,8 @@ import {KLOK_SIZE, KlokSpot, klokTimeline} from './KlokSpot';
 import {klokken} from './klokken';
 import {PLEK_SIZE, PlekSpot, plekTimeline} from './PlekSpot';
 import {plekken} from './plekken';
+import {SLAGBOOM_SIZE, SlagboomSpot, slagboomTimeline} from './SlagboomSpot';
+import {slagbomen} from './slagbomen';
 import {vraagsets} from './vragen';
 import {
   ARTIS_DUUR,
@@ -276,6 +278,19 @@ export const Root: React.FC = () => (
           fps={60}
           {...PLEK_SIZE[formaat]}
           defaultProps={{plek: s, formaat}}
+        />
+      )),
+    )}
+    {slagbomen.flatMap((s) =>
+      (['staand', 'liggend'] as const).map((formaat) => (
+        <Composition
+          key={`slagboom-${formaat}-${s.slug}`}
+          id={`${formaat === 'staand' ? 'Slagboom' : 'SlagboomYT'}-${s.slug}`}
+          component={SlagboomSpot}
+          durationInFrames={slagboomTimeline().duration}
+          fps={60}
+          {...SLAGBOOM_SIZE[formaat]}
+          defaultProps={{slagboom: s, formaat}}
         />
       )),
     )}
