@@ -36,6 +36,7 @@ parkingyou.nl of gemeten via OpenStreetMap; aantallen locaties geteld op de pagi
 | Filmavond (Pathé-tarief) | 4 | `filmavond` |
 | Welk abonnement past bij jou? | 16 | `welk-abonnement` |
 | Zo betaal je (contant of EasyPark) | 8 | `zo-betaal-je` |
+| Cruquius €9 (max. dagtarief bij reserveren per 1 december) | 4 video's | `cruquius-9-euro` |
 
 ## Ronde 1, nog te maken
 
@@ -75,6 +76,14 @@ parkingyou.nl of gemeten via OpenStreetMap; aantallen locaties geteld op de pagi
 | 24 | ~~Zo betaal je~~ gemaakt (8) | Betaalautomaat: pinpas en creditcard tikken, dan munt en briefje (contant) of de EasyPark-app. "Liever contant betalen?" | betaalmogelijkheden op de pagina | 8 (4 contant, 4 EasyPark) |
 
 Nog open (input nodig): #19 Uitgaansagenda (lijst met evenementen per plek), #20 Wat parkeerders zeggen (echte recensies), #8 Het momentje koopzondag (data koopzondagen).
+
+## Let op per 1 december: Cruquius €9
+
+Per 1 december is het maximale dagtarief bij reserveren bij Cruquius €9 (Rick, 30-11-2026). Dan kloppen deze bestaande
+Cruquius-video's niet meer en moeten ze uit de campagnes: Raad de prijs (€22,50), Reserveren in 3 tikken (€22,50), Vroeg
+boeken loont (€22,50/€17,50), De strippenkaart en De passrekening (ParkingPass duurder per dag dan €9), De maandrekening
+(21 x €9 = €189 is minder dan Office €245). Locatiespot, appje, lijstje en droog noemen €25 zonder reservering of het
+uurtarief en blijven kloppen.
 
 ## Spelregels voor alle series
 

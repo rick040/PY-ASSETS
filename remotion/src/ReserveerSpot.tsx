@@ -88,7 +88,7 @@ export const ReserveerSpot: React.FC<{res: Reservering; formaat?: ZoekFormaat}> 
   const kolW = (PW - 60 - 6 * 8) / 7;
   const dagX = 30 + (DAG % 7) * (kolW + 8) + kolW / 2;
   const dagY = KOP + 30 + 46 + 40 + 30 + Math.floor(DAG / 7) * 64 + 28;
-  const knopY = PH - 30 - 48 - 60;
+  const knopY = PH - 10 - 30 - 48;
   const tik = (x: number, y: number) => [P.x + x * P.s, P.y + y * P.s] as const;
   const [t1x, t1y] = tik(dagX, dagY);
   const [t2x, t2y] = tik(PW / 2, knopY);

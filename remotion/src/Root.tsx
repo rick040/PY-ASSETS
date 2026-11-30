@@ -55,6 +55,7 @@ import {ABO_SIZE, AboSpot, aboTimeline} from './AboSpot';
 import {abonnementen} from './abonnementen';
 import {BETAAL_SIZE, BetaalSpot, betaalTimeline} from './BetaalSpot';
 import {betalen} from './betalen';
+import {CRUQ_QUIZ, CRUQ_RES, CRUQ_SIZE, CruqSpot, cruqTimeline} from './CruqSpot';
 import {vraagsets} from './vragen';
 import {
   ARTIS_DUUR,
@@ -459,6 +460,15 @@ export const Root: React.FC = () => (
         />
       )),
     )}
+    {(['staand', 'liggend'] as const).flatMap((formaat) => {
+      const yt = formaat === 'staand' ? '' : 'YT';
+      return [
+        <Composition key={`cruq-klapper-${formaat}`} id={`Cruq${yt}-prijsklapper`} component={CruqSpot} durationInFrames={cruqTimeline().duration} fps={60} {...CRUQ_SIZE[formaat]} defaultProps={{variant: 'klapper' as const, formaat}} />,
+        <Composition key={`cruq-klok-${formaat}`} id={`Cruq${yt}-de-klok-tikt-door`} component={CruqSpot} durationInFrames={cruqTimeline().duration} fps={60} {...CRUQ_SIZE[formaat]} defaultProps={{variant: 'klok' as const, formaat}} />,
+        <Composition key={`cruq-quiz-${formaat}`} id={`Cruq${yt}-raad-de-prijs`} component={PrijsSpot} durationInFrames={prijsTimeline().duration} fps={60} {...PRIJS_SIZE[formaat]} defaultProps={{vraag: CRUQ_QUIZ, formaat}} />,
+        <Composition key={`cruq-res-${formaat}`} id={`Cruq${yt}-reserveren-in-3-tikken`} component={ReserveerSpot} durationInFrames={reserveerTimeline().duration} fps={60} {...RESERVEER_SIZE[formaat]} defaultProps={{res: CRUQ_RES, formaat}} />,
+      ];
+    })}
     <Composition id="Light-1-lichten-aan" component={LichtenAan} durationInFrames={LICHTEN_DUUR} fps={60} {...LIGHT_SIZE} />
     <Composition id="Light-2-een-lichtlijn" component={LichtLijn} durationInFrames={LIJN_DUUR} fps={60} {...LIGHT_SIZE} />
     <Composition id="Light-3-kies-je-rondje" component={KiesRondje} durationInFrames={RONDJE_DUUR} fps={60} {...LIGHT_SIZE} />

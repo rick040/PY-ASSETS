@@ -407,3 +407,15 @@ EasyPark (4) besides PIN and creditcard. EasyPark as text only.
 ```bash
 node scripts/render-locaties.mjs --betaal             # to out/zo-betaal-je/ and out/zo-betaal-je-youtube/
 ```
+
+## Cruquius €9 campaign (CruqSpot)
+
+From 1 December 2026 Parking Cruquius has a maximum day rate of €9 with booking (source: Rick, 30-11-2026; not yet on the
+location page when this was made). Four spots, each 9:16 (`Cruq-<name>`) and 16:9 (`CruqYT-<name>`):
+`prijsklapper` (price card: "Zonder reservering €25" struck through, "€9" drops in, badge "Nieuw vanaf 1 december"),
+`de-klok-tikt-door` (clock 09:00 to 21:00 while the price stays €9), `raad-de-prijs` (PrijsSpot with `CRUQ_QUIZ`) and
+`reserveren-in-3-tikken` (ReserveerSpot with `CRUQ_RES`). All in `src/CruqSpot.tsx`.
+
+```bash
+node scripts/render-locaties.mjs --cruq               # to out/cruquius-9-euro/ and out/cruquius-9-euro-youtube/
+```
