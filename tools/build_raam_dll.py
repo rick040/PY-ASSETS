@@ -5,12 +5,12 @@ Two window sets (raampartijen) side by side, 8 panes over the full width, each p
 The pane grid and the viewBox (509.44 x 196.14) are copied from DLL_Raam.svg (the previous design), so the new file lays
 exactly over the old one. Units are read as centimetres (1 unit = 1 cm); check against a site measurement before print.
 
-Output (drukwerk/raamstickers-dll/), one set per variant (v1-watermerk, v2-poster, v3-figuren, v4-combi):
+Output (drukwerk/raamstickers-dll/), one set per variant (v1-watermerk, v2-poster, v3-figuren, v4-combi, v5-billboard):
   parkingyou-dll-raam-<variant>.svg          print file: layers kozijn (guide, does not print), matglasfolie (frosted film),
                                              druk-teal and (v1) druk-teal-tint. All text outlined, knock-outs are real holes.
   parkingyou-dll-raam-<variant>-preview.png  on-site impression with a frosted glass texture (RGB approximation).
 
-Usage: python3 -I tools/build_raam_dll.py [v1-watermerk] [v2-poster] [v3-figuren] [v4-combi]   (no argument: all)
+Usage: python3 -I tools/build_raam_dll.py [v1-watermerk] [v2-poster] [v3-figuren] [v4-combi] [v5-billboard]   (no argument: all)
 
 Copy and facts live in VARS below (source: parkingyou.nl location page Parking DLL (Garage), id=5, read 30-11-2026).
 Values marked TE BEVESTIGEN in drukwerk/raamstickers-dll/README.md must be checked before print.
@@ -580,11 +580,84 @@ def variant_combi():
     return [("druk-teal", ink.d(), TEAL, 1.0)]
 
 
+def variant_billboard():
+    """V5 Billboard: the two middle panes (4 and 5, either side of the centre mullion) are one teal billboard from top
+    to bottom; the six panes around it are wayfinding and info on one grid (icon, headline, short line), like signage.
+    A teal strip along the bottom edge runs through all panes into the billboard, so the window reads as one whole."""
+    ink, ko = Layer(), Layer()
+    M = 5.0
+    ICON_T, ICON_B, HEAD, SUB = 16.0, 58.0, 73.0, 82.0
+    gap_l = (L(3) - R(2)) / 2
+    gap_r = (L(5) - R(4)) / 2
+    field = rect(L(3) - gap_l, 0, R(4) + gap_r - (L(3) - gap_l), H)
+    ring, _ = beeldmerk(254.0 - 70.0, 132.0, 140.0)        # cropped beeldmerk in the lower lights, over the mullion
+
+    # billboard, pane 4: logo and headline
+    x = L(3) + M
+    lg, lh = logo_lockup(x, 10.0, pw(3) - 2 * M)
+    ko.add(lg)
+    lines = ["Jouw", "avondje", "uit start", "hier!"]
+    hs = min(BOLD.fit(t, 12.5, pw(3) - 2 * M + 1) for t in lines)
+    y = 10.0 + lh + 10.0 + hs * 0.72
+    for line in lines:
+        ko.text(BOLD, line, hs, x - 0.6, y, "start")
+        y += hs * 1.06
+    # billboard, pane 5: the price in the beeldmerk bubble, day ticket under it
+    bw = pw(4) - 6.0
+    bub, txt, bh = price_bubble(cx(4) - bw / 2, 12.0, bw)
+    ko.add(minus(bub, txt))
+    y = 12.0 + bh + 13.0
+    ko.text(BOLD, VARS["dag"], BOLD.fit(VARS["dag"], 8.0, pw(4) - 2 * M), cx(4), y)
+    ko.text(REG, VARS["online"], REG.fit(VARS["online"], 6.0, pw(4) - 2 * M), cx(4), y + 9.0)
+    ink.add(minus(field, union(ko.p, clip_window(ring))))
+
+    # strip along the bottom edge through all panes
+    ink.add(rect(0, H - 9.0, W, 9.0))
+
+    # wayfinding and info panes, one grid
+    def head(i, t, sub=None, sub2=None):
+        ink.text(BOLD, t, BOLD.fit(t, 9.0, pw(i) - 2 * M), cx(i), HEAD)
+        if sub:
+            ink.text(REG, sub, REG.fit(sub, 6.0, pw(i) - 2 * M), cx(i), SUB)
+        if sub2:
+            ink.text(REG, sub2, REG.fit(sub2, 6.0, pw(i) - 2 * M), cx(i), SUB + 7.5)
+
+    def icon(i, rel, h):
+        p_, aw, ah = atom(rel, 0, 0, h=h)
+        ink.add(place(p_, 1, cx(i) - aw / 2, ICON_B - ah))
+
+    # pane 1 (narrow): parking marker
+    ink.text(BOLD, "P", BOLD.fit("P", 34.0, pw(0) - 4), cx(0), ICON_B)
+    # pane 2: route, nearest to the traffic light
+    x = cx(1)
+    a_h = ICON_B - ICON_T
+    ink.add(route_arrow(x - a_h * 0.42, ICON_T, a_h, 6.5))
+    head(1, VARS["inrit_straat"], "inrit, bij het", "stoplicht rechts")
+    # pane 3: location
+    icon(2, "svg/atom/py-atom-symbol-p-garage-outline.svg", ICON_B - ICON_T)
+    head(2, VARS["naam"], VARS["overdekt"] + ", " + VARS["plaatsen"])
+    # pane 6: opening times
+    x, r = cx(5), (ICON_B - ICON_T) / 2
+    mc = (x + 2.0, ICON_B - r)
+    ink.add(minus(circle(mc[0], mc[1], r), circle(mc[0] + r * 0.55, mc[1] - r * 0.37, r * 0.86)))
+    head(5, VARS["wanneer"], VARS["open_1"], "za–zo hele dag")
+    # pane 7: charging
+    icon(6, "svg/atom/py-atom-picto-ev.svg", ICON_B - ICON_T)
+    head(6, VARS["laadpunten"] + " laadpunten", "laad terwijl", "je uit bent")
+    # pane 8 (narrow): walking time
+    wk, ww, wh = atom("svg/atom/py-atom-figure-walk.svg", 0, 0, h=ICON_B - ICON_T, mirror=True)
+    ink.add(place(wk, 1, cx(7) - ww / 2, ICON_T))
+    ink.text(BOLD, "4 min", BOLD.fit("4 min", 9.0, pw(7) - 4), cx(7), HEAD)
+    ink.text(REG, "centrum", REG.fit("centrum", 6.0, pw(7) - 4), cx(7), SUB)
+    return [("druk-teal", ink.d(), TEAL, 1.0)]
+
+
 VARIANTS = [
     ("v1-watermerk", "Variant 1: Watermerk (subtiel)", variant_watermerk),
     ("v2-poster", "Variant 2: Poster (krachtig)", variant_poster),
     ("v3-figuren", "Variant 3: Figuren (verhaal)", variant_figuren),
     ("v4-combi", "Variant 4: Combinatie poster en figuren", variant_combi),
+    ("v5-billboard", "Variant 5: Billboard in het midden", variant_billboard),
 ]
 
 

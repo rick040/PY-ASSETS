@@ -11,12 +11,13 @@ laten inrijden. Daarom staan de route naar de inrit, het tarief, de openingstijd
 | `parkingyou-dll-raam-v2-poster.svg` (+ `-preview.png`) | Variant 2, Poster (krachtig). |
 | `parkingyou-dll-raam-v3-figuren.svg` (+ `-preview.png`) | Variant 3, Figuren (verhaal). |
 | `parkingyou-dll-raam-v4-combi.svg` (+ `-preview.png`) | **Gekozen richting:** combinatie van variant 2 en 3, prijs in het beeldmerk. |
+| `parkingyou-dll-raam-v5-billboard.svg` (+ `-preview.png`) | Extra variant: billboard in de middelste twee ruiten, wayfinding en info in de zes ruiten eromheen. |
 
 Elk SVG-bestand: 509,44 x 196,14, zelfde viewBox en ruitindeling als `DLL_Raam.svg` (valt er precies overheen).
 Lagen: `matglasfolie`, `druk-teal-tint` (alleen variant 1), `druk-teal`, `kozijn` (hulplaag, niet printen).
 Alle tekst in contouren, uitsparingen zijn echte gaten.
 
-Opnieuw bouwen: `python3 -I tools/build_raam_dll.py` (alle drie) of met `v1-watermerk`, `v2-poster`, `v3-figuren` of `v4-combi` als argument.
+Opnieuw bouwen: `python3 -I tools/build_raam_dll.py` (alle drie) of met `v1-watermerk`, `v2-poster`, `v3-figuren`, `v4-combi` of `v5-billboard` als argument.
 Alle teksten en feiten staan bovenin het script in `VARS`. Nodig: `fonttools`, `uharfbuzz`, `skia-pathops`, `segno`, Playwright (preview).
 
 ## Ontwerp: drie varianten in de ParkingYou-beeldtaal
@@ -51,6 +52,13 @@ DLL-teal `#004656` vervangt PY-Blauw, één inktkleur. Eén geheel: de grote vor
    afgesneden beeldmerk rechtsonder. Links lopen drie grote ParkingYou-poppetjes (ongeveer 1,2 m) richting de inrit, met grote tekst erboven:
    "XX laadpunten" (ruit 2), "4 min lopen naar het centrum" (ruit 3) en de routepijl met "Inrit Kanaalstraat, bij het stoplicht rechts" (ruit 4).
    Koppen 9 tot 15 cm korps.
+
+5. **Billboard (extra variant).** De middelste twee ruiten (4 en 5, aan weerszijden van het middenkozijn) zijn samen één teal billboard van
+   boven tot onder: logo en kop "Jouw avondje uit start hier!" (ruit 4), de prijs in het beeldmerk met dagkaart en online-prijs (ruit 5), en een
+   groot afgesneden beeldmerk over het middenkozijn in de onderlichten. De zes ruiten eromheen zijn bewegwijzering en info op één raster
+   (icoon, kop 9 cm korps, korte regel): P (ruit 1), routepijl "Kanaalstraat, inrit, bij het stoplicht rechts" (ruit 2), P-garagesymbool
+   "Parking DLL, overdekt, 284 plaatsen" (ruit 3), maan "Avond & weekend, ma–vr vanaf 17.00, za–zo hele dag" (ruit 6), EV "XX laadpunten" (ruit 7),
+   loopfiguur "4 min centrum" (ruit 8). Een teal strook van 9 cm langs de onderrand loopt door alle ruiten en het billboard.
 
 Ontwerpcheck (design-critique): de prijs trekt in alle drie als eerste de aandacht, teal op matglas heeft ruim voldoende contrast (ongeveer 9:1).
 Aandachtspunt: in variant 1 en 3 is de route alleen een regel in het feitenblok (4,9 cm korps); voor automobilisten is de grote pijl van variant 2
