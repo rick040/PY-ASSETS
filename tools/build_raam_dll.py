@@ -51,6 +51,7 @@ VARS = {
     "lopen": ["4 min lopen naar", "het centrum"],
     "tarief": "€ 1,50",
     "tarief_eenheid": "per half uur",
+    "max_dag": "€ 15",  # maximum per day (dagtarief zonder reservering)
     "dag": "Dagkaart € 15",  # pane 6 headline under the price bubble
     "online": "online vanaf € 12",
     "open_1": "ma–vr vanaf 17.00",
@@ -501,75 +502,74 @@ def price_bubble(x, y, w, deg=-6.8):
 
 
 def variant_combi():
-    """V4 Combinatie (2 + 3), sized for drivers and using the whole window.
-    Right (curved corner, panes 5 to 8, seen first): one teal poster panel from top to bottom with everything
-    knocked out: logo and headline, the price in the beeldmerk bubble, location lockup and opening times.
-    Left (panes 1 to 4): large ParkingYou figures walk towards the entrance, with large text above them:
-    charging points, walking time to the centre, and the route to the entrance."""
+    """V4 Combinatie (2 + 3), ordered by who sees what. The Vestdijk is one way: drivers see the right window set
+    (the curved corner) and hardly the left one, pedestrians see the left one.
+    Right, for drivers: one teal poster panel from top to bottom with everything they need to drive in, knocked out:
+    the name and opening times (pane 7, seen first), the price in the beeldmerk bubble with the day maximum (pane 6),
+    the route to the entrance and the charging points (pane 5, seen last, just before the traffic light).
+    Left, for pedestrians: logo and headline, large ParkingYou figures, walking time and online booking."""
     ink, ko = Layer(), Layer()
     M = 5.0
     field = rect(L(4) - 7.0, 0, W - L(4) + 7.0, H)          # whole height, under the mullion left of pane 5 too
     bm, _ = beeldmerk(R(7) - 48.0, 104.0, 120.0)           # cropped beeldmerk, bottom right (card front language)
 
-    # pane 5: logo and headline
-    x = L(4) + M
-    lg, lh = logo_lockup(x, 10.0, pw(4) - 2 * M)
-    ko.add(lg)
-    lines = ["Jouw", "avondje", "uit start", "hier!"]
-    hs = min(BOLD.fit(t, 12.0, pw(4) - 2 * M + 1) for t in lines)
-    y = 10.0 + lh + 9.0 + hs * 0.72
-    for line in lines:
-        ko.text(BOLD, line, hs, x - 0.6, y, "start")
-        y += hs * 1.06
-    ko.text(REG, "Overdekt,", 6.4, x, y + 6.0, "start")
-    ko.text(REG, VARS["plaatsen"], 6.4, x, y + 13.5, "start")
-
-    # pane 6: the price in the beeldmerk bubble (frosted bubble, teal price), day ticket under it
-    bw = pw(5) - 6.0
-    bub, txt, bh = price_bubble(cx(5) - bw / 2, 8.0, bw)
-    ko.add(minus(bub, txt))
-    y = 8.0 + bh + 13.0
-    ko.text(BOLD, VARS["dag"], BOLD.fit(VARS["dag"], 8.0, pw(5) - 2 * M), cx(5), y)
-    ko.text(REG, VARS["online"], REG.fit(VARS["online"], 6.0, pw(5) - 2 * M), cx(5), y + 9.0)
-
     # pane 7: location lockup and opening times
     x = L(6) + M
     _, iw0, _ = atom("svg/atom/py-atom-symbol-p-garage-outline.svg", 0, 0, h=2.05)
     ls = min(10.2, (pw(6) - 2 * M) / (iw0 + 0.45 + BOLD.width("Parking", 1.0)))
-    lk, lkh = location_lockup(x, 10.0, ls)
+    lk, lkh = location_lockup(x, 12.0, ls)
     ko.add(lk)
-    y = 10.0 + lkh + 24.0
+    y = 12.0 + lkh + 24.0
     for t in ["Avond &", "weekend"]:
         ko.text(BOLD, t, BOLD.fit("weekend", 11.0, pw(6) - 2 * M), x - 0.4, y, "start")
         y += 11.5
     ko.text(BOLD, "open", 7.0, x, y - 1.0, "start")
     ko.text(REG, VARS["open_1"], REG.fit(VARS["open_1"], 6.0, pw(6) - 2 * M), x, y + 8.0, "start")
 
-    # lower lights of the panel: where to book
-    ko.text(BOLD, "Reserveer online", REG.fit("Reserveer online", 6.0, pw(5) - 2 * M), cx(5), LOW[0] + 20.0)
-    ko.text(REG, VARS["url_kort"], REG.fit(VARS["url_kort"], 6.0, pw(5) - 2 * M), cx(5), LOW[0] + 28.0)
+    # pane 6: the price in the beeldmerk bubble (frosted bubble, teal price), day maximum under it
+    bw = pw(5) - 6.0
+    bub, txt, bh = price_bubble(cx(5) - bw / 2, 10.0, bw)
+    ko.add(minus(bub, txt))
+    y = 10.0 + bh + 14.0
+    ko.text(REG, "max.", 6.4, cx(5), y)
+    ko.text(BOLD, VARS["max_dag"], BOLD.fit(VARS["max_dag"], 11.0, pw(5) - 2 * M), cx(5), y + 11.5)
+    ko.text(BOLD, "per dag", 7.0, cx(5), y + 20.0)
+
+    # pane 5: route to the entrance and charging points
+    x = L(4) + M
+    ko.add(route_arrow(x + 1.5, 12.0, 26.0, 5.4))
+    ko.text(REG, "Inrit", 7.0, x, 50.0, "start")
+    ko.text(BOLD, VARS["inrit_straat"], BOLD.fit(VARS["inrit_straat"], 9.4, pw(4) - 2 * M + 1), x - 0.4, 60.0, "start")
+    ko.text(REG, "bij het stoplicht", REG.fit("bij het stoplicht", 6.0, pw(4) - 2 * M), x, 68.5, "start")
+    ko.text(BOLD, "rechts", 6.0, x, 75.5, "start")
+    ev, ew, eh = atom("svg/atom/py-atom-picto-ev.svg", 0, 0, h=22.0)
+    ko.add(place(ev, 1, x, 88.0))
+    ko.text(BOLD, VARS["laadpunten"], 13.0, x - 0.8, 88.0 + eh + 12.0, "start")
+    ko.text(BOLD, "laadpunten", BOLD.fit("laadpunten", 8.4, pw(4) - 2 * M), x, 88.0 + eh + 20.5, "start")
 
     ink.add(minus(field, union(ko.p, clip_window(bm))))
 
-    # left window set: large text above the figures, one fact per pane, all ending above y = 70
-    # pane 2: charging
+    # left window set, for pedestrians: large text above the figures
+    # pane 2: logo and headline
     x = L(1) + M
-    ev, ew, eh = atom("svg/atom/py-atom-picto-ev.svg", 0, 0, h=22.0)
-    ink.add(place(ev, 1, x, 8.0))
-    ink.text(BOLD, VARS["laadpunten"], 15.0, x - 0.8, 8.0 + eh + 13.5, "start")
-    ink.text(BOLD, "laadpunten", BOLD.fit("laadpunten", 8.6, pw(1) - 2 * M), x, 8.0 + eh + 23.0, "start")
+    lg, lh = logo_lockup(x, 8.0, pw(1) - 2 * M)
+    ink.add(lg)
+    lines = ["Jouw", "avondje", "uit start", "hier!"]
+    hs = min(BOLD.fit(t, 9.0, pw(1) - 2 * M + 1) for t in lines)
+    y = 8.0 + lh + 6.0 + hs * 0.72
+    for line in lines:
+        ink.text(BOLD, line, hs, x - 0.5, y, "start")
+        y += hs * 1.04
     # pane 3: walking time
     x = L(2) + M
     ink.text(BOLD, "4 min", BOLD.fit("4 min", 15.0, pw(2) - 2 * M), x - 0.8, 24.0, "start")
     ink.text(REG, "lopen naar", REG.fit("lopen naar", 8.0, pw(2) - 2 * M), x, 35.0, "start")
     ink.text(REG, "het centrum", REG.fit("het centrum", 8.0, pw(2) - 2 * M), x, 44.0, "start")
-    # pane 4, right next to the panel: the route
+    # pane 4: online booking
     x = L(3) + M
-    ink.add(route_arrow(x + 1.5, 7.0, 24.0, 5.0))
-    ink.text(REG, "Inrit", 7.0, x, 43.0, "start")
-    ink.text(BOLD, VARS["inrit_straat"], BOLD.fit(VARS["inrit_straat"], 9.0, pw(3) - 2 * M + 1), x - 0.4, 53.0, "start")
-    ink.text(REG, "bij het stoplicht", REG.fit("bij het stoplicht", 6.0, pw(3) - 2 * M), x, 61.5, "start")
-    ink.text(BOLD, "rechts", 6.0, x, 68.5, "start")
+    ink.text(BOLD, "Reserveer", BOLD.fit("Reserveer", 10.0, pw(3) - 2 * M), x - 0.6, 24.0, "start")
+    ink.text(REG, "online op", REG.fit("online op", 8.0, pw(3) - 2 * M), x, 35.0, "start")
+    ink.text(BOLD, VARS["url_kort"], BOLD.fit(VARS["url_kort"], 8.0, pw(3) - 2 * M), x, 44.0, "start")
 
     # the figures, large, walking towards the entrance (mirrored), feet on the bottom edge
     for rel, xc, fh in [("svg/atom/py-atom-figure-wave.svg", 60.0, 124.0),
