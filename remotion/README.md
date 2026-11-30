@@ -383,3 +383,15 @@ holds the 4 locations with a Path√© rate (Ypenburg, Schiedam, Lentse plas, Path√
 ```bash
 node scripts/render-locaties.mjs --film               # to out/filmavond/ and out/filmavond-youtube/
 ```
+
+## Subscription chooser (AboSpot, "Welk abonnement past bij jou?")
+
+`src/AboSpot.tsx`: one card per subscription type on the page, written as a person ("Je werkt hier in de buurt", "Je
+woont hier in de buurt", "Je komt 's avonds en in het weekend") with a simple icon. The cards light up aqua one by one and
+show the type's name and monthly price; "Maandelijks opzegbaar" only where the page says so for every type shown. Then
+three facts and the end screen "Vraag een abonnement aan". 14.5 s, 9:16 (`Abo-<slug>`) and 16:9 (`AboYT-<slug>`).
+`src/abonnementen.ts` holds 16 locations with two or more types (Evoluon left out: "Next Nature" is not explained).
+
+```bash
+node scripts/render-locaties.mjs --abo                # to out/welk-abonnement/ and out/welk-abonnement-youtube/
+```
