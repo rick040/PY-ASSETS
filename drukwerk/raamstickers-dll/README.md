@@ -48,7 +48,7 @@ DLL-teal `#004656` vervangt PY-Blauw, één inktkleur. Eén geheel: de grote vor
 4. **Combinatie (gekozen richting, variant 2 + 3), ingedeeld naar wie wat ziet.** De Vestdijk is eenrichtingsverkeer: automobilisten zien de
    rechterpartij (de gebogen hoek) en de linkerpartij nauwelijks; voetgangers zien juist de linkerpartij.
    * Rechts, voor automobilisten: één teal posterpaneel van boven tot onder met alles uitgespaard. Ruit 7 (als eerste gezien):
-     "Parking DLL" en "Avond & weekend open, ma–vr vanaf 17.00". Ruit 6: de prijs in het ParkingYou-beeldmerk (spreekbel, "€1,50 per half uur",
+     "Parking DLL", "Avond & weekend open, ma–vr vanaf 17.00" en "Parkeerplaatsen: 284 ondergronds, 125 op het dek". Ruit 6: de prijs in het ParkingYou-beeldmerk (spreekbel, "€1,50 per half uur",
      vet cursief en 6,8 graden schuin, regel 19) met "max. € 15 per dag". Ruit 5 (als laatste gezien, vlak voor het stoplicht): routepijl
      "Inrit Kanaalstraat, bij het stoplicht rechts" en "XX laadpunten". Rechtsonder een afgesneden beeldmerk.
    * Links, voor voetgangers: logo met kop "Jouw avondje uit start hier!" (ruit 2), "4 min lopen naar het centrum" (ruit 3),
@@ -77,7 +77,7 @@ duidelijker. Die kan in 1 en 3 worden toegevoegd.
 
 Feiten van parkingyou.nl, locatiepagina Parking DLL (Garage), id=5, gelezen op 30-11-2026: inrit Kanaalstraat 2,
 284 plaatsen, doorrijhoogte 2,05 m, € 1,50 per 30 min, dagtarief € 15 / € 14 met reservering / € 12 vroegboekkorting,
-pin/contant/creditcard, ma–vr toegang 17.00–06.00 (kantooruren voor medewerkers), 4 min lopen naar het centrum,
+pin/contant/creditcard, ma–vr toegang 17.00–06.00; parkeerdek (id=101): 125 plaatsen, doorrijhoogte 2,50 m, zelfde inrit, tarief en tijden (kantooruren voor medewerkers), 4 min lopen naar het centrum,
 "laadpunten aanwezig". Route: Google Maps (Vestdijk eenrichting richting noorden, stoplicht bij Ten Hagestraat/Kanaalstraat).
 
 ## TE BEVESTIGEN voor druk

@@ -39,6 +39,8 @@ VARS = {
     "naam": "Parking DLL",
     "sub": "Avond- & weekendgarage",
     "plaatsen": "284 plaatsen",
+    "plaatsen_garage": "284",   # Parking DLL (Garage), ondergronds, doorrijhoogte 2,05 m (parkingyou.nl id=5)
+    "plaatsen_dek": "125",      # Parking DLL Parkeerdek, doorrijhoogte 2,50 m (parkingyou.nl id=101), zelfde tarief en tijden
     "overdekt": "Overdekt",
     "hoogte": "2,05 m",
     "laadpunten": "XX",                    # TE BEVESTIGEN: aantal laadpunten staat nergens online
@@ -525,6 +527,17 @@ def variant_combi():
         y += 11.5
     ko.text(BOLD, "open", 7.0, x, y - 1.0, "start")
     ko.text(REG, VARS["open_1"], REG.fit(VARS["open_1"], 6.0, pw(6) - 2 * M), x, y + 8.0, "start")
+    # spaces: underground garage and the parking deck (same entrance, tariff and hours)
+    rows = [[(BOLD, VARS["plaatsen_garage"]), (REG, " ondergronds")],
+            [(BOLD, VARS["plaatsen_dek"]), (REG, " op het dek")]]
+    ps = min((pw(6) - 2 * M) / sum(f.width(t, 1.0) for f, t in r) for r in rows)
+    ps = min(ps, 7.6)
+    ko.text(REG, "Parkeerplaatsen", REG.fit("Parkeerplaatsen", 6.0, pw(6) - 2 * M), x, y + 22.0, "start")
+    py = y + 31.0
+    for r in rows:
+        pth, _ = rich(r, ps, x, py)
+        ko.add(pth)
+        py += ps * 1.3
 
     # pane 6: the price in the beeldmerk bubble (frosted bubble, teal price), day maximum under it
     bw = pw(5) - 6.0
