@@ -35,6 +35,7 @@ parkingyou.nl of gemeten via OpenStreetMap; aantallen locaties geteld op de pagi
 | Reserveren in 3 tikken (per locatie) | 13 | `reserveren` |
 | Filmavond (Pathé-tarief) | 4 | `filmavond` |
 | Welk abonnement past bij jou? | 16 | `welk-abonnement` |
+| Zo betaal je (contant of EasyPark) | 8 | `zo-betaal-je` |
 
 ## Ronde 1, nog te maken
 
@@ -71,6 +72,7 @@ parkingyou.nl of gemeten via OpenStreetMap; aantallen locaties geteld op de pagi
 | 21 | ~~Reserveren in 3 tikken~~ gemaakt (13) | De telefoon uit de Light-video per boekbare locatie: datum kiezen, prijs zonder reservering doorgestreept naast de prijs met reservering, plek bevestigd. | tarief met en zonder reservering, kentekenherkenning | 13 boekbaar (zonder DLL) |
 | 22 | ~~Filmavond~~ gemaakt (4) | Bioscoopzaal: het doek telt af 3-2-1 en toont dan het parkeertarief voor Pathé-bezoekers, met popcorn in de zaal. | Pathé-tarief op de pagina | 4 |
 | 23 | ~~Welk abonnement past bij jou?~~ gemaakt (16) | Kaarten per abonnementsvorm als persoon ("Je werkt hier", "Je woont hier", "'s avonds en in het weekend"), die een voor een oplichten met prijs per maand. | abonnementen op de pagina | 16 |
+| 24 | ~~Zo betaal je~~ gemaakt (8) | Betaalautomaat: pinpas en creditcard tikken, dan munt en briefje (contant) of de EasyPark-app. "Liever contant betalen?" | betaalmogelijkheden op de pagina | 8 (4 contant, 4 EasyPark) |
 
 Nog open (input nodig): #19 Uitgaansagenda (lijst met evenementen per plek), #20 Wat parkeerders zeggen (echte recensies), #8 Het momentje koopzondag (data koopzondagen).
 

@@ -395,3 +395,15 @@ three facts and the end screen "Vraag een abonnement aan". 14.5 s, 9:16 (`Abo-<s
 ```bash
 node scripts/render-locaties.mjs --abo                # to out/welk-abonnement/ and out/welk-abonnement-youtube/
 ```
+
+## Payment spots (BetaalSpot, "Zo betaal je")
+
+`src/BetaalSpot.tsx`: a pay terminal in one SVG. A debit card taps the reader, then a credit card, then either a coin and
+a banknote go into their slots (cash) or a phone with the EasyPark app shows "Betaald" (app). Each payment ticks a chip.
+Hook "Liever contant betalen?" or "Betalen met een app?". Then three facts and the shared end screen. 14.3 s, 9:16
+(`Betaal-<slug>`) and 16:9 (`BetaalYT-<slug>`). `src/betalen.ts` holds the 8 locations whose page lists cash (4) or
+EasyPark (4) besides PIN and creditcard. EasyPark as text only.
+
+```bash
+node scripts/render-locaties.mjs --betaal             # to out/zo-betaal-je/ and out/zo-betaal-je-youtube/
+```

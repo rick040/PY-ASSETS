@@ -53,6 +53,8 @@ import {FILM_SIZE, FilmSpot, filmTimeline} from './FilmSpot';
 import {filmavonden} from './filmavonden';
 import {ABO_SIZE, AboSpot, aboTimeline} from './AboSpot';
 import {abonnementen} from './abonnementen';
+import {BETAAL_SIZE, BetaalSpot, betaalTimeline} from './BetaalSpot';
+import {betalen} from './betalen';
 import {vraagsets} from './vragen';
 import {
   ARTIS_DUUR,
@@ -441,6 +443,19 @@ export const Root: React.FC = () => (
           fps={60}
           {...ABO_SIZE[formaat]}
           defaultProps={{abo: s, formaat}}
+        />
+      )),
+    )}
+    {betalen.flatMap((s) =>
+      (['staand', 'liggend'] as const).map((formaat) => (
+        <Composition
+          key={`betaal-${formaat}-${s.slug}`}
+          id={`${formaat === 'staand' ? 'Betaal' : 'BetaalYT'}-${s.slug}`}
+          component={BetaalSpot}
+          durationInFrames={betaalTimeline().duration}
+          fps={60}
+          {...BETAAL_SIZE[formaat]}
+          defaultProps={{betaal: s, formaat}}
         />
       )),
     )}
