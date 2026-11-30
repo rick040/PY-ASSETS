@@ -60,4 +60,4 @@ pin/contant/creditcard, ma–vr toegang 17.00–06.00 (kantooruren voor medewerk
 4. **Richting**: wie voor het raam staat, heeft het kruispunt met de Kanaalstraat aan de linkerkant (noorden). De pijl is daarom
    bewust een verkeersbordpijl (rechtdoor, dan rechtsaf, zoals de automobilist rijdt) en geen horizontale pijl op het raam.
 5. **Kleur teal**: proefdruk op de gekozen matglasfolie; PMS 3025 C op transparant/matglas oogt lichter dan op wit.
-5. **Logo**: eenkleurig teal (sluit aan op de vraag van DLL) of in de officiële kleuren; kies een van de twee bestanden.
+6. **Logo**: eenkleurig teal (sluit aan op de vraag van DLL) of in de officiële kleuren; kies een van de twee bestanden.
