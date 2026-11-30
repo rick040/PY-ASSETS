@@ -150,13 +150,15 @@ class Layer:
     def text(self, font, s, size, x, y, anchor="middle", track=0.0):
         t = pathops.Path()
         font.draw(t.getPen(), s, size, x, y, anchor, track)
-        self.p.addPath(t)
+        self.p.addPath(pathops.simplify(t, fix_winding=False))     # the font's own nonzero rule
 
     def add(self, path):
-        self.p.addPath(path)
+        self.p.addPath(canonical(path))
 
     def d(self):
-        return to_d(pathops.simplify(self.p, fix_winding=True)) if list(self.p.verbs) else ""
+        # every part is canonical (outer contours one way, holes the other), so a nonzero simplify is a true union:
+        # where two shapes overlap (a figure's bag over the panel) the overlap stays ink instead of becoming a hole
+        return to_d(pathops.simplify(self.p, fix_winding=False)) if list(self.p.verbs) else ""
 
 
 def rect(x, y, w, h, r=0.0):
@@ -198,11 +200,17 @@ def minus(a, b):
     return pathops.op(a, b, pathops.PathOp.DIFFERENCE, fix_winding=True)
 
 
+def canonical(p):
+    """One shape on its own, holes read even-odd, rewound so outer contours and holes turn opposite ways."""
+    return pathops.simplify(p, fix_winding=True)
+
+
 def union(*ps):
+    """True union of separate shapes (overlaps stay filled): canonicalise each, then simplify with nonzero."""
     out = pathops.Path()
     for p in ps:
-        out.addPath(p)
-    return pathops.simplify(out, fix_winding=True)
+        out.addPath(canonical(p))
+    return pathops.simplify(out, fix_winding=False)
 
 
 def parse_d(d):
@@ -307,7 +315,7 @@ def circle(cx_, cy_, r):
 def text_path(font, s, size, x, y, anchor="start", track=0.0):
     t = pathops.Path()
     font.draw(t.getPen(), s, size, x, y, anchor, track)
-    return t
+    return pathops.simplify(t, fix_winding=False)
 
 
 def rich(segments, size, x, y):
@@ -560,6 +568,25 @@ def variant_combi():
     ko.text(BOLD, VARS["laadpunten"], 13.0, x - 0.8, 88.0 + eh + 12.0, "start")
     ko.text(BOLD, "laadpunten", BOLD.fit("laadpunten", 8.4, pw(4) - 2 * M), x, 88.0 + eh + 20.5, "start")
 
+    # lower lights, subtle wayfinding: most drivers turn left at the traffic light towards the Heuvel and queue there
+    # at weekends; this garage is right. Question in pane 5, junction pictogram in pane 6 (right branch bold).
+    x = L(4) + M
+    ko.text(BOLD, "Geen zin in", BOLD.fit("Geen zin in", 7.0, pw(4) - 2 * M), x, LOW[0] + 14.0, "start")
+    ko.text(BOLD, "wachten?", BOLD.fit("Geen zin in", 7.0, pw(4) - 2 * M), x, LOW[0] + 22.5, "start")
+    ko.text(REG, "Ga bij het", REG.fit("Ga bij het", 6.0, pw(4) - 2 * M), x, LOW[0] + 33.5, "start")
+    ko.text(BOLD, "stoplicht rechts", BOLD.fit("stoplicht rechts", 6.0, pw(4) - 2 * M), x, LOW[0] + 41.0, "start")
+    jx, jy = cx(5), LOW[0] + 25.0                         # junction point
+    thin, thick, arm, head = 1.6, 4.2, 14.0, 4.5
+    ko.add(polyline_stroke([(jx, LOW[1] - 4.0), (jx, jy)], thick, cap=pathops.LineCap.BUTT_CAP))
+    ko.add(polyline_stroke([(jx, jy), (jx - arm, jy)], thin, cap=pathops.LineCap.BUTT_CAP))       # left: Heuvel
+    ko.add(polygon([(jx - arm, jy - head * 0.6), (jx - arm - head, jy), (jx - arm, jy + head * 0.6)]))
+    ko.add(polyline_stroke([(jx, jy), (jx, jy - arm + 2)], thin, cap=pathops.LineCap.BUTT_CAP))    # ahead: station
+    ko.add(polygon([(jx - head * 0.6, jy - arm + 2), (jx, jy - arm + 2 - head), (jx + head * 0.6, jy - arm + 2)]))
+    ko.add(polyline_stroke([(jx - thick / 2, jy), (jx + arm, jy)], thick, cap=pathops.LineCap.BUTT_CAP))  # right: DLL
+    ko.add(polygon([(jx + arm - 1.0, jy - head * 1.3), (jx + arm + head * 1.6, jy), (jx + arm - 1.0, jy + head * 1.3)]))
+    ko.text(REG, "Heuvel", 3.8, jx - arm - 1.0, jy + 8.0, "middle")
+    ko.text(REG, "Station", 3.8, jx, jy - arm - 6.0, "middle")
+    ko.text(BOLD, "DLL", 5.0, jx + arm + 2.0, jy + 10.0, "middle")
     ink.add(minus(field, union(ko.p, clip_window(bm))))
 
     # left window set, for pedestrians: large text above the figures
@@ -589,7 +616,8 @@ def variant_combi():
                         ("svg/atom/py-atom-figure-walk.svg", cx(2) + 2, 120.0),
                         ("svg/atom/py-atom-figure-bags-walk.svg", cx(3) + 3, 112.0)]:
         p_, fw, _ = atom(rel, 0, 0, h=fh, mirror=True)
-        ink.add(clip_window(place(p_, 1, xc - fw / 2, H - fh)))
+        left = rect(0, 0, L(4) - 7.0, H)                   # stop at the panel edge (inside the mullion)
+        ink.add(pathops.op(place(p_, 1, xc - fw / 2, H - fh), left, pathops.PathOp.INTERSECTION, fix_winding=True))
     return [("druk-teal", ink.d(), TEAL, 1.0)]
 
 

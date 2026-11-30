@@ -51,6 +51,9 @@ DLL-teal `#004656` vervangt PY-Blauw, één inktkleur. Eén geheel: de grote vor
      "Parking DLL", "Avond & weekend open, ma–vr vanaf 17.00" en "Parkeerplaatsen: 284 ondergronds, 125 op het dek". Ruit 6: de prijs in het ParkingYou-beeldmerk (spreekbel, "€1,50 per half uur",
      vet cursief en 6,8 graden schuin, regel 19) met "max. € 15 per dag". Ruit 5 (als laatste gezien, vlak voor het stoplicht): routepijl
      "Inrit Kanaalstraat, bij het stoplicht rechts" en "XX laadpunten". Rechtsonder een afgesneden beeldmerk.
+   * Onderlichten van het paneel, subtiele wayfinding: bij het stoplicht slaan de meeste automobilisten links af richting de Heuvel en staan
+     daar in het weekend in de file; deze garage is rechts. Ruit 5: "Geen zin in wachten? Ga bij het stoplicht rechts". Ruit 6: kruispunt-pictogram
+     met dunne pijlen links (Heuvel) en rechtdoor (Station) en een dikke pijl rechts (DLL). Q-Park wordt bewust niet bij naam genoemd.
    * Links, voor voetgangers: logo met kop "Jouw avondje uit start hier!" (ruit 2), "4 min lopen naar het centrum" (ruit 3),
      "Reserveer online op parkingyou.nl" (ruit 4), en daaronder drie grote ParkingYou-poppetjes (ongeveer 1,2 m) die richting de inrit lopen.
    * Koppen 9 tot 15 cm korps.
