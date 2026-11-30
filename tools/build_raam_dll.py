@@ -269,7 +269,6 @@ def atom_raw(rel, x, y, w, colours):
 ICON_T, ICON_B = 18.0, 62.0     # icon zone (cm from the top of the upper light)
 HEAD, SUB = 77.0, 86.0          # headline and support baselines
 HEAD_PT, SUB_PT = 8.4, 5.4      # Ubuntu Bold headline, Ubuntu Regular support line (em, cm)
-FIG_H = 104.0                   # height of the two big ParkingYou figures, feet on the bottom edge
 
 
 def build(logo="teal"):
@@ -313,10 +312,6 @@ def build(logo="teal"):
     teal.add(moon)
     message(6, VARS["wanneer"], VARS["open_1"])
 
-    # P7 + P8: ParkingYou shopper walking towards the entrance (mirrored), feet in the lower light
-    shop, sw, sh = atom("svg/atom/py-atom-figure-bags-walk.svg", 0, 0, h=FIG_H, mirror=True)
-    grey.add(place(shop, 1, W - sw + 2.0, H - FIG_H))
-
     # ---- partij links (dichtst bij het kruispunt): merk, route, laden
     # P2: ParkingYou logo, built like the other panes: beeldmerk as the icon, wordmark on the headline
     x = cx(1)
@@ -332,10 +327,6 @@ def build(logo="teal"):
         _, vw, vh = atom_paths("svg/atom/py-atom-logo-wordmark-color.svg")
         g, _ = atom_raw("svg/atom/py-atom-logo-wordmark-color.svg", x - wm_w / 2, HEAD + 3.2 - vh * wm_w / vw, wm_w, {})
         extra.append(g)
-
-    # P1 + P2: big waving ParkingYou figure, raised hand in the narrow pane
-    fig, fw, fh = atom("svg/atom/py-atom-figure-wave.svg", 0, 0, h=FIG_H)
-    grey.add(place(fig, 1, 2.0, H - FIG_H))
 
     # P3: route to the entrance: road-sign arrow (ahead, then right at the traffic light)
     x = cx(2)

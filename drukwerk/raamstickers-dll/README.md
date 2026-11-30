@@ -13,15 +13,14 @@ laten inrijden. Daarom staan de route naar de inrit, het tarief, de openingstijd
 Opnieuw bouwen: `python3 -I tools/build_raam_dll.py` (bouwt beide varianten). Alle teksten en feiten staan bovenin het script in `VARS`.
 Nodig: `fonttools`, `uharfbuzz`, `skia-pathops`, `segno`, en Playwright voor de preview.
 
-## Indeling (versie 3, na de straatfoto)
+## Indeling (versie 3, na de straatfoto, zonder poppetjes)
 
 De ramen worden vooral schuin gezien vanuit een rijdende auto op de Vestdijk, op een gebogen glaspui. Daarom geldt:
 één boodschap per ruit, groot, en niets kleins. Elke ruit is hetzelfde opgebouwd: icoon in één vaste zone, één kop
-op één vaste basislijn, hooguit één korte regel eronder. Geen lijntjes, geen QR, geen tagline, geen extra tekst.
+op één vaste basislijn, hooguit één korte regel eronder. Geen poppetjes, lijntjes, QR, tagline of extra tekst.
 
 Partij links (dichtst bij het kruispunt Vestdijk/Kanaalstraat):
 
-1. + 2. Groot zwaaiend ParkingYou-poppetje onderin (`py-atom-figure-wave`), hand in de smalle ruit.
 2. ParkingYou: beeldmerk als icoon, woordmerk als kop.
 3. Route: verkeersbordpijl (rechtdoor, dan rechts), "Kanaalstraat", "inrit garage".
 4. Laden: EV-pictogram, "XX laadpunten".
@@ -31,16 +30,16 @@ Partij rechts (gebogen hoek, die zien automobilisten het eerst):
 5. P-garagesymbool, "Parking DLL".
 6. Spreekbel met "€ 1,50 per half uur" (uitgespaard), kop "Dagkaart € 15".
 7. Maan, "Avond & weekend", "ma–vr vanaf 17.00" (overdag is de garage voor de medewerkers van het gebouw).
-7. + 8. Groot ParkingYou-poppetje met boodschappentassen onderin (`py-atom-figure-bags-walk`, gespiegeld, loopt richting inrit).
 
 Iconen 18–62 cm vanaf de bovenkant van het bovenlicht, koppen op 77 cm (Ubuntu Bold, tot 8,4 cm korps), regel eronder op 86 cm.
-De poppetjes zijn 104 cm hoog en staan op de onderrand. De rest is matglas (privacy).
+De smalle randruiten (1 en 8) en alle onderlichten blijven leeg matglas (privacy). De grote afgesneden poppetjes
+van het oude ontwerp zijn bewust weggelaten: die maakten het raam onrustig.
 
 ## Kleur
 
 * Teal `#004656`: de kleur die DLL zelf aanleverde ("Teal Light", PMS 3025 C, CMYK 86/19/0/66, dichtstbijzijnde RAL 5020 Ocean Blue).
   Alleen voor de iconen: logo (eenkleurige variant), routepijl, EV-pictogram, P-symbool, spreekbel met tarief, maan.
-* Grijs `#575756`: grijs van de poppetjes en tekst uit het vorige DLL-raamontwerp.
+* Grijs `#575756`: tekstgrijs uit het vorige DLL-raamontwerp, voor de koppen.
 * Matglasfolie: materiaal, geen inkt. In het bestand vlak `#DCDDDF` als aanduiding.
 * De prijs in de spreekbel en de pijl in het routevlak zijn uitgespaard: daar zit geen inkt en zie je de matglasfolie.
 
