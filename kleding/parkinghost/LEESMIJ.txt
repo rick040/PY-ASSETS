@@ -1,15 +1,28 @@
 ParkingYou: bedrijfskleding parkinghost, drukklare bestanden
 =============================================================
 
+Twee delen:
+  1. De collectie met persoonlijkheid (mappen 04 tot en met 08). Begin met 00-lookbook-parkinghost-collectie.pdf:
+     mock-ups, de vijf prints, maten, plaatsing, kleuren en de keuzes die gemaakt moeten worden.
+  2. De basisset met alleen het logo (mappen 01 tot en met 03). Begin met 00-drukspecificatie-kleding-parkinghost.pdf.
+
+Collectie (elke print in een versie 'donker' en 'licht')
+  04-rug-vraag-het-mij/    spreekballon "Vraag het mij! / Ask me!", rug, 260 x 314 mm, 1 kleur
+  05-borst-naampil/        pil met zwaaiende host en 'parkinghost', borst, 90 x 22 mm, 1 kleur (per naam te maken)
+  06-nek-gastvrijheid/     "maximale gastvrijheid 100%" met hoogtebalkstrepen, rug onder de kraag, 200 x 21 mm
+  07-voor-display-vrij/    VOL/VRIJ-display "VRIJ om je te helpen", voorkant hoodie of t-shirt, 220 x 109 mm
+  08-mouw-host/            zwaaiende host met pet, mouw, 38 x 70 mm, 1 kleur
+
+Basisset
 Begin met 00-drukspecificatie-kleding-parkinghost.pdf. Daarin staan de plaatsing en maten,
 welke kleurversie op welk textiel hoort, de kleuren (CMYK, HEX, RAL), de technieken en de stappen tot productie.
 
-Mappen
+Mappen basisset
   01-borst/   logo liggend, borst links, 90 x 25 mm
   02-rug/     logo staand met PARKINGHOST, rug, 250 x 212 mm
   03-mouw/    beeldmerk, mouw of pet, 41 x 50 mm (optioneel)
 
-Vijf kleurversies per positie
+Vijf kleurversies per positie (basisset)
   kleur          PY-Blauw, PY-Aqua, wit      wit en licht textiel
   diapositief    wit, PY-Aqua                donker textiel (navy, zwart, antraciet)
   1kleur-wit     wit                         donker textiel, borduren, flex, transfer

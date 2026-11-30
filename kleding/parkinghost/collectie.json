@@ -1,0 +1,148 @@
+[
+ {
+  "placement": "04-rug-vraag-het-mij",
+  "label": "Rug: Vraag het mij!",
+  "version": "donker",
+  "version_label": "voor donker textiel (navy, zwart, antraciet)",
+  "file": "04-rug-vraag-het-mij/py-kleding-rug-vraag-het-mij-donker-260x314mm",
+  "width_mm": 260.0,
+  "height_mm": 313.6,
+  "spots": [
+   "PY-Aqua"
+  ],
+  "placement_advice": "Gecentreerd op de rug, bovenkant ca. 110 mm onder de kraagnaad (onder de nekprint).",
+  "technique": "zeefdruk 1 kleur, DTF"
+ },
+ {
+  "placement": "04-rug-vraag-het-mij",
+  "label": "Rug: Vraag het mij!",
+  "version": "licht",
+  "version_label": "voor wit en licht textiel, ook signaalgeel",
+  "file": "04-rug-vraag-het-mij/py-kleding-rug-vraag-het-mij-licht-260x314mm",
+  "width_mm": 260.0,
+  "height_mm": 313.6,
+  "spots": [
+   "PY-Blauw"
+  ],
+  "placement_advice": "Gecentreerd op de rug, bovenkant ca. 110 mm onder de kraagnaad (onder de nekprint).",
+  "technique": "zeefdruk 1 kleur, DTF"
+ },
+ {
+  "placement": "05-borst-naampil",
+  "label": "Borst links: naampil met zwaaiende host",
+  "version": "donker",
+  "version_label": "voor donker textiel (navy, zwart, antraciet)",
+  "file": "05-borst-naampil/py-kleding-borst-naampil-donker-90x22mm",
+  "width_mm": 90.2,
+  "height_mm": 22.0,
+  "spots": [
+   "Wit"
+  ],
+  "placement_advice": "Borst links, bovenkant ca. 180 mm onder het hoogste schouderpunt. Per medewerker met naam (zie map namen/).",
+  "technique": "flex of DTF per naam, zeefdruk zonder naam"
+ },
+ {
+  "placement": "05-borst-naampil",
+  "label": "Borst links: naampil met zwaaiende host",
+  "version": "licht",
+  "version_label": "voor wit en licht textiel, ook signaalgeel",
+  "file": "05-borst-naampil/py-kleding-borst-naampil-licht-90x22mm",
+  "width_mm": 90.2,
+  "height_mm": 22.0,
+  "spots": [
+   "PY-Blauw"
+  ],
+  "placement_advice": "Borst links, bovenkant ca. 180 mm onder het hoogste schouderpunt. Per medewerker met naam (zie map namen/).",
+  "technique": "flex of DTF per naam, zeefdruk zonder naam"
+ },
+ {
+  "placement": "06-nek-gastvrijheid",
+  "label": "Nek: maximale gastvrijheid 100%",
+  "version": "donker",
+  "version_label": "voor donker textiel (navy, zwart, antraciet)",
+  "file": "06-nek-gastvrijheid/py-kleding-nek-maximale-gastvrijheid-donker-200x21mm",
+  "width_mm": 200.0,
+  "height_mm": 21.2,
+  "spots": [
+   "Wit",
+   "PY-Oranje"
+  ],
+  "placement_advice": "Rug, gecentreerd, bovenkant ca. 40 mm onder de kraagnaad.",
+  "technique": "zeefdruk 2 kleuren, DTF"
+ },
+ {
+  "placement": "06-nek-gastvrijheid",
+  "label": "Nek: maximale gastvrijheid 100%",
+  "version": "licht",
+  "version_label": "voor wit en licht textiel, ook signaalgeel",
+  "file": "06-nek-gastvrijheid/py-kleding-nek-maximale-gastvrijheid-licht-200x21mm",
+  "width_mm": 200.0,
+  "height_mm": 21.2,
+  "spots": [
+   "PY-Blauw",
+   "PY-Oranje"
+  ],
+  "placement_advice": "Rug, gecentreerd, bovenkant ca. 40 mm onder de kraagnaad.",
+  "technique": "zeefdruk 2 kleuren, DTF"
+ },
+ {
+  "placement": "07-voor-display-vrij",
+  "label": "Voorkant: VOL/VRIJ display",
+  "version": "donker",
+  "version_label": "voor donker textiel (navy, zwart, antraciet)",
+  "file": "07-voor-display-vrij/py-kleding-voor-display-vrij-donker-220x109mm",
+  "width_mm": 220.0,
+  "height_mm": 108.9,
+  "spots": [
+   "PY-Zwart",
+   "PY-Aqua",
+   "Wit"
+  ],
+  "placement_advice": "Voorkant t-shirt of hoodie, gecentreerd, bovenkant ca. 90 mm onder de kraag. Evenementen en teamkleding.",
+  "technique": "DTF of zeefdruk 3 kleuren"
+ },
+ {
+  "placement": "07-voor-display-vrij",
+  "label": "Voorkant: VOL/VRIJ display",
+  "version": "licht",
+  "version_label": "voor wit en licht textiel, ook signaalgeel",
+  "file": "07-voor-display-vrij/py-kleding-voor-display-vrij-licht-220x109mm",
+  "width_mm": 220.0,
+  "height_mm": 108.9,
+  "spots": [
+   "PY-Zwart",
+   "PY-Aqua",
+   "PY-Blauw"
+  ],
+  "placement_advice": "Voorkant t-shirt of hoodie, gecentreerd, bovenkant ca. 90 mm onder de kraag. Evenementen en teamkleding.",
+  "technique": "DTF of zeefdruk 3 kleuren"
+ },
+ {
+  "placement": "08-mouw-host",
+  "label": "Mouw: zwaaiende host",
+  "version": "donker",
+  "version_label": "voor donker textiel (navy, zwart, antraciet)",
+  "file": "08-mouw-host/py-kleding-mouw-zwaaiende-host-donker-38x70mm",
+  "width_mm": 37.6,
+  "height_mm": 70.0,
+  "spots": [
+   "PY-Aqua"
+  ],
+  "placement_advice": "Linkermouw, midden bovenarm, ca. 60 mm onder de schoudernaad.",
+  "technique": "zeefdruk 1 kleur, flex, borduren"
+ },
+ {
+  "placement": "08-mouw-host",
+  "label": "Mouw: zwaaiende host",
+  "version": "licht",
+  "version_label": "voor wit en licht textiel, ook signaalgeel",
+  "file": "08-mouw-host/py-kleding-mouw-zwaaiende-host-licht-38x70mm",
+  "width_mm": 37.6,
+  "height_mm": 70.0,
+  "spots": [
+   "PY-Blauw"
+  ],
+  "placement_advice": "Linkermouw, midden bovenarm, ca. 60 mm onder de schoudernaad.",
+  "technique": "zeefdruk 1 kleur, flex, borduren"
+ }
+]
