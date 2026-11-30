@@ -1,0 +1,29 @@
+ParkingYou: bedrijfskleding parkinghost, drukklare bestanden
+=============================================================
+
+Begin met 00-drukspecificatie-kleding-parkinghost.pdf. Daarin staan de plaatsing en maten,
+welke kleurversie op welk textiel hoort, de kleuren (CMYK, HEX, RAL), de technieken en de stappen tot productie.
+
+Mappen
+  01-borst/   logo liggend, borst links, 90 x 25 mm
+  02-rug/     logo staand met PARKINGHOST, rug, 250 x 212 mm
+  03-mouw/    beeldmerk, mouw of pet, 41 x 50 mm (optioneel)
+
+Vijf kleurversies per positie
+  kleur          PY-Blauw, PY-Aqua, wit      wit en licht textiel
+  diapositief    wit, PY-Aqua                donker textiel (navy, zwart, antraciet)
+  1kleur-wit     wit                         donker textiel, borduren, flex, transfer
+  1kleur-blauw   PY-Blauw                    wit en licht textiel
+  1kleur-zwart   PY-Zwart                    signaalkleding geel of oranje (hi-vis)
+
+Vier formaten per versie
+  .pdf  vector, ware grootte, benoemde steunkleuren met CMYK als alternatief
+  .eps  vector, ware grootte, benoemde steunkleuren
+  .svg  vector, millimeters
+  .png  300 dpi, transparante achtergrond, ware grootte
+
+Let op
+  - Witte bestanden lijken in een viewer leeg op een witte achtergrond; dat klopt.
+  - Het huisstijlhandboek legt geen Pantone of garenkleuren vast. Laat de drukker de dichtstbijzijnde
+    kleur kiezen op basis van CMYK en keur een fysieke proef goed voor de productie.
+  - PARKINGHOST op de rug is een voorstel; zonder tekst kan ook (vraag de drukker het staande logo te gebruiken).

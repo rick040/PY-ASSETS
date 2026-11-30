@@ -1,0 +1,206 @@
+[
+ {
+  "placement": "01-borst",
+  "label": "Borst links: logo liggend",
+  "version": "kleur",
+  "version_label": "Kleur (PY-Blauw, PY-Aqua, wit)",
+  "textile": "wit en licht textiel",
+  "file": "01-borst/py-kleding-borst-logo-kleur-90x25mm",
+  "width_mm": 90.0,
+  "height_mm": 24.8,
+  "spots": [
+   "PY-Blauw",
+   "Wit",
+   "PY-Aqua"
+  ]
+ },
+ {
+  "placement": "01-borst",
+  "label": "Borst links: logo liggend",
+  "version": "diapositief",
+  "version_label": "Diapositief (wit, PY-Aqua)",
+  "textile": "donker textiel: navy, zwart, antraciet",
+  "file": "01-borst/py-kleding-borst-logo-diapositief-90x25mm",
+  "width_mm": 90.0,
+  "height_mm": 24.8,
+  "spots": [
+   "Wit",
+   "PY-Aqua"
+  ]
+ },
+ {
+  "placement": "01-borst",
+  "label": "Borst links: logo liggend",
+  "version": "1kleur-wit",
+  "version_label": "1 kleur wit",
+  "textile": "donker textiel, borduren, flex of transfer in 1 kleur",
+  "file": "01-borst/py-kleding-borst-logo-1kleur-wit-90x25mm",
+  "width_mm": 90.0,
+  "height_mm": 24.8,
+  "spots": [
+   "Wit"
+  ]
+ },
+ {
+  "placement": "01-borst",
+  "label": "Borst links: logo liggend",
+  "version": "1kleur-blauw",
+  "version_label": "1 kleur PY-Blauw",
+  "textile": "wit en licht textiel, 1 kleur",
+  "file": "01-borst/py-kleding-borst-logo-1kleur-blauw-90x25mm",
+  "width_mm": 90.0,
+  "height_mm": 24.8,
+  "spots": [
+   "PY-Blauw"
+  ]
+ },
+ {
+  "placement": "01-borst",
+  "label": "Borst links: logo liggend",
+  "version": "1kleur-zwart",
+  "version_label": "1 kleur PY-Zwart",
+  "textile": "signaalkleding geel of oranje (hi-vis)",
+  "file": "01-borst/py-kleding-borst-logo-1kleur-zwart-90x25mm",
+  "width_mm": 90.0,
+  "height_mm": 24.8,
+  "spots": [
+   "PY-Zwart"
+  ]
+ },
+ {
+  "placement": "02-rug",
+  "label": "Rug: logo staand met PARKINGHOST",
+  "version": "kleur",
+  "version_label": "Kleur (PY-Blauw, PY-Aqua, wit)",
+  "textile": "wit en licht textiel",
+  "file": "02-rug/py-kleding-rug-parkinghost-kleur-250x212mm",
+  "width_mm": 250.0,
+  "height_mm": 212.5,
+  "spots": [
+   "PY-Blauw",
+   "Wit",
+   "PY-Aqua"
+  ]
+ },
+ {
+  "placement": "02-rug",
+  "label": "Rug: logo staand met PARKINGHOST",
+  "version": "diapositief",
+  "version_label": "Diapositief (wit, PY-Aqua)",
+  "textile": "donker textiel: navy, zwart, antraciet",
+  "file": "02-rug/py-kleding-rug-parkinghost-diapositief-250x212mm",
+  "width_mm": 250.0,
+  "height_mm": 212.5,
+  "spots": [
+   "Wit",
+   "PY-Aqua"
+  ]
+ },
+ {
+  "placement": "02-rug",
+  "label": "Rug: logo staand met PARKINGHOST",
+  "version": "1kleur-wit",
+  "version_label": "1 kleur wit",
+  "textile": "donker textiel, borduren, flex of transfer in 1 kleur",
+  "file": "02-rug/py-kleding-rug-parkinghost-1kleur-wit-250x212mm",
+  "width_mm": 250.0,
+  "height_mm": 212.5,
+  "spots": [
+   "Wit"
+  ]
+ },
+ {
+  "placement": "02-rug",
+  "label": "Rug: logo staand met PARKINGHOST",
+  "version": "1kleur-blauw",
+  "version_label": "1 kleur PY-Blauw",
+  "textile": "wit en licht textiel, 1 kleur",
+  "file": "02-rug/py-kleding-rug-parkinghost-1kleur-blauw-250x212mm",
+  "width_mm": 250.0,
+  "height_mm": 212.5,
+  "spots": [
+   "PY-Blauw"
+  ]
+ },
+ {
+  "placement": "02-rug",
+  "label": "Rug: logo staand met PARKINGHOST",
+  "version": "1kleur-zwart",
+  "version_label": "1 kleur PY-Zwart",
+  "textile": "signaalkleding geel of oranje (hi-vis)",
+  "file": "02-rug/py-kleding-rug-parkinghost-1kleur-zwart-250x212mm",
+  "width_mm": 250.0,
+  "height_mm": 212.5,
+  "spots": [
+   "PY-Zwart"
+  ]
+ },
+ {
+  "placement": "03-mouw",
+  "label": "Mouw of pet: beeldmerk",
+  "version": "kleur",
+  "version_label": "Kleur (PY-Blauw, PY-Aqua, wit)",
+  "textile": "wit en licht textiel",
+  "file": "03-mouw/py-kleding-mouw-beeldmerk-kleur-41x50mm",
+  "width_mm": 41.5,
+  "height_mm": 50.0,
+  "spots": [
+   "PY-Blauw",
+   "Wit",
+   "PY-Aqua"
+  ]
+ },
+ {
+  "placement": "03-mouw",
+  "label": "Mouw of pet: beeldmerk",
+  "version": "diapositief",
+  "version_label": "Diapositief (wit, PY-Aqua)",
+  "textile": "donker textiel: navy, zwart, antraciet",
+  "file": "03-mouw/py-kleding-mouw-beeldmerk-diapositief-41x50mm",
+  "width_mm": 41.5,
+  "height_mm": 50.0,
+  "spots": [
+   "Wit",
+   "PY-Aqua"
+  ]
+ },
+ {
+  "placement": "03-mouw",
+  "label": "Mouw of pet: beeldmerk",
+  "version": "1kleur-wit",
+  "version_label": "1 kleur wit",
+  "textile": "donker textiel, borduren, flex of transfer in 1 kleur",
+  "file": "03-mouw/py-kleding-mouw-beeldmerk-1kleur-wit-41x50mm",
+  "width_mm": 41.5,
+  "height_mm": 50.0,
+  "spots": [
+   "Wit"
+  ]
+ },
+ {
+  "placement": "03-mouw",
+  "label": "Mouw of pet: beeldmerk",
+  "version": "1kleur-blauw",
+  "version_label": "1 kleur PY-Blauw",
+  "textile": "wit en licht textiel, 1 kleur",
+  "file": "03-mouw/py-kleding-mouw-beeldmerk-1kleur-blauw-41x50mm",
+  "width_mm": 41.5,
+  "height_mm": 50.0,
+  "spots": [
+   "PY-Blauw"
+  ]
+ },
+ {
+  "placement": "03-mouw",
+  "label": "Mouw of pet: beeldmerk",
+  "version": "1kleur-zwart",
+  "version_label": "1 kleur PY-Zwart",
+  "textile": "signaalkleding geel of oranje (hi-vis)",
+  "file": "03-mouw/py-kleding-mouw-beeldmerk-1kleur-zwart-41x50mm",
+  "width_mm": 41.5,
+  "height_mm": 50.0,
+  "spots": [
+   "PY-Zwart"
+  ]
+ }
+]

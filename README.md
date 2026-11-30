@@ -18,6 +18,7 @@ Elements can be combined into new signage, price stickers (deelfolie), info pylo
 | `docs/print-rules.md` | Decisions, colour drift, layout and copy drift, production findings and the rules observed in print (observed in print, not official handbook rules). |
 | `docs/print-phase1-inventory.md` | The PM-137 inventory the print build is based on. |
 | `source/print/` | The 22 print source PDFs (20 print files, the partner package slide and `TerminalStickers_September2026.pdf`, one sheet with 21 terminal stickers). |
+| `kleding/parkinghost/` | Workwear kit for the parking hosts (Dutch, print-ready): chest logo, back print (stacked logo plus PARKINGHOST), sleeve beeldmerk, each in five colour versions as PDF and EPS (true size, named spot colours with CMYK alternates), SVG and PNG 300 dpi, plus a three-page print spec `00-drukspecificatie-kleding-parkinghost.pdf`. Built by `tools/build_kleding.py`; zipped as `dist/parkingyou-kleding-parkinghost.zip`. |
 | `fonts/` | Ubuntu (8 styles) under the Ubuntu Font Licence 1.0. Install them to see live text correctly. |
 | `tools/` | Extraction and build scripts (see `tools/README.md`). |
 | `docs/phase1-inventory.md` | The inventory the build is based on: element tables, inconsistencies found in the handbook, suggested additions. |
@@ -74,6 +75,7 @@ python3 -I tools/build_overview.py --src source/handbook.pdf     # overview/park
 python3 -I tools/validate.py                                     # PDF labels, SVG names and manifest IDs match; colours; every SVG opens
 python3 -I tools/build_print.py                                  # PM-137: new print elements, applications/, applications.json, observed tokens (needs source/print/*.pdf)
 python3 -I tools/build_toepassingen.py                           # overview/parkingyou-toepassingen-overzicht.pdf
+python3 -I tools/build_kleding.py --zip                         # kleding/parkinghost/ and dist/parkingyou-kleding-parkinghost.zip (needs node playwright for the spec PDF)
 python3 -I tools/validate_print.py                               # print additions: IDs, trim plus bleed, cut contour, variables, colours, QR, PDF labels
 ```
 Requires Python 3 with `pymupdf`, `cairosvg`, `fonttools`, `numpy`, `Pillow`, `skia-pathops`, and the Ubuntu fonts from `fonts/` installed (copy to `~/.fonts` and run `fc-cache`).

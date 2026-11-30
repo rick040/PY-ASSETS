@@ -1,0 +1,79 @@
+%PDF-1.6
+%‚„œ”
+1 0 obj
+<< /FunctionType 2 /Domain [0 1] /C0 [0 0 0 0] /C1 [1.0000 0.8300 0.0000 0.1700] /N 1 >>
+endobj
+2 0 obj
+[/Separation /PY-Blauw /DeviceCMYK 1 0 R]
+endobj
+3 0 obj
+<< /FunctionType 2 /Domain [0 1] /C0 [0 0 0 0] /C1 [0.0000 0.0000 0.0000 0.0000] /N 1 >>
+endobj
+4 0 obj
+[/Separation /Wit /DeviceCMYK 3 0 R]
+endobj
+5 0 obj
+<< /FunctionType 2 /Domain [0 1] /C0 [0 0 0 0] /C1 [0.6900 0.0000 0.2100 0.0000] /N 1 >>
+endobj
+6 0 obj
+[/Separation /PY-Aqua /DeviceCMYK 5 0 R]
+endobj
+7 0 obj
+<< /Length 687 >>
+stream
+/CS0 cs 1 scn
+5.669 88.655 m
+5.669 121.098 31.973 147.402 64.421 147.402 c
+96.869 147.402 123.173 121.098 123.173 88.655 c
+123.173 56.213 96.869 29.909 64.421 29.909 c
+64.421 9.221 l
+64.421 7.030 62.018 5.669 60.150 6.812 c
+60.150 6.812 5.669 34.136 5.669 88.655 c
+f
+/CS1 cs 1 scn
+29.168 88.650 m
+29.168 108.122 44.954 123.898 64.421 123.898 c
+83.888 123.898 99.674 108.122 99.674 88.650 c
+99.674 69.183 83.888 53.402 64.421 53.402 c
+44.954 53.402 29.168 69.183 29.168 88.650 c
+f
+/CS2 cs 1 scn
+53.257 88.650 m
+53.257 94.817 58.259 99.814 64.421 99.814 c
+70.583 99.814 75.585 94.817 75.585 88.650 c
+75.585 82.483 70.583 77.486 64.421 77.486 c
+58.259 77.486 53.257 82.483 53.257 88.650 c
+f
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 9 0 R /MediaBox [0 0 128.842 153.071] /TrimBox [5.669 5.669 123.173 147.402] /ArtBox [5.669 5.669 123.173 147.402] /Resources << /ColorSpace << /CS0 2 0 R /CS1 4 0 R /CS2 6 0 R >> >> /Contents 7 0 R >>
+endobj
+9 0 obj
+<< /Type /Pages /Kids [8 0 R] /Count 1 >>
+endobj
+10 0 obj
+<< /Title (ParkingYou Mouw of pet: beeldmerk - Kleur (PY-Blauw, PY-Aqua, wit) - 41.5 x 50.0 mm) /Producer (py-assets tools/build_kleding.py) /Creator (py-assets) >>
+endobj
+11 0 obj
+<< /Type /Catalog /Pages 9 0 R >>
+endobj
+xref
+0 12
+0000000000 65535 f 
+0000000015 00000 n 
+0000000119 00000 n 
+0000000176 00000 n 
+0000000280 00000 n 
+0000000332 00000 n 
+0000000436 00000 n 
+0000000492 00000 n 
+0000001230 00000 n 
+0000001470 00000 n 
+0000001527 00000 n 
+0000001708 00000 n 
+trailer
+<< /Size 12 /Root 11 0 R /Info 10 0 R >>
+startxref
+1758
+%%EOF
