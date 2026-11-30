@@ -540,7 +540,9 @@ def variant_combi():
             [(BOLD, VARS["plaatsen_dek"]), (REG, " op het dek")]]
     ps = min((pw(6) - 2 * M) / sum(f.width(t, 1.0) for f, t in r) for r in rows)
     ps = min(ps, 7.6)
-    ko.text(REG, "Parkeerplaatsen", REG.fit("Parkeerplaatsen", 6.0, pw(6) - 2 * M), x, y + 22.0, "start")
+    ss = 9.0                                               # P sign instead of the word "Parkeerplaatsen"
+    sign = rect(x, y + 14.0, ss, ss, 1.8)
+    ko.add(minus(sign, text_path(BOLD, "P", 7.4, x + ss / 2, y + 14.0 + ss / 2 + 2.6, "middle")))
     py = y + 31.0
     for r in rows:
         pth, _ = rich(r, ps, x, py)
@@ -569,7 +571,7 @@ def variant_combi():
     ko.text(BOLD, "laadpunten", BOLD.fit("laadpunten", 8.4, pw(4) - 2 * M), x, 88.0 + eh + 20.5, "start")
 
     # lower lights, subtle wayfinding: most drivers turn left at the traffic light towards the Heuvel and queue there
-    # at weekends; this garage is right. Question in pane 5, junction pictogram in pane 6 (right branch bold).
+    # at weekends; this garage is right. Question in pane 5, junction pictogram in pane 6: left thin, right bold.
     x = L(4) + M
     ko.text(BOLD, "Geen zin in", BOLD.fit("Geen zin in", 7.0, pw(4) - 2 * M), x, LOW[0] + 14.0, "start")
     ko.text(BOLD, "wachten?", BOLD.fit("Geen zin in", 7.0, pw(4) - 2 * M), x, LOW[0] + 22.5, "start")
@@ -580,12 +582,9 @@ def variant_combi():
     ko.add(polyline_stroke([(jx, LOW[1] - 4.0), (jx, jy)], thick, cap=pathops.LineCap.BUTT_CAP))
     ko.add(polyline_stroke([(jx, jy), (jx - arm, jy)], thin, cap=pathops.LineCap.BUTT_CAP))       # left: Heuvel
     ko.add(polygon([(jx - arm, jy - head * 0.6), (jx - arm - head, jy), (jx - arm, jy + head * 0.6)]))
-    ko.add(polyline_stroke([(jx, jy), (jx, jy - arm + 2)], thin, cap=pathops.LineCap.BUTT_CAP))    # ahead: station
-    ko.add(polygon([(jx - head * 0.6, jy - arm + 2), (jx, jy - arm + 2 - head), (jx + head * 0.6, jy - arm + 2)]))
     ko.add(polyline_stroke([(jx - thick / 2, jy), (jx + arm, jy)], thick, cap=pathops.LineCap.BUTT_CAP))  # right: DLL
     ko.add(polygon([(jx + arm - 1.0, jy - head * 1.3), (jx + arm + head * 1.6, jy), (jx + arm - 1.0, jy + head * 1.3)]))
     ko.text(REG, "Heuvel", 3.8, jx - arm - 1.0, jy + 8.0, "middle")
-    ko.text(REG, "Station", 3.8, jx, jy - arm - 6.0, "middle")
     ko.text(BOLD, "DLL", 5.0, jx + arm + 2.0, jy + 10.0, "middle")
     ink.add(minus(field, union(ko.p, clip_window(bm))))
 
