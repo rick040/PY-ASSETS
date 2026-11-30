@@ -42,16 +42,17 @@ VARS = {
     "hoogte": "2,05 m",
     "laadpunten": "XX",                    # TE BEVESTIGEN: aantal laadpunten staat nergens online
     "inrit_straat": "Kanaalstraat",
+    "wanneer": "Avond & weekend",
     "route_1": "Bij het stoplicht",
-    "route_2": "rechtsaf",
+    "route_2": "rechtsaf",  # used as "inrit rechtsaf" under the street name
     "kop": ["Avondje", "de stad in?"],
     "kop_accent": "Parkeer hier.",
     "lopen": ["4 min lopen naar", "het centrum"],
     "tarief": "€ 1,50",
     "tarief_eenheid": "per half uur",
-    "dag": "Dagkaart € 15",
+    "dag": "Dagkaart € 15",  # pane 6 headline under the price bubble
     "online": "online vanaf € 12",
-    "open_1": "ma–vr 17.00–06.00",
+    "open_1": "ma–vr vanaf 17.00",
     "open_2": "za–zo hele dag",          # TE BEVESTIGEN: weekend niet letterlijk op de website
     "betalen": "pin · contant · creditcard",
     "url_kort": "parkingyou.nl",
@@ -263,165 +264,111 @@ def atom_raw(rel, x, y, w, colours):
 
 
 # ---------------------------------------------------------------- the design
-LOGO_W = 54.0   # width of the logo plus tagline lockup on the window, cm
-
-
-def logo_lockup(i, y, mode, teal, extra):
-    """ParkingYou logo (liggend) with the tagline "The other way of parking", geometry of
-    py-comp-lockup-logo-tagline-color: logo scaled 1.139, tagline 30.67 right / 26.55 down, Ubuntu 4.578 +0.0594 em."""
-    k = LOGO_W / 104.859
-    x = cx(i) - LOGO_W / 2
-    lw = 92.065 * 1.139 * k
-    if mode == "teal":
-        p, _, _ = atom("svg/atom/py-atom-logo-horizontal-black.svg", x, y, w=lw)
-        teal.add(p)
-        teal.text(REG, "The other way of parking", 4.578 * k, x + 30.6 * k, y + 26.55 * k, "start", 0.0594)
-    else:
-        g, _ = atom_raw("svg/atom/py-atom-logo-horizontal-color.svg", x, y, lw, {})
-        extra.append(g)
-        t = Layer()
-        t.text(REG, "The other way of parking", 4.578 * k, x + 30.6 * k, y + 26.55 * k, "start", 0.0594)
-        extra.append(f'<path d="{t.d()}" fill="#32B9CD"/>')
-    return y + 28.949 * k
+# Seen from a car on the Vestdijk, at an angle, on curved glass: one message per pane, large, nothing small.
+# Every message pane has the same build: icon in the icon zone, one headline, at most one short line under it.
+ICON_T, ICON_B = 18.0, 62.0     # icon zone (cm from the top of the upper light)
+HEAD, SUB = 77.0, 86.0          # headline and support baselines
+HEAD_PT, SUB_PT = 8.4, 5.4      # Ubuntu Bold headline, Ubuntu Regular support line (em, cm)
+FIG_H = 104.0                   # height of the two big ParkingYou figures, feet on the bottom edge
 
 
 def build(logo="teal"):
     grey, teal = Layer(), Layer()
-    extra = []               # SVG placed as-is on top of druk-teal (full colour logo)
-    M = 5.0                  # side margin inside a pane
-    ICON_T, ICON_B, HEAD, SUB = 16.0, 62.0, 77.0, 85.5
+    extra = []               # full colour logo (variant "kleur"), placed as-is
+    M = 4.5                  # side margin inside a pane
 
-    def divider(x, y):
-        teal.add(rect(x - 6, y, 12, 0.8))
+    def message(i, head, sub=None, head_font=None):
+        x = cx(i)
+        f = head_font or BOLD
+        grey.text(f, head, f.fit(head, HEAD_PT, pw(i) - 2 * M), x, HEAD)
+        if sub:
+            grey.text(REG, sub, REG.fit(sub, SUB_PT, pw(i) - 2 * M), x, SUB)
 
-    # ---- partij links (bij het kruispunt): logo + groet, route, laden
-    # P2: logo, location name; a big waving ParkingYou figure stands across P1 and P2 (feet in the lower light)
-    yb = logo_lockup(1, 13.0, logo, teal, extra)
-    grey.text(BOLD, VARS["naam"], BOLD.fit(VARS["naam"], 8.4, pw(1) - 2 * M), cx(1), yb + 12.5)
-    grey.text(LIGHT, VARS["sub"], LIGHT.fit(VARS["sub"], 4.4, pw(1) - 2 * M), cx(1), yb + 19.5)
-    fig, fw, fh = atom("svg/atom/py-atom-figure-wave.svg", 0, 0, h=H - 58.0)
-    grey.add(place(fig, 1, 6.0, 58.0))
+    def icon_atom(i, rel, w):
+        p, aw, ah = atom(rel, 0, 0, w=w)
+        teal.add(place(p, 1, cx(i) - aw / 2, ICON_B - ah))
 
-    # P3: route to the entrance (strongest element for drivers on the Vestdijk)
+    # ---- partij rechts (gebogen hoek, zien automobilisten het eerst): wat, prijs, wanneer
+    # P5: Parking DLL
+    icon_atom(4, "svg/atom/py-atom-symbol-p-garage-outline.svg", 46)
+    message(4, VARS["naam"])
+
+    # P6: price in the ParkingYou speech bubble (knocked out), nothing else
+    x = cx(5)
+    bw = 48.0
+    bub, _, bh = atom("svg/atom/py-atom-shape-bubble-solid.svg", 0, 0, w=bw)
+    bub = place(bub, 1, x - bw / 2, ICON_T - 4)
+    ccy = ICON_T - 4 + 18.0 * bw / 36.0
+    ko = Layer()
+    ko.text(BOLD, VARS["tarief"], BOLD.fit(VARS["tarief"], 12.0, bw * 0.74), x, ccy + 3.0)
+    ko.text(REG, VARS["tarief_eenheid"], REG.fit(VARS["tarief_eenheid"], 4.6, bw * 0.62), x, ccy + 10.5)
+    teal.add(minus(bub, pathops.simplify(ko.p, fix_winding=True)))
+    message(5, VARS["dag"])
+
+    # P7: when (the garage is for the building's staff during office hours)
+    x = cx(6)
+    r = 19.0
+    mc = (x + 1.5, ICON_B - r - 2)
+    moon = minus(circle(mc[0], mc[1], r), circle(mc[0] + 10.5, mc[1] - 7.0, r * 0.86))
+    teal.add(moon)
+    message(6, VARS["wanneer"], VARS["open_1"])
+
+    # P7 + P8: ParkingYou shopper walking towards the entrance (mirrored), feet in the lower light
+    shop, sw, sh = atom("svg/atom/py-atom-figure-bags-walk.svg", 0, 0, h=FIG_H, mirror=True)
+    grey.add(place(shop, 1, W - sw + 2.0, H - FIG_H))
+
+    # ---- partij links (dichtst bij het kruispunt): merk, route, laden
+    # P2: ParkingYou logo, built like the other panes: beeldmerk as the icon, wordmark on the headline
+    x = cx(1)
+    bm_w, wm_w = 36.0, 50.0
+    if logo == "teal":
+        icon_atom(1, "svg/atom/py-atom-logo-beeldmerk-black.svg", bm_w)
+        wm, _, wh = atom("svg/atom/py-atom-logo-wordmark-black.svg", 0, 0, w=wm_w)
+        teal.add(place(wm, 1, x - wm_w / 2, HEAD + 3.2 - wh))
+    else:
+        _, vw, vh = atom_paths("svg/atom/py-atom-logo-beeldmerk-color.svg")
+        g, bh = atom_raw("svg/atom/py-atom-logo-beeldmerk-color.svg", x - bm_w / 2, ICON_B - vh * bm_w / vw, bm_w, {})
+        extra.append(g)
+        _, vw, vh = atom_paths("svg/atom/py-atom-logo-wordmark-color.svg")
+        g, _ = atom_raw("svg/atom/py-atom-logo-wordmark-color.svg", x - wm_w / 2, HEAD + 3.2 - vh * wm_w / vw, wm_w, {})
+        extra.append(g)
+
+    # P1 + P2: big waving ParkingYou figure, raised hand in the narrow pane
+    fig, fw, fh = atom("svg/atom/py-atom-figure-wave.svg", 0, 0, h=FIG_H)
+    grey.add(place(fig, 1, 2.0, H - FIG_H))
+
+    # P3: route to the entrance: road-sign arrow (ahead, then right at the traffic light)
     x = cx(2)
     S = ICON_B - ICON_T
     ox, oy = x - S / 2, ICON_T
     sq = rect(ox, oy, S, S, 4.5)
-    stem_x, turn_y, t = ox + 15.5, oy + 19.5, 7.2
+    stem_x, turn_y, t = ox + 15.0, oy + 18.5, 7.6
     arrow = union(
-        polyline_stroke([(stem_x, oy + S - 7.5), (stem_x, turn_y), (ox + 30.5, turn_y)], t,
+        polyline_stroke([(stem_x, oy + S - 7.0), (stem_x, turn_y), (ox + 29.5, turn_y)], t,
                         cap=pathops.LineCap.BUTT_CAP, join=pathops.LineJoin.ROUND_JOIN),
-        polygon([(ox + 28.0, turn_y - 10.0), (ox + 39.5, turn_y), (ox + 28.0, turn_y + 10.0)]),
+        polygon([(ox + 27.0, turn_y - 10.5), (ox + 38.5, turn_y), (ox + 27.0, turn_y + 10.5)]),
     )
     teal.add(minus(sq, arrow))
-    grey.text(BOLD, VARS["inrit_straat"], BOLD.fit(VARS["inrit_straat"], 8.4, pw(2) - 2 * M + 1), x, HEAD)
-    grey.text(LIGHT, "Inrit garage", 4.4, x, SUB)
-    divider(x, SUB + 5.5)
-    grey.text(REG, VARS["route_1"], REG.fit(VARS["route_1"], 4.6, pw(2) - 2 * M), x, SUB + 15)
-    grey.text(BOLD, VARS["route_2"], 4.6, x, SUB + 20.6)
-    grey.text(LIGHT, VARS["overdekt"] + " · " + VARS["plaatsen"], LIGHT.fit("Overdekt · 284 plaatsen", 3.9, pw(2) - 2 * M), x, 124)
-    grey.text(LIGHT, "doorrijhoogte max. " + VARS["hoogte"], LIGHT.fit("doorrijhoogte max. 2,05 m", 3.9, pw(2) - 2 * M), x, 129.5)
+    message(2, VARS["inrit_straat"], "inrit garage")
 
     # P4: charging
-    x = cx(3)
-    ev, ew, eh = atom("svg/atom/py-atom-picto-ev.svg", x - 21, 0, w=42)
-    teal.add(place(ev, 1, 0, ICON_B - eh))
-    lp = VARS["laadpunten"] + " laadpunten"
-    grey.text(BOLD, lp, BOLD.fit(lp, 8.4, pw(3) - 2 * M), x, HEAD)
-    grey.text(LIGHT, "Elektrisch laden", 4.4, x, SUB)
-    divider(x, SUB + 5.5)
-    grey.text(REG, "Laad je auto", 4.4, x, SUB + 15)
-    grey.text(REG, "terwijl jij uit bent", REG.fit("terwijl jij uit bent", 4.4, pw(3) - 2 * M), x, SUB + 20.6)
+    icon_atom(3, "svg/atom/py-atom-picto-ev.svg", 42)
+    message(3, VARS["laadpunten"] + " laadpunten")
 
-    # ---- partij rechts (die zien automobilisten het eerst): aanleiding, tarief, logo + shopper, QR
-    # P5: walking figure in the icon zone, headline in the ParkingYou voice (bold italic with the bracket arc,
-    # py-atom-shape-bracket-arc), last line on the shared headline baseline
-    a, b = COLS[4]
-    x = cx(4)
-    walk, ww, wh = atom("svg/atom/py-atom-figure-walk.svg", 0, 0, h=30)
-    teal.add(place(walk, 1, x - ww / 2, ICON_T + 4))
-    lines = VARS["kop"] + [VARS["kop_accent"]]
-    tx = a + 11.0
-    s = min(BI.fit(line, 8.4, b - tx - 2.5, -0.015) for line in lines)
-    lead = s * 0.98
-    y0 = HEAD - (len(lines) - 1) * lead
-    for j, line in enumerate(lines):
-        (teal if j == len(lines) - 1 else grey).text(BI, line, s, tx, y0 + j * lead, "start", -0.015)
-    arc_top, arc_bot = y0 - s * 0.85, HEAD + s * 0.3
-    arc = parse_d("M9.393 0.453C6.631 3.303 4.396 6.696 2.852 10.463C1.307 14.231 0.453 18.373 0.453 22.721"
-                  "C0.453 27.069 1.307 31.211 2.852 34.978C4.396 38.746 6.631 42.139 9.393 44.988")
-    k = (arc_bot - arc_top) / 44.535
-    arc = arc.transform(k, 0, 0, k, a + 3.5, arc_top - 0.453 * k)
-    arc.stroke(1.1, pathops.LineCap.ROUND_CAP, pathops.LineJoin.ROUND_JOIN, 4)
-    arc.convertConicsToQuads()
-    teal.add(arc)
-    yy = SUB + 3.5
-    grey.text(LIGHT, "Uit eten, film of shoppen", LIGHT.fit("Uit eten, film of shoppen", 4.4, pw(4) - 2 * M), x, yy)
-    divider(x, yy + 5.5)
-    grey.text(REG, VARS["lopen"][0], REG.fit(VARS["lopen"][0], 4.4, pw(4) - 2 * M), x, yy + 15)
-    grey.text(REG, VARS["lopen"][1], 4.4, x, yy + 20.6)
+    return grey.d(), teal.d(), extra, 0
 
-    # P6: price in the ParkingYou speech bubble (beeldmerk shape), text knocked out; the rest below in grey
-    x = cx(5)
-    bw = pw(5) - 9
-    bub, bw_, bh = atom("svg/atom/py-atom-shape-bubble-solid.svg", x - bw / 2, ICON_T - 2, w=bw)
-    ccy = ICON_T - 2 + 18.0 * bw / 36.0
-    ko = Layer()
-    ko.text(LIGHT, "Tarief", 4.0, x, ccy - 9.5)
-    ko.text(BOLD, VARS["tarief"], BOLD.fit(VARS["tarief"], 11.0, bw * 0.72), x, ccy + 4.0)
-    ko.text(REG, VARS["tarief_eenheid"], 3.9, x, ccy + 10.5)
-    teal.add(minus(bub, pathops.simplify(ko.p, fix_winding=True)))
-    y = ICON_T - 2 + bh + 11
-    grey.text(BOLD, VARS["dag"], BOLD.fit(VARS["dag"], 5.4, pw(5) - 2 * M), x, y)
-    grey.text(REG, VARS["online"], REG.fit(VARS["online"], 4.3, pw(5) - 2 * M), x, y + 6)
-    divider(x, y + 11)
-    grey.text(LIGHT, "Open", 4.4, x, y + 20)
-    o = min(BOLD.fit(VARS["open_1"], 4.7, pw(5) - 2 * M), BOLD.fit(VARS["open_2"], 4.7, pw(5) - 2 * M))
-    grey.text(BOLD, VARS["open_1"], o, x, y + 26.5)
-    grey.text(BOLD, VARS["open_2"], o, x, y + 32.5)
-    grey.text(LIGHT, VARS["betalen"], LIGHT.fit(VARS["betalen"], 3.7, pw(5) - 2 * M), x, y + 40)
 
-    # P7: logo, location name; a big ParkingYou shopper walks across P7 and P8 towards the entrance (mirrored)
-    yb = logo_lockup(6, 13.0, logo, teal, extra)
-    grey.text(BOLD, VARS["naam"], BOLD.fit(VARS["naam"], 8.4, pw(6) - 2 * M), cx(6), yb + 12.5)
-    grey.text(LIGHT, VARS["sub"], LIGHT.fit(VARS["sub"], 4.4, pw(6) - 2 * M), cx(6), yb + 19.5)
-    shop, sw, sh = atom("svg/atom/py-atom-figure-bags-walk.svg", 0, 0, h=H - 72.0, mirror=True)
-    grey.add(place(shop, 1, W - sw + 3.0, 72.0))
-
-    # P8 (narrow, right edge): QR to the location page (reserve online, cheaper day ticket)
-    x = cx(7)
-    tw8 = pw(7) - 4
-    qr = segno.make(VARS["qr_url"], error="m", boost_error=False)
-    mat = list(qr.matrix)
-    n = len(mat)
-    qs = 22.0
-    m = qs / n
-    qx, qy = x - qs / 2, 24.0
-    grey.text(BOLD, "Reserveer", BOLD.fit("Reserveer", 4.4, tw8), x, qy - 7.5)
-    grey.text(REG, "& bespaar", REG.fit("& bespaar", 4.0, tw8), x, qy - 2.5)
-    q = pathops.Path()
-    for r, row in enumerate(mat):
-        c = 0
-        while c < n:
-            if row[c]:
-                c0 = c
-                while c < n and row[c]:
-                    c += 1
-                q.addPath(rect(qx + c0 * m, qy + r * m, (c - c0) * m, m))
-            else:
-                c += 1
-    teal.add(pathops.simplify(q, fix_winding=True))
-    grey.text(MED, "Scan mij", MED.fit("Scan mij", 3.8, tw8), x, qy + qs + 5.5)
-    grey.text(LIGHT, "vanaf € 12", LIGHT.fit("vanaf € 12", 3.6, tw8), x, qy + qs + 10.5)
-
-    # lower lights: thin teal line through the panes without a figure, url once per partij
-    for i in (2, 3, 4, 5):
-        a, b = COLS[i]
-        teal.add(rect(a, LOW[0] + 7, b - a, 0.8))
-    for i in (2, 5):
-        grey.text(MED, VARS["url_kort"], 4.2, cx(i), LOW[0] + 19)
-
-    return grey.d(), teal.d(), extra, n
+def circle(cx_, cy_, r):
+    p = pathops.Path()
+    pen = p.getPen()
+    k = 0.5523 * r
+    pen.moveTo((cx_ + r, cy_))
+    pen.curveTo((cx_ + r, cy_ + k), (cx_ + k, cy_ + r), (cx_, cy_ + r))
+    pen.curveTo((cx_ - k, cy_ + r), (cx_ - r, cy_ + k), (cx_ - r, cy_))
+    pen.curveTo((cx_ - r, cy_ - k), (cx_ - k, cy_ - r), (cx_, cy_ - r))
+    pen.curveTo((cx_ + k, cy_ - r), (cx_ + r, cy_ - k), (cx_ + r, cy_))
+    pen.closePath()
+    return p
 
 
 def frame_rects():
@@ -456,7 +403,7 @@ def write(preview=False, logo="teal"):
 <title>Parking DLL raamstickers (Vestdijk), 2 raampartijen</title>
 <desc>Units: 1 = 1 cm (grid from DLL_Raam.svg). Layers: kozijn = guide, does not print. matglasfolie = frosted film per pane.
 druk-grijs {GREY} and druk-teal {TEAL} (DLL Teal Light, PMS 3025 C) = printed ink on the film; knock-outs are holes (no ink).
-Built by tools/build_raam_dll.py. QR: {VARS["qr_url"]} ({nqr} modules).</desc>{defs}
+Built by tools/build_raam_dll.py.</desc>{defs}
 <g id="matglasfolie">{rects(pane_rects(), frost_fill)}</g>
 <g id="druk-grijs" fill="{GREY}"><path d="{gd}"/></g>
 <g id="druk-teal" fill="{TEAL}"><path d="{td}"/></g>{('<g id="logo-kleur">' + "".join(extra) + "</g>") if extra else ""}
