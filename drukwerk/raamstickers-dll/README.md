@@ -44,10 +44,13 @@ DLL-teal `#004656` vervangt PY-Blauw, één inktkleur. Eén geheel: de grote vor
 3. **Figuren (verhaal).** Drie ParkingYou-poppetjes (lopen, met tassen, zwaaien) lopen als één rij richting de inrit; het zwaaiende poppetje zegt
    de prijs in de ParkingYou-spreekbel. Links logo en kop "Parkeer hier, de stad in!", rechts de locatie-lockup met de feiten.
 
-4. **Combinatie (gekozen richting, variant 2 + 3).** Het teal posterpaneel van variant 2 op de gebogen hoek (ruit 5 t/m 8), met de prijs nu in
-   het ParkingYou-beeldmerk (spreekbel, prijs vet cursief en 6,8 graden schuin, regel 19) in plaats van een ronde badge. Op de linkerpartij lopen
-   de ParkingYou-poppetjes van variant 3 als één rij richting de inrit (zwaaien, lopen, met tassen), met de grote routepijl in ruit 4 direct
-   naast het paneel.
+4. **Combinatie (gekozen richting, variant 2 + 3), op formaat voor automobilisten.** Rechts (gebogen hoek, ruit 5 t/m 8) één teal
+   posterpaneel van boven tot onder met alles uitgespaard: logo en kop "Jouw avondje uit start hier!" met "Overdekt, 284 plaatsen" (ruit 5),
+   de prijs in het ParkingYou-beeldmerk (spreekbel, prijs vet cursief en 6,8 graden schuin, regel 19) met dagkaart en online-prijs (ruit 6),
+   de locatie-lockup en "Avond & weekend open, ma–vr vanaf 17.00" (ruit 7), "Reserveer online parkingyou.nl" in het onderlicht en een
+   afgesneden beeldmerk rechtsonder. Links lopen drie grote ParkingYou-poppetjes (ongeveer 1,2 m) richting de inrit, met grote tekst erboven:
+   "XX laadpunten" (ruit 2), "4 min lopen naar het centrum" (ruit 3) en de routepijl met "Inrit Kanaalstraat, bij het stoplicht rechts" (ruit 4).
+   Koppen 9 tot 15 cm korps.
 
 Ontwerpcheck (design-critique): de prijs trekt in alle drie als eerste de aandacht, teal op matglas heeft ruim voldoende contrast (ongeveer 9:1).
 Aandachtspunt: in variant 1 en 3 is de route alleen een regel in het feitenblok (4,9 cm korps); voor automobilisten is de grote pijl van variant 2
