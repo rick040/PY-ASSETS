@@ -5,17 +5,19 @@ Two window sets (raampartijen) side by side, 8 panes over the full width, each p
 The pane grid and the viewBox (509.44 x 196.14) are copied from DLL_Raam.svg (the previous design), so the new file lays
 exactly over the old one. Units are read as centimetres (1 unit = 1 cm); check against a site measurement before print.
 
-Output (drukwerk/raamstickers-dll/):
-  parkingyou-dll-raam.svg           print file: layers kozijn (guide, does not print), matglasfolie (frosted film),
-                                    druk-grijs and druk-teal (printed ink, one big garage outline over the window). All text outlined, knock-outs are real holes.
-  parkingyou-dll-raam-preview.png                     on-site impression with a frosted glass texture (RGB approximation).
+Output (drukwerk/raamstickers-dll/), one set per variant (v1-watermerk, v2-poster, v3-figuren):
+  parkingyou-dll-raam-<variant>.svg          print file: layers kozijn (guide, does not print), matglasfolie (frosted film),
+                                             druk-teal and (v1) druk-teal-tint. All text outlined, knock-outs are real holes.
+  parkingyou-dll-raam-<variant>-preview.png  on-site impression with a frosted glass texture (RGB approximation).
+
+Usage: python3 -I tools/build_raam_dll.py [v1-watermerk] [v2-poster] [v3-figuren]   (no argument: all three)
 
 Copy and facts live in VARS below (source: parkingyou.nl location page Parking DLL (Garage), id=5, read 30-11-2026).
 Values marked TE BEVESTIGEN in drukwerk/raamstickers-dll/README.md must be checked before print.
 
-Usage: python3 -I tools/build_raam_dll.py
 Needs: fonttools, uharfbuzz, skia-pathops, segno; playwright (preview only).
 """
+import math
 import os
 import subprocess
 import sys
@@ -262,77 +264,28 @@ def atom_raw(rel, x, y, w, colours):
     return f'<g transform="translate({num(x)} {num(y)}) scale({num(k)})">{body}</g>', vh * k
 
 
-# ---------------------------------------------------------------- the design
-# One whole: one big ParkingYou garage outline (the house of py-atom-symbol-p-garage-outline) spans the whole window,
-# walls in the two narrow edge panes, roof over the mullions, like the figures of the previous design did.
-# All text stays inside a pane (text over a mullion loses letters); the house ties the six panes into one image.
-STROKE = 6.0
-EAVE_Y, PEAK_Y = 50.0, 12.0     # eaves and ridge (cm from the top of the upper light)
-ICON_B = 82.0                   # bottom of the icon row
-HEAD_BASE = 96.0                # shared headline baseline
-HEAD_PT, SUB_PT = 8.4, 5.6
+# ---------------------------------------------------------------- the design: three variants
+# Shared rules (from the brand library and docs/print-rules.md, observed in print):
+# * ParkingYou language: beeldmerk bubble as an image (cropped or as a watermark), left aligned bold poster headline,
+#   round price badge (bold italic price, rotated), location lockup (P-garage outline plus the name in bold),
+#   logo with the tagline, Ubuntu only, a key phrase bold and the rest regular within one line.
+# * DLL asked for subtle colour, their teal #004656: teal replaces PY-Blauw; tints are transparency (rule 8).
+# * One whole: the big shapes run over the mullions; text always stays inside one pane (a mullion eats letters).
+TINT = 0.11                     # watermark tint of the teal (brand watermark: 5 % aqua on navy; frost needs more)
 
 
-def build(logo="teal"):
-    grey, teal = Layer(), Layer()
-    M = 5.0
+def L(i):
+    return COLS[i][0]
 
-    # the house: walls in panes 1 and 8 down to the bottom edge, symmetric roof with a short ridge over the centre
-    wl, wr = cx(0), cx(7)
-    rl, rr = cx(3), cx(4)        # ridge from the centre of pane 4 to the centre of pane 5
-    h = pathops.Path()
-    h.moveTo(wl, H + 2)
-    h.lineTo(wl, EAVE_Y)
-    h.lineTo(rl, PEAK_Y)
-    h.lineTo(rr, PEAK_Y)
-    h.lineTo(wr, EAVE_Y)
-    h.lineTo(wr, H + 2)
-    h.stroke(STROKE, pathops.LineCap.BUTT_CAP, pathops.LineJoin.ROUND_JOIN, 4)
-    h.convertConicsToQuads()
-    teal.add(pathops.op(h, rect(0, 0, W, H), pathops.PathOp.INTERSECTION, fix_winding=True))
 
-    def head(i, s, sub=None):
-        grey.text(BOLD, s, BOLD.fit(s, HEAD_PT, pw(i) - 2 * M), cx(i), HEAD_BASE)
-        if sub:
-            grey.text(REG, sub, REG.fit(sub, SUB_PT, pw(i) - 2 * M), cx(i), HEAD_BASE + 8.5)
+def R(i):
+    return COLS[i][1]
 
-    def icon(i, rel, hgt):
-        p, aw, ah = atom(rel, 0, 0, h=hgt)
-        teal.add(place(p, 1, cx(i) - aw / 2, ICON_B - ah))
 
-    # pane 2: ParkingYou
-    icon(1, "svg/atom/py-atom-logo-beeldmerk-black.svg", 30.0)
-    wm, ww, wh = atom("svg/atom/py-atom-logo-wordmark-black.svg", 0, 0, w=pw(1) - 2 * M - 2)
-    teal.add(place(wm, 1, cx(1) - ww / 2, HEAD_BASE + 2.5 - wh))
-
-    # pane 3: route, road-sign arrow (ahead, then right at the traffic light)
-    x, t = cx(2), 5.0
-    ax0, turn_y = x - 9.0, ICON_B - 20.0
-    teal.add(union(
-        polyline_stroke([(ax0, ICON_B), (ax0, turn_y), (x + 5.0, turn_y)], t,
-                        cap=pathops.LineCap.BUTT_CAP, join=pathops.LineJoin.ROUND_JOIN),
-        polygon([(x + 3.0, turn_y - 7.5), (x + 12.5, turn_y), (x + 3.0, turn_y + 7.5)])))
-    head(2, VARS["inrit_straat"], "inrit, bij het stoplicht rechts")
-
-    # pane 4: the big P under the roof, and the name
-    teal.text(BOLD, "P", 44.0, cx(3), ICON_B)
-    head(3, VARS["naam"], "Avond- & weekendgarage")
-
-    # pane 5: price
-    teal.text(BOLD, VARS["tarief"], BOLD.fit(VARS["tarief"], 17.0, pw(4) - 2 * M), cx(4), ICON_B)
-    head(4, VARS["tarief_eenheid"], "dagkaart € 15")
-
-    # pane 6: when (the garage is for the building's staff during office hours)
-    x, r = cx(5), 13.0
-    mc = (x + 1.0, ICON_B - r)
-    teal.add(minus(circle(mc[0], mc[1], r), circle(mc[0] + 7.2, mc[1] - 4.8, r * 0.86)))
-    head(5, VARS["wanneer"], VARS["open_1"])
-
-    # pane 7: charging
-    icon(6, "svg/atom/py-atom-picto-ev.svg", 28.0)
-    head(6, VARS["laadpunten"] + " laadpunten", "laad terwijl je uit bent")
-
-    return grey.d(), teal.d(), [], 0
+def rotate(p, deg, ox, oy):
+    a = math.radians(deg)
+    c, s_ = math.cos(a), math.sin(a)
+    return p.transform(c, s_, -s_, c, ox - c * ox + s_ * oy, oy - s_ * ox - c * oy)
 
 
 def circle(cx_, cy_, r):
@@ -346,6 +299,196 @@ def circle(cx_, cy_, r):
     pen.curveTo((cx_ + k, cy_ - r), (cx_ + r, cy_ - k), (cx_ + r, cy_))
     pen.closePath()
     return p
+
+
+def text_path(font, s, size, x, y, anchor="start", track=0.0):
+    t = pathops.Path()
+    font.draw(t.getPen(), s, size, x, y, anchor, track)
+    return t
+
+
+def rich(segments, size, x, y):
+    """One left aligned line with mixed weights: [(font, text), ...]. Returns the path and its width."""
+    out, cur = pathops.Path(), x
+    for f, t in segments:
+        out.addPath(text_path(f, t, size, cur, y))
+        cur += f.width(t, size)
+    return out, cur - x
+
+
+def clip_window(p):
+    return pathops.op(p, rect(0, 0, W, H), pathops.PathOp.INTERSECTION, fix_winding=True)
+
+
+def beeldmerk(x, y, w):
+    """The beeldmerk (ring with dot), top left at x, y, width w (the width of the circle)."""
+    p, _, h = atom("svg/atom/py-atom-logo-beeldmerk-black.svg", 0, 0, w=w)
+    return place(p, 1, x, y), h
+
+
+def logo_lockup(x, y, w):
+    """Horizontal logo plus the tagline under the wordmark (py-comp-lockup-logo-tagline-color geometry)."""
+    k = w / 104.859
+    lg, _, _ = atom("svg/atom/py-atom-logo-horizontal-black.svg", 0, 0, w=92.065 * 1.139 * k)
+    out = place(lg, 1, x, y)
+    out.addPath(text_path(REG, "The other way of parking", 4.578 * k, x + 30.6 * k, y + 26.55 * k, "start", 0.0594))
+    return out, 28.949 * k
+
+
+def price_badge(cx_, cy_, r, deg=-8.0):
+    """Round price badge: bold italic price, unit under it, rotated like the partner and campaign badges.
+    Returns (disc, text): print the disc and knock the text out of it."""
+    t = pathops.Path()
+    pr = VARS["tarief"].replace(" ", "")
+    s = BI.fit(pr, r * 0.62, r * 1.55)
+    t.addPath(text_path(BI, pr, s, cx_, cy_ + s * 0.22, "middle"))
+    u = REG.fit(VARS["tarief_eenheid"], r * 0.21, r * 1.3)
+    t.addPath(text_path(REG, VARS["tarief_eenheid"], u, cx_, cy_ + s * 0.22 + u * 1.7, "middle"))
+    return circle(cx_, cy_, r), rotate(pathops.simplify(t, fix_winding=True), deg, cx_, cy_)
+
+
+def location_lockup(x, y, size):
+    """P-garage outline plus "Parking" / "DLL" stacked bold (as py-comp-lockup-location-garage, two lines)."""
+    ih = size * 2.05
+    ic, iw, _ = atom("svg/atom/py-atom-symbol-p-garage-outline.svg", 0, 0, h=ih)
+    out = place(ic, 1, x, y)
+    tx = x + iw + size * 0.45
+    out.addPath(text_path(BOLD, "Parking", size, tx, y + size * 0.95))
+    out.addPath(text_path(BOLD, "DLL", size, tx, y + ih))
+    return out, ih
+
+
+def route_arrow(x, y, h, t):
+    """Road-sign arrow: ahead, then right (the entrance is the first street right, at the traffic light)."""
+    turn = y + h * 0.36
+    return union(
+        polyline_stroke([(x, y + h), (x, turn), (x + h * 0.55, turn)], t,
+                        cap=pathops.LineCap.BUTT_CAP, join=pathops.LineJoin.ROUND_JOIN),
+        polygon([(x + h * 0.45, turn - h * 0.36), (x + h * 0.95, turn), (x + h * 0.45, turn + h * 0.36)]))
+
+
+def info_lines(x, y, size, lead, width):
+    """The three facts, key phrase bold (rule 2), left aligned, with the route arrow in front of the last line."""
+    out = pathops.Path()
+    rows = [
+        [(BOLD, VARS["wanneer"]), (REG, " open")],
+        [(BOLD, VARS["laadpunten"] + " laadpunten")],
+    ]
+    for j, segs in enumerate(rows):
+        p, wdt = rich(segs, size, x, y + j * lead)
+        out.addPath(p)
+    ay = y + 2 * lead
+    out.addPath(route_arrow(x + 0.6, ay - size * 0.78, size * 0.9, size * 0.17))
+    p, _ = rich([(REG, "Inrit "), (BOLD, VARS["inrit_straat"])], size, x + size * 1.15, ay)
+    out.addPath(p)
+    return out
+
+
+def variant_watermerk():
+    """V1 Watermerk (subtiel): one giant beeldmerk as a light teal watermark over the whole window, two text
+    clusters on top: a poster headline left, price badge and location info right."""
+    tint, ink = Layer(), Layer()
+    # giant beeldmerk, circle 300 cm, dot on pane 4, tail running out at the bottom left
+    bm, _ = beeldmerk(cx(3) - 150.0, -92.0, 300.0)
+    tint.add(clip_window(bm))
+    # left cluster, pane 2: logo, headline, sub line
+    x = L(1) + 5.0
+    lg, lh = logo_lockup(x, 14.0, 51.0)
+    ink.add(lg)
+    hs = 9.6
+    for j, line in enumerate(["Jouw", "avondje", "uit start", "hier!"]):
+        f = BOLD
+        ink.text(f, line, hs, x - 0.5, 46.0 + j * hs * 1.08, "start")
+    ink.text(REG, "Overdekt parkeren,", 4.6, x, 46.0 + 3 * hs * 1.08 + 11.0, "start")
+    ink.text(REG, "4 min van het centrum", 4.6, x, 46.0 + 3 * hs * 1.08 + 16.6, "start")
+    # right cluster: badge in pane 6, location lockup and facts in pane 7
+    disc, txt = price_badge(cx(5), 46.0, 25.0)
+    ink.add(minus(disc, txt))
+    ink.text(BOLD, VARS["dag"], 5.2, cx(5), 86.0)
+    ink.text(REG, VARS["online"], 4.4, cx(5), 92.0)
+    x = L(6) + 5.0
+    lk, lkh = location_lockup(x, 22.0, 8.6)
+    ink.add(lk)
+    ink.add(info_lines(x, 22.0 + lkh + 16.0, 4.9, 7.6, pw(6) - 10))
+    return [("druk-teal-tint", tint.d(), TEAL, TINT), ("druk-teal", ink.d(), TEAL, 1.0)]
+
+
+def variant_poster():
+    """V2 Poster (krachtig): the curved corner (right window set, seen first by drivers) is one teal poster
+    panel over four panes with everything knocked out; the left window set stays frosted with the route."""
+    ink, ko = Layer(), Layer()
+    field = rect(L(4) - 7.0, 0, W - L(4) + 7.0, UP[1])     # runs under the mullion left of pane 5 too
+    # cropped beeldmerk as image, bleeding off the right and bottom edge (card front language)
+    bm, _ = beeldmerk(R(7) - 52.0, 70.0, 120.0)
+    # pane 5: logo and headline
+    x = L(4) + 5.0
+    lg, lh = logo_lockup(x, 14.0, 51.0)
+    ko.add(lg)
+    hs = 9.6
+    for j, line in enumerate(["Jouw", "avondje", "uit start", "hier!"]):
+        ko.text(BOLD, line, hs, x - 0.5, 46.0 + j * hs * 1.08, "start")
+    # pane 6: price badge (frosted disc, teal text), dagkaart under it
+    disc, txt = price_badge(cx(5), 44.0, 25.0)
+    ko.add(minus(disc, txt))
+    ko.text(BOLD, VARS["dag"], 5.2, cx(5), 86.0)
+    ko.text(REG, VARS["online"], 4.4, cx(5), 92.0)
+    # pane 7: location lockup and facts
+    x = L(6) + 5.0
+    lk, lkh = location_lockup(x, 22.0, 8.6)
+    ko.add(lk)
+    ko.add(info_lines(x, 22.0 + lkh + 16.0, 4.9, 7.6, pw(6) - 10))
+    panel = minus(field, union(ko.p, clip_window(bm)))
+    ink.add(panel)
+    # pane 4, right next to the panel: the route, big
+    x = L(3) + 5.0
+    ink.add(route_arrow(x + 2.0, 26.0, 30.0, 5.4))
+    ink.text(REG, "Inrit", 6.0, x, 76.0, "start")
+    ink.text(BOLD, VARS["inrit_straat"], BOLD.fit(VARS["inrit_straat"], 8.6, pw(3) - 9), x - 0.4, 86.0, "start")
+    ink.text(REG, "bij het stoplicht rechts", REG.fit("bij het stoplicht rechts", 4.6, pw(3) - 10), x, 95.0, "start")
+    return [("druk-teal", ink.d(), TEAL, 1.0)]
+
+
+def variant_figuren():
+    """V3 Figuren (verhaal): the ParkingYou figures walk as one row over the whole window towards the entrance,
+    one of them says the price in a ParkingYou speech bubble; headline and info above the row."""
+    ink, tint = Layer(), Layer()
+    figs = [("svg/atom/py-atom-figure-walk.svg", cx(1) + 3, 92.0),
+            ("svg/atom/py-atom-figure-bags-walk.svg", cx(3) + 2, 78.0),
+            ("svg/atom/py-atom-figure-wave.svg", cx(5) - 4, 92.0)]
+    for rel, x, fh in figs:
+        p, fw, _ = atom(rel, 0, 0, h=fh, mirror=True)
+        ink.add(clip_window(place(p, 1, x - fw / 2, H - fh)))
+    # speech bubble with the price, said by the waving figure under it (tail points down to its head)
+    bw = 50.0
+    bub, _, bh = atom("svg/atom/py-atom-shape-bubble-solid.svg", 0, 0, w=bw)
+    bx, by = cx(5) - bw / 2, 22.0
+    bub = place(bub, 1, bx, by)
+    t = pathops.Path()
+    cxb, cyb = cx(5), by + bw / 2
+    pr = VARS["tarief"].replace(" ", "")
+    s = BI.fit(pr, 16.0, bw * 0.72)
+    t.addPath(text_path(BI, pr, s, cxb, cyb + 2.5, "middle"))
+    t.addPath(text_path(REG, VARS["tarief_eenheid"], 5.0, cxb, cyb + 11.5, "middle"))
+    ink.add(minus(bub, pathops.simplify(t, fix_winding=True)))
+    # pane 2: logo and headline; pane 7: location lockup and facts
+    x = L(1) + 5.0
+    lg, lh = logo_lockup(x, 10.0, 51.0)
+    ink.add(lg)
+    hs = 8.6
+    for j, line in enumerate(["Parkeer", "hier, de", "stad in!"]):
+        ink.text(BOLD, line, hs, x - 0.5, 36.0 + j * hs * 1.08, "start")
+    x = L(6) + 5.0
+    lk, lkh = location_lockup(x, 10.0, 8.0)
+    ink.add(lk)
+    ink.add(info_lines(x, 10.0 + lkh + 12.0, 4.7, 7.2, pw(6) - 10))
+    return [("druk-teal", ink.d(), TEAL, 1.0)]
+
+
+VARIANTS = [
+    ("v1-watermerk", "Variant 1: Watermerk (subtiel)", variant_watermerk),
+    ("v2-poster", "Variant 2: Poster (krachtig)", variant_poster),
+    ("v3-figuren", "Variant 3: Figuren (verhaal)", variant_figuren),
+]
 
 
 def frame_rects():
@@ -362,8 +505,7 @@ def pane_rects():
     return [(a, y0, b - a, y1 - y0) for a, b in COLS for (y0, y1) in (UP, LOW)]
 
 
-def write(preview=False, logo="teal"):
-    gd, td, extra, nqr = build(logo)
+def write(layers, title, preview=False):
     rects = lambda rs, fill: "".join(
         f'<rect x="{num(x)}" y="{num(y)}" width="{num(w)}" height="{num(h)}" fill="{fill}"/>' for x, y, w, h in rs)
     frost_fill = "url(#frost)" if preview else FROST
@@ -375,18 +517,19 @@ def write(preview=False, logo="teal"):
                 '<feComposite in2="SourceGraphic" operator="in"/></filter>'
                 f'<pattern id="frost" width="{W}" height="{H}" patternUnits="userSpaceOnUse">'
                 f'<rect width="{W}" height="{H}" fill="#CFD1D4"/><rect width="{W}" height="{H}" fill="#fff" filter="url(#grain)"/></pattern></defs>')
-    svg = f'''<?xml version="1.0" encoding="UTF-8"?>
+    body = "".join(
+        f'<g id="{name}" fill="{col}"' + (f' fill-opacity="{op}"' if op < 1 else "") + f'><path d="{d}"/></g>\n'
+        for name, d, col, op in layers if d)
+    return f"""<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}cm" height="{H}cm">
-<title>Parking DLL raamstickers (Vestdijk), 2 raampartijen</title>
-<desc>Units: 1 = 1 cm (grid from DLL_Raam.svg). Layers: kozijn = guide, does not print. matglasfolie = frosted film per pane.
-druk-grijs {GREY} and druk-teal {TEAL} (DLL Teal Light, PMS 3025 C) = printed ink on the film; knock-outs are holes (no ink).
-Built by tools/build_raam_dll.py.</desc>{defs}
+<title>Parking DLL raamstickers (Vestdijk), {title}</title>
+<desc>Units: 1 = 1 cm (pane grid from DLL_Raam.svg). Layers: kozijn = guide, does not print. matglasfolie = frosted film.
+druk-teal = {TEAL} (DLL Teal Light, PMS 3025 C), druk-teal-tint = the same teal at {int(TINT * 100)} percent (screen).
+Knock-outs are holes (no ink, the frosted film shows). All text outlined. Built by tools/build_raam_dll.py.</desc>{defs}
 <g id="matglasfolie">{rects(pane_rects(), frost_fill)}</g>
-{(f'<g id="druk-grijs" fill="{GREY}"><path d="{gd}"/></g>' + chr(10)) if gd else ""}<g id="druk-teal" fill="{TEAL}"><path d="{td}"/></g>{('<g id="logo-kleur">' + "".join(extra) + "</g>") if extra else ""}
-<g id="kozijn">{rects(frame_rects(), FRAME)}</g>
+{body}<g id="kozijn">{rects(frame_rects(), FRAME)}</g>
 </svg>
-'''
-    return svg
+"""
 
 
 def render_png(svg_text, png):
@@ -413,13 +556,16 @@ const {{chromium}} = require('playwright');
 
 def main():
     os.makedirs(OUT, exist_ok=True)
-    for logo, suffix in (("teal", ""),):
-        out_svg = os.path.join(OUT, f"parkingyou-dll-raam{suffix}.svg")
+    only = sys.argv[1:]
+    for key, title, fn in VARIANTS:
+        if only and key not in only:
+            continue
+        layers = fn()
+        out_svg = os.path.join(OUT, f"parkingyou-dll-raam-{key}.svg")
         with open(out_svg, "w", encoding="utf-8") as f:
-            f.write(write(False, logo))
-        png = os.path.join(OUT, f"parkingyou-dll-raam{suffix}-preview.png")
-        render_png(write(True, logo), png)
-        print(out_svg)
+            f.write(write(layers, title))
+        png = os.path.join(OUT, f"parkingyou-dll-raam-{key}-preview.png")
+        render_png(write(layers, title, preview=True), png)
         print(png)
 
 
