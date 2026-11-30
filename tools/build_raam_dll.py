@@ -7,7 +7,7 @@ exactly over the old one. Units are read as centimetres (1 unit = 1 cm); check a
 
 Output (drukwerk/raamstickers-dll/):
   parkingyou-dll-raam.svg           print file: layers kozijn (guide, does not print), matglasfolie (frosted film),
-                                    druk-teal (one continuous band, printed ink). All text outlined, knock-outs are real holes.
+                                    druk-grijs and druk-teal (printed ink, one big garage outline over the window). All text outlined, knock-outs are real holes.
   parkingyou-dll-raam-preview.png                     on-site impression with a frosted glass texture (RGB approximation).
 
 Copy and facts live in VARS below (source: parkingyou.nl location page Parking DLL (Garage), id=5, read 30-11-2026).
@@ -263,68 +263,75 @@ def atom_raw(rel, x, y, w, colours):
 
 
 # ---------------------------------------------------------------- the design
-# One whole: a single teal band runs across both window sets, edge to edge and over the mullions. Everything is
-# knocked out of the band (the frosted film shows through), one item per pane so no letter is cut by a mullion.
-BAND_T, BAND_H = 34.0, 52.0     # band top and height (cm from the top of the upper light)
-ICON_H = 22.0                   # icon height inside the band
-ICON_Y = BAND_T + 8.0           # icon top
-TXT_Y = BAND_T + 43.0           # text baseline
-TXT_PT = 7.4                    # Ubuntu Bold, em in cm (fits to the pane)
+# One whole: one big ParkingYou garage outline (the house of py-atom-symbol-p-garage-outline) spans the whole window,
+# walls in the two narrow edge panes, roof over the mullions, like the figures of the previous design did.
+# All text stays inside a pane (text over a mullion loses letters); the house ties the six panes into one image.
+STROKE = 6.0
+EAVE_Y, PEAK_Y = 50.0, 12.0     # eaves and ridge (cm from the top of the upper light)
+ICON_B = 82.0                   # bottom of the icon row
+HEAD_BASE = 96.0                # shared headline baseline
+HEAD_PT, SUB_PT = 8.4, 5.6
 
 
 def build(logo="teal"):
     grey, teal = Layer(), Layer()
-    ko = Layer()             # everything knocked out of the band
     M = 5.0
 
-    def label(i, s):
-        ko.text(BOLD, s, BOLD.fit(s, TXT_PT, pw(i) - 2 * M), cx(i), TXT_Y)
+    # the house: walls in panes 1 and 8 down to the bottom edge, symmetric roof with a short ridge over the centre
+    wl, wr = cx(0), cx(7)
+    rl, rr = cx(3), cx(4)        # ridge from the centre of pane 4 to the centre of pane 5
+    h = pathops.Path()
+    h.moveTo(wl, H + 2)
+    h.lineTo(wl, EAVE_Y)
+    h.lineTo(rl, PEAK_Y)
+    h.lineTo(rr, PEAK_Y)
+    h.lineTo(wr, EAVE_Y)
+    h.lineTo(wr, H + 2)
+    h.stroke(STROKE, pathops.LineCap.BUTT_CAP, pathops.LineJoin.ROUND_JOIN, 4)
+    h.convertConicsToQuads()
+    teal.add(pathops.op(h, rect(0, 0, W, H), pathops.PathOp.INTERSECTION, fix_winding=True))
 
-    def icon(i, rel, h=ICON_H, dx=0.0):
-        p, aw, ah = atom(rel, 0, 0, h=h)
-        ko.add(place(p, 1, cx(i) - aw / 2 + dx, ICON_Y + (ICON_H - h)))
+    def head(i, s, sub=None):
+        grey.text(BOLD, s, BOLD.fit(s, HEAD_PT, pw(i) - 2 * M), cx(i), HEAD_BASE)
+        if sub:
+            grey.text(REG, sub, REG.fit(sub, SUB_PT, pw(i) - 2 * M), cx(i), HEAD_BASE + 8.5)
 
-    # P1 + P2: the ParkingYou logo split over the mullion: beeldmerk in the narrow pane, wordmark in the next
-    bm, bw_, bh = atom("svg/atom/py-atom-logo-beeldmerk-black.svg", 0, 0, h=30.0)
-    ko.add(place(bm, 1, cx(0) - bw_ / 2, BAND_T + (BAND_H - bh) / 2))
-    wm, ww, wh = atom("svg/atom/py-atom-logo-wordmark-black.svg", 0, 0, w=pw(1) - 2 * M)
-    ko.add(place(wm, 1, cx(1) - ww / 2, BAND_T + (BAND_H - wh) / 2 + 1.0))
+    def icon(i, rel, hgt):
+        p, aw, ah = atom(rel, 0, 0, h=hgt)
+        teal.add(place(p, 1, cx(i) - aw / 2, ICON_B - ah))
 
-    # P3: route, road-sign arrow (ahead, then right at the traffic light) and the street
-    x, t = cx(2), 4.6
-    ax0, ay1 = x - 8.0, ICON_Y + ICON_H
-    turn_y = ICON_Y + 7.0
-    arrow = union(
-        polyline_stroke([(ax0, ay1), (ax0, turn_y), (x + 4.5, turn_y)], t,
+    # pane 2: ParkingYou
+    icon(1, "svg/atom/py-atom-logo-beeldmerk-black.svg", 30.0)
+    wm, ww, wh = atom("svg/atom/py-atom-logo-wordmark-black.svg", 0, 0, w=pw(1) - 2 * M - 2)
+    teal.add(place(wm, 1, cx(1) - ww / 2, HEAD_BASE + 2.5 - wh))
+
+    # pane 3: route, road-sign arrow (ahead, then right at the traffic light)
+    x, t = cx(2), 5.0
+    ax0, turn_y = x - 9.0, ICON_B - 20.0
+    teal.add(union(
+        polyline_stroke([(ax0, ICON_B), (ax0, turn_y), (x + 5.0, turn_y)], t,
                         cap=pathops.LineCap.BUTT_CAP, join=pathops.LineJoin.ROUND_JOIN),
-        polygon([(x + 2.5, turn_y - 7.0), (x + 11.5, turn_y), (x + 2.5, turn_y + 7.0)]),
-    )
-    ko.add(arrow)
-    label(2, "Inrit " + VARS["inrit_straat"])
+        polygon([(x + 3.0, turn_y - 7.5), (x + 12.5, turn_y), (x + 3.0, turn_y + 7.5)])))
+    head(2, VARS["inrit_straat"], "inrit, bij het stoplicht rechts")
 
-    # P4: charging
-    icon(3, "svg/atom/py-atom-picto-ev.svg", h=ICON_H + 2.0)
-    label(3, VARS["laadpunten"] + " laadpunten")
+    # pane 4: the big P under the roof, and the name
+    teal.text(BOLD, "P", 44.0, cx(3), ICON_B)
+    head(3, VARS["naam"], "Avond- & weekendgarage")
 
-    # P5: Parking DLL
-    icon(4, "svg/atom/py-atom-symbol-p-garage-outline.svg")
-    label(4, VARS["naam"])
+    # pane 5: price
+    teal.text(BOLD, VARS["tarief"], BOLD.fit(VARS["tarief"], 17.0, pw(4) - 2 * M), cx(4), ICON_B)
+    head(4, VARS["tarief_eenheid"], "dagkaart € 15")
 
-    # P6: price
-    ko.text(BOLD, VARS["tarief"], BOLD.fit(VARS["tarief"], 16.0, pw(5) - 2 * M), cx(5), BAND_T + 30.0)
-    label(5, VARS["tarief_eenheid"])
+    # pane 6: when (the garage is for the building's staff during office hours)
+    x, r = cx(5), 13.0
+    mc = (x + 1.0, ICON_B - r)
+    teal.add(minus(circle(mc[0], mc[1], r), circle(mc[0] + 7.2, mc[1] - 4.8, r * 0.86)))
+    head(5, VARS["wanneer"], VARS["open_1"])
 
-    # P7: when (the garage is for the building's staff during office hours)
-    x = cx(6)
-    r = ICON_H / 2
-    mc = (x + 0.8, ICON_Y + r)
-    ko.add(minus(circle(mc[0], mc[1], r), circle(mc[0] + 6.2, mc[1] - 4.1, r * 0.86)))
-    label(6, VARS["wanneer"])
+    # pane 7: charging
+    icon(6, "svg/atom/py-atom-picto-ev.svg", 28.0)
+    head(6, VARS["laadpunten"] + " laadpunten", "laad terwijl je uit bent")
 
-    # P8 (narrow): the band simply runs on to the edge
-
-    band = rect(0, BAND_T, W, BAND_H)
-    teal.add(minus(band, pathops.simplify(ko.p, fix_winding=True)))
     return grey.d(), teal.d(), [], 0
 
 

@@ -6,39 +6,38 @@ laten inrijden. Daarom staan de route naar de inrit, het tarief, de openingstijd
 
 | Bestand | Wat |
 |---|---|
-| `parkingyou-dll-raam.svg` | Drukbestand, 509,44 x 196,14 (zelfde viewBox en ruitindeling als `DLL_Raam.svg`, valt er precies overheen). Lagen: `matglasfolie`, `druk-teal`, `kozijn` (hulplaag, niet printen). Alle tekst in contouren, uitsparingen zijn echte gaten. |
+| `parkingyou-dll-raam.svg` | Drukbestand, 509,44 x 196,14 (zelfde viewBox en ruitindeling als `DLL_Raam.svg`, valt er precies overheen). Lagen: `matglasfolie`, `druk-grijs`, `druk-teal`, `kozijn` (hulplaag, niet printen). Alle tekst in contouren, uitsparingen zijn echte gaten. |
 | `parkingyou-dll-raam-preview.png` | Impressie met matglasstructuur (RGB-benadering). |
 
 Opnieuw bouwen: `python3 -I tools/build_raam_dll.py`. Alle teksten en feiten staan bovenin het script in `VARS`.
 Nodig: `fonttools`, `uharfbuzz`, `skia-pathops`, `segno`, en Playwright voor de preview.
 
-## Ontwerp (versie 4: één geheel)
+## Ontwerp (versie 5: één geheel, het huis)
 
-Eén doorlopende teal band over beide raampartijen, van rand tot rand en over de kozijnen heen, zodat het raam als
-één geheel leest en niet als losse kolommen. Alle informatie is uit de band gespaard: daar zit geen inkt en zie je de
-matglasfolie, dus lichte tekst op een donkere band. Per ruit één item, zodat geen letter door een kozijn wordt
-doorgesneden. Boven en onder de band blijft alles matglas (privacy). Geen poppetjes, QR, tagline of kleine tekst.
+Het hele raam is één beeld: het ParkingYou-garagesymbool (het huis uit `py-atom-symbol-p-garage-outline`) op raamformaat.
+De muren staan in de twee smalle randruiten en lopen door tot de onderrand, het dak loopt over alle kozijnen heen,
+met een korte vlakke nok precies boven het middenkozijn zodat het symmetrisch is. Zo bindt één vorm de ruiten samen,
+zoals de poppetjes in het oude ontwerp deden. Alle tekst staat binnen een ruit: tekst over een kozijn verliest letters
+(geprobeerd en afgekeurd).
 
-Band: 34 tot 86 cm vanaf de bovenkant van het bovenlicht (52 cm hoog), ongeveer op ooghoogte van automobilisten en voetgangers.
-Iconen 22 cm hoog, tekst Ubuntu Bold tot 7,4 cm korps.
+Binnen het huis, van links naar rechts, op één raster (iconen eindigen op 82 cm, koppen op 96 cm, regel eronder op 104,5 cm):
 
-Van links naar rechts:
+2. ParkingYou: beeldmerk en woordmerk.
+3. Verkeersbordpijl (rechtdoor, dan rechts), "Kanaalstraat", "inrit, bij het stoplicht rechts".
+4. Grote P onder het dak, "Parking DLL", "Avond- & weekendgarage". Samen met het huis vormt dit het P-garagesymbool.
+5. "€ 1,50", "per half uur", "dagkaart € 15".
+6. Maan, "Avond & weekend", "ma–vr vanaf 17.00" (overdag is de garage voor de medewerkers van het gebouw).
+7. EV-pictogram, "XX laadpunten", "laad terwijl je uit bent".
 
-1. + 2. ParkingYou-logo over het kozijn heen: beeldmerk in de smalle ruit, woordmerk in ruit 2.
-3. Verkeersbordpijl (rechtdoor, dan rechts), "Inrit Kanaalstraat".
-4. EV-pictogram, "XX laadpunten".
-5. P-garagesymbool, "Parking DLL".
-6. "€ 1,50 per half uur".
-7. Maan, "Avond & weekend" (overdag is de garage voor de medewerkers van het gebouw).
-8. Alleen de band, die loopt door tot de rand.
+Onderlichten en de rest blijven matglas (privacy). Eén inktkleur: teal voor het huis, de iconen en de prijs; koppen in grijs.
 
 ## Kleur
 
 * Teal `#004656`: de kleur die DLL zelf aanleverde ("Teal Light", PMS 3025 C, CMYK 86/19/0/66, dichtstbijzijnde RAL 5020 Ocean Blue).
-  Eén kleur inkt, alleen voor de band.
+  Voor het huis, de iconen, het logo en de prijs.
+* Grijs `#575756`: tekstgrijs uit het vorige DLL-raamontwerp, voor de koppen en regels.
 * Matglasfolie: materiaal, geen inkt. In het bestand vlak `#DCDDDF` als aanduiding.
-* Het logo is eenkleurig (uitgespaard uit de band). Het logo in de officiële kleuren past niet op een teal band; wil je dat toch,
-  dan moet het logo buiten de band.
+* Het logo is eenkleurig teal; de officiële kleuren kunnen ook, dan vraagt het logo wit en PY-Blauw/Aqua als extra inkt.
 
 ## Bronnen
 
@@ -52,7 +51,7 @@ pin/contant/creditcard, ma–vr toegang 17.00–06.00 (kantooruren voor medewerk
 1. **Aantal laadpunten**: staat nergens online, in het bestand staat `XX` (`VARS["laadpunten"]`).
 2. **Weekend**: de website zegt alleen "niet toegankelijk tijdens kantooruren". `za–zo hele dag` is afgeleid, graag bevestigen.
 3. **Maatvoering**: de eenheden zijn gelezen als centimeters (ruit ca. 61 x 139 cm boven, 61 x 51 cm onder). Opmeten op locatie;
-   het ontwerp schaalt mee, maar bij een kleinere schaal worden de teksten in de band (7,4 cm korps) te klein.
+   het ontwerp schaalt mee, maar bij een kleinere schaal worden de regels onder de koppen (5,6 cm korps) te klein.
 4. **Richting**: wie voor het raam staat, heeft het kruispunt met de Kanaalstraat aan de linkerkant (noorden). De pijl is daarom
    bewust een verkeersbordpijl (rechtdoor, dan rechtsaf, zoals de automobilist rijdt) en geen horizontale pijl op het raam.
 5. **Kleur teal**: proefdruk op de gekozen matglasfolie; PMS 3025 C op transparant/matglas oogt lichter dan op wit.
