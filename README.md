@@ -16,6 +16,7 @@ Elements can be combined into new signage, price stickers (deelfolie), info pylo
 | `applications.json` | Manifest of the applications: one row per application with its variants, source files, template size, variables, `built_from`, status and copy corrections. |
 | `overview/parkingyou-toepassingen-overzicht.pdf` | A3 landscape vector overview of the applications: original, template and exploded view with the IDs it is built from, followed by the new atoms, components and products. Same group and label rules as the element overview. |
 | `drukwerk/geurhanger-aroman/` | Print-ready PDF (CMYK, `CutContour` cut line) for the Aroman air freshener in the shape of the beeldmerk, standard (56 cm²) and large (64 cm²), built by `tools/build_geurhanger.py`. |
+| `drukwerk/raamstickers-dll/` | Window stickers for the two window sets of the DLL building on the Vestdijk (Parking DLL): print SVG on the grid of the previous design (frosted film, ParkingYou logo and figures, grey plus DLL teal `#004656`, logo also in full colour), preview PNGs, built by `tools/build_raam_dll.py`. |
 | `docs/print-rules.md` | Decisions, colour drift, layout and copy drift, production findings and the rules observed in print (observed in print, not official handbook rules). |
 | `docs/print-phase1-inventory.md` | The PM-137 inventory the print build is based on. |
 | `source/print/` | The 22 print source PDFs (20 print files, the partner package slide and `TerminalStickers_September2026.pdf`, one sheet with 21 terminal stickers). |
