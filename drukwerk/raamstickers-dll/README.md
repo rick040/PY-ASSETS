@@ -6,42 +6,39 @@ laten inrijden. Daarom staan de route naar de inrit, het tarief, de openingstijd
 
 | Bestand | Wat |
 |---|---|
-| `parkingyou-dll-raam.svg` | Drukbestand, logo in DLL-teal (eenkleurig). 509,44 x 196,14 (zelfde viewBox en ruitindeling als `DLL_Raam.svg`, valt er precies overheen). Lagen: `matglasfolie`, `druk-grijs`, `druk-teal`, `kozijn` (hulplaag, niet printen). Alle tekst in contouren, uitsparingen zijn echte gaten. |
-| `parkingyou-dll-raam-logo-kleur.svg` | Zelfde ontwerp, ParkingYou-logo in de officiële kleuren (PY-Blauw, wit, PY-Aqua; laag `logo-kleur`, vraagt wit als extra inkt). |
-| `*-preview.png` | Impressie met matglasstructuur (RGB-benadering). |
+| `parkingyou-dll-raam.svg` | Drukbestand, 509,44 x 196,14 (zelfde viewBox en ruitindeling als `DLL_Raam.svg`, valt er precies overheen). Lagen: `matglasfolie`, `druk-teal`, `kozijn` (hulplaag, niet printen). Alle tekst in contouren, uitsparingen zijn echte gaten. |
+| `parkingyou-dll-raam-preview.png` | Impressie met matglasstructuur (RGB-benadering). |
 
-Opnieuw bouwen: `python3 -I tools/build_raam_dll.py` (bouwt beide varianten). Alle teksten en feiten staan bovenin het script in `VARS`.
+Opnieuw bouwen: `python3 -I tools/build_raam_dll.py`. Alle teksten en feiten staan bovenin het script in `VARS`.
 Nodig: `fonttools`, `uharfbuzz`, `skia-pathops`, `segno`, en Playwright voor de preview.
 
-## Indeling (versie 3, na de straatfoto, zonder poppetjes)
+## Ontwerp (versie 4: één geheel)
 
-De ramen worden vooral schuin gezien vanuit een rijdende auto op de Vestdijk, op een gebogen glaspui. Daarom geldt:
-één boodschap per ruit, groot, en niets kleins. Elke ruit is hetzelfde opgebouwd: icoon in één vaste zone, één kop
-op één vaste basislijn, hooguit één korte regel eronder. Geen poppetjes, lijntjes, QR, tagline of extra tekst.
+Eén doorlopende teal band over beide raampartijen, van rand tot rand en over de kozijnen heen, zodat het raam als
+één geheel leest en niet als losse kolommen. Alle informatie is uit de band gespaard: daar zit geen inkt en zie je de
+matglasfolie, dus lichte tekst op een donkere band. Per ruit één item, zodat geen letter door een kozijn wordt
+doorgesneden. Boven en onder de band blijft alles matglas (privacy). Geen poppetjes, QR, tagline of kleine tekst.
 
-Partij links (dichtst bij het kruispunt Vestdijk/Kanaalstraat):
+Band: 34 tot 86 cm vanaf de bovenkant van het bovenlicht (52 cm hoog), ongeveer op ooghoogte van automobilisten en voetgangers.
+Iconen 22 cm hoog, tekst Ubuntu Bold tot 7,4 cm korps.
 
-2. ParkingYou: beeldmerk als icoon, woordmerk als kop.
-3. Route: verkeersbordpijl (rechtdoor, dan rechts), "Kanaalstraat", "inrit garage".
-4. Laden: EV-pictogram, "XX laadpunten".
+Van links naar rechts:
 
-Partij rechts (gebogen hoek, die zien automobilisten het eerst):
-
+1. + 2. ParkingYou-logo over het kozijn heen: beeldmerk in de smalle ruit, woordmerk in ruit 2.
+3. Verkeersbordpijl (rechtdoor, dan rechts), "Inrit Kanaalstraat".
+4. EV-pictogram, "XX laadpunten".
 5. P-garagesymbool, "Parking DLL".
-6. Spreekbel met "€ 1,50 per half uur" (uitgespaard), kop "Dagkaart € 15".
-7. Maan, "Avond & weekend", "ma–vr vanaf 17.00" (overdag is de garage voor de medewerkers van het gebouw).
-
-Iconen 18–62 cm vanaf de bovenkant van het bovenlicht, koppen op 77 cm (Ubuntu Bold, tot 8,4 cm korps), regel eronder op 86 cm.
-De smalle randruiten (1 en 8) en alle onderlichten blijven leeg matglas (privacy). De grote afgesneden poppetjes
-van het oude ontwerp zijn bewust weggelaten: die maakten het raam onrustig.
+6. "€ 1,50 per half uur".
+7. Maan, "Avond & weekend" (overdag is de garage voor de medewerkers van het gebouw).
+8. Alleen de band, die loopt door tot de rand.
 
 ## Kleur
 
 * Teal `#004656`: de kleur die DLL zelf aanleverde ("Teal Light", PMS 3025 C, CMYK 86/19/0/66, dichtstbijzijnde RAL 5020 Ocean Blue).
-  Alleen voor de iconen: logo (eenkleurige variant), routepijl, EV-pictogram, P-symbool, spreekbel met tarief, maan.
-* Grijs `#575756`: tekstgrijs uit het vorige DLL-raamontwerp, voor de koppen.
+  Eén kleur inkt, alleen voor de band.
 * Matglasfolie: materiaal, geen inkt. In het bestand vlak `#DCDDDF` als aanduiding.
-* De prijs in de spreekbel en de pijl in het routevlak zijn uitgespaard: daar zit geen inkt en zie je de matglasfolie.
+* Het logo is eenkleurig (uitgespaard uit de band). Het logo in de officiële kleuren past niet op een teal band; wil je dat toch,
+  dan moet het logo buiten de band.
 
 ## Bronnen
 
@@ -55,8 +52,7 @@ pin/contant/creditcard, ma–vr toegang 17.00–06.00 (kantooruren voor medewerk
 1. **Aantal laadpunten**: staat nergens online, in het bestand staat `XX` (`VARS["laadpunten"]`).
 2. **Weekend**: de website zegt alleen "niet toegankelijk tijdens kantooruren". `za–zo hele dag` is afgeleid, graag bevestigen.
 3. **Maatvoering**: de eenheden zijn gelezen als centimeters (ruit ca. 61 x 139 cm boven, 61 x 51 cm onder). Opmeten op locatie;
-   het ontwerp schaalt mee, maar bij een kleinere schaal worden de regels onder de koppen (5,4 cm korps) te klein.
+   het ontwerp schaalt mee, maar bij een kleinere schaal worden de teksten in de band (7,4 cm korps) te klein.
 4. **Richting**: wie voor het raam staat, heeft het kruispunt met de Kanaalstraat aan de linkerkant (noorden). De pijl is daarom
    bewust een verkeersbordpijl (rechtdoor, dan rechtsaf, zoals de automobilist rijdt) en geen horizontale pijl op het raam.
 5. **Kleur teal**: proefdruk op de gekozen matglasfolie; PMS 3025 C op transparant/matglas oogt lichter dan op wit.
-6. **Logo**: eenkleurig teal (sluit aan op de vraag van DLL) of in de officiële kleuren; kies een van de twee bestanden.

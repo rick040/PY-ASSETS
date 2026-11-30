@@ -7,9 +7,8 @@ exactly over the old one. Units are read as centimetres (1 unit = 1 cm); check a
 
 Output (drukwerk/raamstickers-dll/):
   parkingyou-dll-raam.svg           print file: layers kozijn (guide, does not print), matglasfolie (frosted film),
-                                    druk-grijs and druk-teal (printed ink). All text outlined, knock-outs are real holes.
-  parkingyou-dll-raam-logo-kleur.svg same, logo and tagline in the official colours.
-  *-preview.png                     on-site impression with a frosted glass texture (RGB approximation).
+                                    druk-teal (one continuous band, printed ink). All text outlined, knock-outs are real holes.
+  parkingyou-dll-raam-preview.png                     on-site impression with a frosted glass texture (RGB approximation).
 
 Copy and facts live in VARS below (source: parkingyou.nl location page Parking DLL (Garage), id=5, read 30-11-2026).
 Values marked TE BEVESTIGEN in drukwerk/raamstickers-dll/README.md must be checked before print.
@@ -264,89 +263,69 @@ def atom_raw(rel, x, y, w, colours):
 
 
 # ---------------------------------------------------------------- the design
-# Seen from a car on the Vestdijk, at an angle, on curved glass: one message per pane, large, nothing small.
-# Every message pane has the same build: icon in the icon zone, one headline, at most one short line under it.
-ICON_T, ICON_B = 18.0, 62.0     # icon zone (cm from the top of the upper light)
-HEAD, SUB = 77.0, 86.0          # headline and support baselines
-HEAD_PT, SUB_PT = 8.4, 5.4      # Ubuntu Bold headline, Ubuntu Regular support line (em, cm)
+# One whole: a single teal band runs across both window sets, edge to edge and over the mullions. Everything is
+# knocked out of the band (the frosted film shows through), one item per pane so no letter is cut by a mullion.
+BAND_T, BAND_H = 34.0, 52.0     # band top and height (cm from the top of the upper light)
+ICON_H = 22.0                   # icon height inside the band
+ICON_Y = BAND_T + 8.0           # icon top
+TXT_Y = BAND_T + 43.0           # text baseline
+TXT_PT = 7.4                    # Ubuntu Bold, em in cm (fits to the pane)
 
 
 def build(logo="teal"):
     grey, teal = Layer(), Layer()
-    extra = []               # full colour logo (variant "kleur"), placed as-is
-    M = 4.5                  # side margin inside a pane
+    ko = Layer()             # everything knocked out of the band
+    M = 5.0
 
-    def message(i, head, sub=None, head_font=None):
-        x = cx(i)
-        f = head_font or BOLD
-        grey.text(f, head, f.fit(head, HEAD_PT, pw(i) - 2 * M), x, HEAD)
-        if sub:
-            grey.text(REG, sub, REG.fit(sub, SUB_PT, pw(i) - 2 * M), x, SUB)
+    def label(i, s):
+        ko.text(BOLD, s, BOLD.fit(s, TXT_PT, pw(i) - 2 * M), cx(i), TXT_Y)
 
-    def icon_atom(i, rel, w):
-        p, aw, ah = atom(rel, 0, 0, w=w)
-        teal.add(place(p, 1, cx(i) - aw / 2, ICON_B - ah))
+    def icon(i, rel, h=ICON_H, dx=0.0):
+        p, aw, ah = atom(rel, 0, 0, h=h)
+        ko.add(place(p, 1, cx(i) - aw / 2 + dx, ICON_Y + (ICON_H - h)))
 
-    # ---- partij rechts (gebogen hoek, zien automobilisten het eerst): wat, prijs, wanneer
+    # P1 + P2: the ParkingYou logo split over the mullion: beeldmerk in the narrow pane, wordmark in the next
+    bm, bw_, bh = atom("svg/atom/py-atom-logo-beeldmerk-black.svg", 0, 0, h=30.0)
+    ko.add(place(bm, 1, cx(0) - bw_ / 2, BAND_T + (BAND_H - bh) / 2))
+    wm, ww, wh = atom("svg/atom/py-atom-logo-wordmark-black.svg", 0, 0, w=pw(1) - 2 * M)
+    ko.add(place(wm, 1, cx(1) - ww / 2, BAND_T + (BAND_H - wh) / 2 + 1.0))
+
+    # P3: route, road-sign arrow (ahead, then right at the traffic light) and the street
+    x, t = cx(2), 4.6
+    ax0, ay1 = x - 8.0, ICON_Y + ICON_H
+    turn_y = ICON_Y + 7.0
+    arrow = union(
+        polyline_stroke([(ax0, ay1), (ax0, turn_y), (x + 4.5, turn_y)], t,
+                        cap=pathops.LineCap.BUTT_CAP, join=pathops.LineJoin.ROUND_JOIN),
+        polygon([(x + 2.5, turn_y - 7.0), (x + 11.5, turn_y), (x + 2.5, turn_y + 7.0)]),
+    )
+    ko.add(arrow)
+    label(2, "Inrit " + VARS["inrit_straat"])
+
+    # P4: charging
+    icon(3, "svg/atom/py-atom-picto-ev.svg", h=ICON_H + 2.0)
+    label(3, VARS["laadpunten"] + " laadpunten")
+
     # P5: Parking DLL
-    icon_atom(4, "svg/atom/py-atom-symbol-p-garage-outline.svg", 46)
-    message(4, VARS["naam"])
+    icon(4, "svg/atom/py-atom-symbol-p-garage-outline.svg")
+    label(4, VARS["naam"])
 
-    # P6: price in the ParkingYou speech bubble (knocked out), nothing else
-    x = cx(5)
-    bw = 48.0
-    bub, _, bh = atom("svg/atom/py-atom-shape-bubble-solid.svg", 0, 0, w=bw)
-    bub = place(bub, 1, x - bw / 2, ICON_T - 4)
-    ccy = ICON_T - 4 + 18.0 * bw / 36.0
-    ko = Layer()
-    ko.text(BOLD, VARS["tarief"], BOLD.fit(VARS["tarief"], 12.0, bw * 0.74), x, ccy + 3.0)
-    ko.text(REG, VARS["tarief_eenheid"], REG.fit(VARS["tarief_eenheid"], 4.6, bw * 0.62), x, ccy + 10.5)
-    teal.add(minus(bub, pathops.simplify(ko.p, fix_winding=True)))
-    message(5, VARS["dag"])
+    # P6: price
+    ko.text(BOLD, VARS["tarief"], BOLD.fit(VARS["tarief"], 16.0, pw(5) - 2 * M), cx(5), BAND_T + 30.0)
+    label(5, VARS["tarief_eenheid"])
 
     # P7: when (the garage is for the building's staff during office hours)
     x = cx(6)
-    r = 19.0
-    mc = (x + 1.5, ICON_B - r - 2)
-    moon = minus(circle(mc[0], mc[1], r), circle(mc[0] + 10.5, mc[1] - 7.0, r * 0.86))
-    teal.add(moon)
-    message(6, VARS["wanneer"], VARS["open_1"])
+    r = ICON_H / 2
+    mc = (x + 0.8, ICON_Y + r)
+    ko.add(minus(circle(mc[0], mc[1], r), circle(mc[0] + 6.2, mc[1] - 4.1, r * 0.86)))
+    label(6, VARS["wanneer"])
 
-    # ---- partij links (dichtst bij het kruispunt): merk, route, laden
-    # P2: ParkingYou logo, built like the other panes: beeldmerk as the icon, wordmark on the headline
-    x = cx(1)
-    bm_w, wm_w = 36.0, 50.0
-    if logo == "teal":
-        icon_atom(1, "svg/atom/py-atom-logo-beeldmerk-black.svg", bm_w)
-        wm, _, wh = atom("svg/atom/py-atom-logo-wordmark-black.svg", 0, 0, w=wm_w)
-        teal.add(place(wm, 1, x - wm_w / 2, HEAD + 3.2 - wh))
-    else:
-        _, vw, vh = atom_paths("svg/atom/py-atom-logo-beeldmerk-color.svg")
-        g, bh = atom_raw("svg/atom/py-atom-logo-beeldmerk-color.svg", x - bm_w / 2, ICON_B - vh * bm_w / vw, bm_w, {})
-        extra.append(g)
-        _, vw, vh = atom_paths("svg/atom/py-atom-logo-wordmark-color.svg")
-        g, _ = atom_raw("svg/atom/py-atom-logo-wordmark-color.svg", x - wm_w / 2, HEAD + 3.2 - vh * wm_w / vw, wm_w, {})
-        extra.append(g)
+    # P8 (narrow): the band simply runs on to the edge
 
-    # P3: route to the entrance: road-sign arrow (ahead, then right at the traffic light)
-    x = cx(2)
-    S = ICON_B - ICON_T
-    ox, oy = x - S / 2, ICON_T
-    sq = rect(ox, oy, S, S, 4.5)
-    stem_x, turn_y, t = ox + 15.0, oy + 18.5, 7.6
-    arrow = union(
-        polyline_stroke([(stem_x, oy + S - 7.0), (stem_x, turn_y), (ox + 29.5, turn_y)], t,
-                        cap=pathops.LineCap.BUTT_CAP, join=pathops.LineJoin.ROUND_JOIN),
-        polygon([(ox + 27.0, turn_y - 10.5), (ox + 38.5, turn_y), (ox + 27.0, turn_y + 10.5)]),
-    )
-    teal.add(minus(sq, arrow))
-    message(2, VARS["inrit_straat"], "inrit garage")
-
-    # P4: charging
-    icon_atom(3, "svg/atom/py-atom-picto-ev.svg", 42)
-    message(3, VARS["laadpunten"] + " laadpunten")
-
-    return grey.d(), teal.d(), extra, 0
+    band = rect(0, BAND_T, W, BAND_H)
+    teal.add(minus(band, pathops.simplify(ko.p, fix_winding=True)))
+    return grey.d(), teal.d(), [], 0
 
 
 def circle(cx_, cy_, r):
@@ -396,8 +375,7 @@ def write(preview=False, logo="teal"):
 druk-grijs {GREY} and druk-teal {TEAL} (DLL Teal Light, PMS 3025 C) = printed ink on the film; knock-outs are holes (no ink).
 Built by tools/build_raam_dll.py.</desc>{defs}
 <g id="matglasfolie">{rects(pane_rects(), frost_fill)}</g>
-<g id="druk-grijs" fill="{GREY}"><path d="{gd}"/></g>
-<g id="druk-teal" fill="{TEAL}"><path d="{td}"/></g>{('<g id="logo-kleur">' + "".join(extra) + "</g>") if extra else ""}
+{(f'<g id="druk-grijs" fill="{GREY}"><path d="{gd}"/></g>' + chr(10)) if gd else ""}<g id="druk-teal" fill="{TEAL}"><path d="{td}"/></g>{('<g id="logo-kleur">' + "".join(extra) + "</g>") if extra else ""}
 <g id="kozijn">{rects(frame_rects(), FRAME)}</g>
 </svg>
 '''
@@ -428,7 +406,7 @@ const {{chromium}} = require('playwright');
 
 def main():
     os.makedirs(OUT, exist_ok=True)
-    for logo, suffix in (("teal", ""), ("kleur", "-logo-kleur")):
+    for logo, suffix in (("teal", ""),):
         out_svg = os.path.join(OUT, f"parkingyou-dll-raam{suffix}.svg")
         with open(out_svg, "w", encoding="utf-8") as f:
             f.write(write(False, logo))
