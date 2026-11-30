@@ -12,7 +12,7 @@ import type {Reservering} from './reserveringen';
 // "Reserveren in 3 tikken": the Light-campaign phone, now per bookable location. Tap 1: a date in a calendar (no month,
 // so it does not date). Tap 2: the price card, the rate without booking struck through and the rate with booking, then
 // "Reserveer". Tap 3: "Plek bevestigd" and the ticket ("Je kenteken is je ticket" only where the page says so). Then three
-// facts and the end screen. The screens switch with opacity only (no sliding inside the rounded phone). 60 fps, 9:16 and
+// facts and the end screen. The screens switch instantly: fading them inside the rounded phone made Chrome flicker. 60 fps, 9:16 and
 // 16:9. No box-shadows or blur.
 
 type Geo = {
@@ -75,8 +75,6 @@ export const ReserveerSpot: React.FC<{res: Reservering; formaat?: ZoekFormaat}> 
   const uit = ease(0.2, 0.9, 0.3, 1);
 
   const scherm = frame < T.tik1 + 24 ? 0 : frame < T.tik2 + 20 ? 1 : 2;
-  const s2 = tween(frame, T.tik1 + 24, T.tik1 + 44, uit);
-  const s3 = tween(frame, T.tik2 + 20, T.tik2 + 40, uit);
   const streep = tween(frame, T.tik1 + 50, T.tik1 + 70, ease(0.4, 0, 0.3, 1));
   const check = tween(frame, T.tik2 + 30, T.tik2 + 60, ease(0.3, 0, 0.2, 1));
   const ticket = tween(frame, T.tik3 + 10, T.tik3 + 40, uit);
@@ -147,7 +145,7 @@ export const ReserveerSpot: React.FC<{res: Reservering; formaat?: ZoekFormaat}> 
               </div>
             ) : null}
             {scherm === 1 ? (
-              <div style={{padding: 30, opacity: s2}}>
+              <div style={{padding: 30}}>
                 <div style={{fontSize: 38, fontWeight: 700}}>{datum}</div>
                 <div style={{fontSize: 28, opacity: 0.7, marginBottom: 30}}>{d.label}</div>
                 <div style={{borderRadius: 24, background: colors.wit, padding: 28}}>
@@ -162,7 +160,7 @@ export const ReserveerSpot: React.FC<{res: Reservering; formaat?: ZoekFormaat}> 
               </div>
             ) : null}
             {scherm === 2 ? (
-              <div style={{padding: 30, opacity: s3}}>
+              <div style={{padding: 30}}>
                 <div style={{display: 'flex', alignItems: 'center', gap: 18, marginBottom: 26}}>
                   <svg width={84} height={84} viewBox="0 0 84 84">
                     <circle cx={42} cy={42} r={38} fill={colors.aqua} />
@@ -184,7 +182,7 @@ export const ReserveerSpot: React.FC<{res: Reservering; formaat?: ZoekFormaat}> 
             ) : null}
             {/* Bottom button: "Reserveer" on screen 2, "Toon reservering" on screen 3 until tapped */}
             {(scherm === 1 || (scherm === 2 && frame < T.tik3 + 6)) ? (
-              <div style={{position: 'absolute', left: 30, right: 30, bottom: 30, height: 96, borderRadius: 999, background: scherm === 1 ? colors.aqua : colors.blauw, color: colors.wit, fontSize: 36, fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: scherm === 1 ? s2 : s3}}>
+              <div style={{position: 'absolute', left: 30, right: 30, bottom: 30, height: 96, borderRadius: 999, background: scherm === 1 ? colors.aqua : colors.blauw, color: colors.wit, fontSize: 36, fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
                 {scherm === 1 ? 'Reserveer' : 'Toon reservering'}
               </div>
             ) : null}
