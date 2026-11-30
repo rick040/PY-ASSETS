@@ -124,14 +124,16 @@ export const AboSpot: React.FC<{abo: Abonnementen; formaat?: ZoekFormaat}> = ({a
   return (
     <AbsoluteFill style={{background: colors.blauw, fontFamily: font, overflow: 'hidden'}}>
       <Fonts />
+      {hook > 0 ? (
       <div style={{position: 'absolute', left: X.x, top: X.y, width: X.w, textAlign: X.align, color: colors.wit, opacity: hook, transform: `translateY(${(1 - Math.min(1, hook * 1.4)) * 40}px)`}}>
         <div style={{fontSize: X.size, fontWeight: 700, lineHeight: 1.05}}>Welk abonnement past bij jou?</div>
         <div style={{fontSize: X.size * 0.46, fontWeight: 400, marginTop: 14}}>
           <span style={{fontWeight: 300}}>Parking </span>
           <span style={{fontWeight: 700}}>{l.naam}</span>
         </div>
-        {d.opzeg ? <div style={{display: 'inline-block', marginTop: 28, padding: '10px 30px', borderRadius: 40, background: colors.aqua, fontSize: X.size * 0.4, fontWeight: 700, opacity: opzeg}}>Maandelijks opzegbaar</div> : null}
+        {opzeg > 0 ? <div style={{display: 'inline-block', marginTop: 28, padding: '10px 30px', borderRadius: 40, background: colors.aqua, fontSize: X.size * 0.4, fontWeight: 700, opacity: opzeg}}>Maandelijks opzegbaar</div> : null}
       </div>
+      ) : null}
 
       {frame < T.feiten + 12 ? (
         <svg width={g.w} height={g.h} style={{position: 'absolute', left: 0, top: 0, opacity: weg}}>
