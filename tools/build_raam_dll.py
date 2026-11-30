@@ -5,12 +5,12 @@ Two window sets (raampartijen) side by side, 8 panes over the full width, each p
 The pane grid and the viewBox (509.44 x 196.14) are copied from DLL_Raam.svg (the previous design), so the new file lays
 exactly over the old one. Units are read as centimetres (1 unit = 1 cm); check against a site measurement before print.
 
-Output (drukwerk/raamstickers-dll/), one set per variant (v1-watermerk, v2-poster, v3-figuren):
+Output (drukwerk/raamstickers-dll/), one set per variant (v1-watermerk, v2-poster, v3-figuren, v4-combi):
   parkingyou-dll-raam-<variant>.svg          print file: layers kozijn (guide, does not print), matglasfolie (frosted film),
                                              druk-teal and (v1) druk-teal-tint. All text outlined, knock-outs are real holes.
   parkingyou-dll-raam-<variant>-preview.png  on-site impression with a frosted glass texture (RGB approximation).
 
-Usage: python3 -I tools/build_raam_dll.py [v1-watermerk] [v2-poster] [v3-figuren]   (no argument: all three)
+Usage: python3 -I tools/build_raam_dll.py [v1-watermerk] [v2-poster] [v3-figuren] [v4-combi]   (no argument: all)
 
 Copy and facts live in VARS below (source: parkingyou.nl location page Parking DLL (Garage), id=5, read 30-11-2026).
 Values marked TE BEVESTIGEN in drukwerk/raamstickers-dll/README.md must be checked before print.
@@ -484,10 +484,68 @@ def variant_figuren():
     return [("druk-teal", ink.d(), TEAL, 1.0)]
 
 
+def price_bubble(x, y, w, deg=-6.8):
+    """The price in the ParkingYou beeldmerk shape (speech bubble), like the campaign and P+R price bubbles
+    (rule 19: price bold, unit regular, rotated about -6.8 degrees, pointer at the bottom).
+    Returns (bubble, text): the bubble is knocked out of the panel, the text stays ink inside it."""
+    bub, _, bh = atom("svg/atom/py-atom-shape-bubble-solid.svg", 0, 0, w=w)
+    bub = place(bub, 1, x, y)
+    cx_, cy_ = x + w / 2, y + w / 2
+    t = pathops.Path()
+    pr = VARS["tarief"].replace(" ", "")
+    s = BI.fit(pr, w * 0.34, w * 0.74)
+    t.addPath(text_path(BI, pr, s, cx_, cy_ + s * 0.2, "middle"))
+    u = REG.fit(VARS["tarief_eenheid"], w * 0.105, w * 0.6)
+    t.addPath(text_path(REG, VARS["tarief_eenheid"], u, cx_, cy_ + s * 0.2 + u * 1.75, "middle"))
+    return bub, rotate(pathops.simplify(t, fix_winding=True), deg, cx_, cy_), bh
+
+
+def variant_combi():
+    """V4 Combinatie (2 + 3): the curved corner (panes 5 to 8, seen first by drivers) is one teal poster panel with
+    everything knocked out and the price in the beeldmerk bubble; on the frosted left window set the ParkingYou
+    figures walk as one row towards the entrance, with the big route arrow next to the panel."""
+    ink, ko = Layer(), Layer()
+    field = rect(L(4) - 7.0, 0, W - L(4) + 7.0, UP[1])     # runs under the mullion left of pane 5 too
+    bm, _ = beeldmerk(R(7) - 52.0, 70.0, 120.0)            # cropped beeldmerk, bottom right (card front language)
+    # pane 5: logo and headline
+    x = L(4) + 5.0
+    lg, lh = logo_lockup(x, 14.0, 51.0)
+    ko.add(lg)
+    hs = 9.6
+    for j, line in enumerate(["Jouw", "avondje", "uit start", "hier!"]):
+        ko.text(BOLD, line, hs, x - 0.5, 46.0 + j * hs * 1.08, "start")
+    # pane 6: the price in the beeldmerk bubble (frosted bubble, teal price), dagkaart under it
+    bw = 50.0
+    bub, txt, bh = price_bubble(cx(5) - bw / 2, 12.0, bw)
+    ko.add(minus(bub, txt))
+    ko.text(BOLD, VARS["dag"], 5.2, cx(5), 12.0 + bh + 11.0)
+    ko.text(REG, VARS["online"], 4.4, cx(5), 12.0 + bh + 17.0)
+    # pane 7: location lockup and facts
+    x = L(6) + 5.0
+    lk, lkh = location_lockup(x, 22.0, 8.6)
+    ko.add(lk)
+    ko.add(info_lines(x, 22.0 + lkh + 16.0, 4.9, 7.6, pw(6) - 10))
+    ink.add(minus(field, union(ko.p, clip_window(bm))))
+    # pane 4, right next to the panel: the route, big
+    x = L(3) + 5.0
+    ink.add(route_arrow(x + 2.0, 18.0, 28.0, 5.2))
+    ink.text(REG, "Inrit", 6.0, x, 64.0, "start")
+    ink.text(BOLD, VARS["inrit_straat"], BOLD.fit(VARS["inrit_straat"], 8.6, pw(3) - 9), x - 0.4, 74.0, "start")
+    ink.text(REG, "bij het stoplicht rechts", REG.fit("bij het stoplicht rechts", 4.6, pw(3) - 10), x, 83.0, "start")
+    # left window set: the ParkingYou figures walk as one row towards the entrance (mirrored), feet on the bottom edge
+    for rel, xc, fh in [("svg/atom/py-atom-figure-wave.svg", cx(1) + 2, 90.0),
+                        ("svg/atom/py-atom-figure-walk.svg", cx(2) + 2, 90.0),
+                        ("svg/atom/py-atom-figure-bags-walk.svg", cx(3) + 2, 76.0)]:
+        p_, fw, _ = atom(rel, 0, 0, h=fh, mirror=True)
+        ink.add(clip_window(place(p_, 1, xc - fw / 2, H - fh)))
+    return [("druk-teal", ink.d(), TEAL, 1.0)]
+
+
 VARIANTS = [
     ("v1-watermerk", "Variant 1: Watermerk (subtiel)", variant_watermerk),
     ("v2-poster", "Variant 2: Poster (krachtig)", variant_poster),
     ("v3-figuren", "Variant 3: Figuren (verhaal)", variant_figuren),
+    ("v4-combi", "Variant 4: Combinatie poster en figuren", variant_combi),
 ]
 
 

@@ -10,12 +10,13 @@ laten inrijden. Daarom staan de route naar de inrit, het tarief, de openingstijd
 | `parkingyou-dll-raam-v1-watermerk.svg` (+ `-preview.png`) | Variant 1, Watermerk (subtiel). |
 | `parkingyou-dll-raam-v2-poster.svg` (+ `-preview.png`) | Variant 2, Poster (krachtig). |
 | `parkingyou-dll-raam-v3-figuren.svg` (+ `-preview.png`) | Variant 3, Figuren (verhaal). |
+| `parkingyou-dll-raam-v4-combi.svg` (+ `-preview.png`) | **Gekozen richting:** combinatie van variant 2 en 3, prijs in het beeldmerk. |
 
 Elk SVG-bestand: 509,44 x 196,14, zelfde viewBox en ruitindeling als `DLL_Raam.svg` (valt er precies overheen).
 Lagen: `matglasfolie`, `druk-teal-tint` (alleen variant 1), `druk-teal`, `kozijn` (hulplaag, niet printen).
 Alle tekst in contouren, uitsparingen zijn echte gaten.
 
-Opnieuw bouwen: `python3 -I tools/build_raam_dll.py` (alle drie) of met `v1-watermerk`, `v2-poster` of `v3-figuren` als argument.
+Opnieuw bouwen: `python3 -I tools/build_raam_dll.py` (alle drie) of met `v1-watermerk`, `v2-poster`, `v3-figuren` of `v4-combi` als argument.
 Alle teksten en feiten staan bovenin het script in `VARS`. Nodig: `fonttools`, `uharfbuzz`, `skia-pathops`, `segno`, Playwright (preview).
 
 ## Ontwerp: drie varianten in de ParkingYou-beeldtaal
@@ -42,6 +43,11 @@ DLL-teal `#004656` vervangt PY-Blauw, één inktkleur. Eén geheel: de grote vor
    "Inrit Kanaalstraat, bij het stoplicht rechts". Ruit 1 t/m 3 blijven matglas.
 3. **Figuren (verhaal).** Drie ParkingYou-poppetjes (lopen, met tassen, zwaaien) lopen als één rij richting de inrit; het zwaaiende poppetje zegt
    de prijs in de ParkingYou-spreekbel. Links logo en kop "Parkeer hier, de stad in!", rechts de locatie-lockup met de feiten.
+
+4. **Combinatie (gekozen richting, variant 2 + 3).** Het teal posterpaneel van variant 2 op de gebogen hoek (ruit 5 t/m 8), met de prijs nu in
+   het ParkingYou-beeldmerk (spreekbel, prijs vet cursief en 6,8 graden schuin, regel 19) in plaats van een ronde badge. Op de linkerpartij lopen
+   de ParkingYou-poppetjes van variant 3 als één rij richting de inrit (zwaaien, lopen, met tassen), met de grote routepijl in ruit 4 direct
+   naast het paneel.
 
 Ontwerpcheck (design-critique): de prijs trekt in alle drie als eerste de aandacht, teal op matglas heeft ruim voldoende contrast (ongeveer 9:1).
 Aandachtspunt: in variant 1 en 3 is de route alleen een regel in het feitenblok (4,9 cm korps); voor automobilisten is de grote pijl van variant 2
