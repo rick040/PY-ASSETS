@@ -62,6 +62,60 @@
       "py-atom-figure-walk",
       "py-atom-arrow-up-plain"
      ]
+    },
+    {
+     "id": "py-app-sign-kolom-looproute-rechtdoor-wit",
+     "variant": "rechtdoor-wit",
+     "template": "template-rechtdoor-wit.svg",
+     "print_pdf": "print-rechtdoor-wit.pdf",
+     "built_from": [
+      "py-tok-color-blauw",
+      "py-tok-color-aqua",
+      "py-tok-color-wit",
+      "py-tok-type-ubuntu-bold",
+      "py-tok-type-ubuntu-medium",
+      "py-comp-bord-picto-bubble-face",
+      "py-prod-bord-mindervaliden",
+      "py-atom-shape-bubble-solid",
+      "py-atom-figure-walk",
+      "py-atom-arrow-up-plain"
+     ]
+    },
+    {
+     "id": "py-app-sign-kolom-looproute-links-wit",
+     "variant": "links-wit",
+     "template": "template-links-wit.svg",
+     "print_pdf": "print-links-wit.pdf",
+     "built_from": [
+      "py-tok-color-blauw",
+      "py-tok-color-aqua",
+      "py-tok-color-wit",
+      "py-tok-type-ubuntu-bold",
+      "py-tok-type-ubuntu-medium",
+      "py-comp-bord-picto-bubble-face",
+      "py-prod-bord-mindervaliden",
+      "py-atom-shape-bubble-solid",
+      "py-atom-figure-walk",
+      "py-atom-arrow-up-plain"
+     ]
+    },
+    {
+     "id": "py-app-sign-kolom-looproute-rechts-wit",
+     "variant": "rechts-wit",
+     "template": "template-rechts-wit.svg",
+     "print_pdf": "print-rechts-wit.pdf",
+     "built_from": [
+      "py-tok-color-blauw",
+      "py-tok-color-aqua",
+      "py-tok-color-wit",
+      "py-tok-type-ubuntu-bold",
+      "py-tok-type-ubuntu-medium",
+      "py-comp-bord-picto-bubble-face",
+      "py-prod-bord-mindervaliden",
+      "py-atom-shape-bubble-solid",
+      "py-atom-figure-walk",
+      "py-atom-arrow-up-plain"
+     ]
     }
    ],
    "template": {
@@ -91,6 +145,7 @@
    "variables": {
     "rechtdoor": {
      "background-colour": "#F7B500",
+     "bubble-colour": "blauw",
      "arrow-direction": "omhoog (rechtdoor)",
      "caption-1": "Uitgang",
      "caption-2": "Voetgangers",
@@ -99,6 +154,7 @@
     },
     "links": {
      "background-colour": "#F7B500",
+     "bubble-colour": "blauw",
      "arrow-direction": "links",
      "caption-1": "Uitgang",
      "caption-2": "Voetgangers",
@@ -107,6 +163,34 @@
     },
     "rechts": {
      "background-colour": "#F7B500",
+     "bubble-colour": "blauw",
+     "arrow-direction": "rechts",
+     "caption-1": "Uitgang",
+     "caption-2": "Voetgangers",
+     "when-1": "Op werkdagen",
+     "when-2": "van 7:00 tot 10:00 uur"
+    },
+    "rechtdoor-wit": {
+     "background-colour": "#F7B500",
+     "bubble-colour": "wit",
+     "arrow-direction": "omhoog (rechtdoor)",
+     "caption-1": "Uitgang",
+     "caption-2": "Voetgangers",
+     "when-1": "Op werkdagen",
+     "when-2": "van 7:00 tot 10:00 uur"
+    },
+    "links-wit": {
+     "background-colour": "#F7B500",
+     "bubble-colour": "wit",
+     "arrow-direction": "links",
+     "caption-1": "Uitgang",
+     "caption-2": "Voetgangers",
+     "when-1": "Op werkdagen",
+     "when-2": "van 7:00 tot 10:00 uur"
+    },
+    "rechts-wit": {
+     "background-colour": "#F7B500",
+     "bubble-colour": "wit",
      "arrow-direction": "rechts",
      "caption-1": "Uitgang",
      "caption-2": "Voetgangers",
@@ -126,7 +210,7 @@
     "py-atom-figure-walk",
     "py-atom-arrow-up-plain"
    ],
-   "notes": "New design for the walking route to the exit, laid out like the column boards of handbook 4.7 and 4.8 (bubble on top, caption below, caption left aligned to the bubble) at 400 x 600 mm, with a traffic yellow face (RAL 1023, requested; earlier versions were solid PY-Blauw): PY-Blauw bubble (py-atom-shape-bubble-solid), white walking figure and white route arrow, caption 'Uitgang Voetgangers' and the time window in PY-Blauw. The figure always walks towards the arrow (mirrored for links). Wayfinding only: it does not replace the green escape route signs (NEN-EN-ISO 7010, NEN 6088)."
+   "notes": "New design for the walking route to the exit, laid out like the column boards of handbook 4.7 and 4.8 (bubble on top, caption below, caption left aligned to the bubble) at 400 x 600 mm, with a traffic yellow face (RAL 1023, requested; earlier versions were solid PY-Blauw): PY-Blauw bubble (py-atom-shape-bubble-solid) with white walking figure and white route arrow, or (variants ending in -wit) a white bubble with PY-Blauw figure and arrow, caption 'Uitgang Voetgangers' and the time window in PY-Blauw. The figure always walks towards the arrow (mirrored for links). Wayfinding only: it does not replace the green escape route signs (NEN-EN-ISO 7010, NEN 6088)."
   },
   {
    "id": "py-app-sticker-deur-gesloten",

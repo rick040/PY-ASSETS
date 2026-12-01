@@ -74,7 +74,8 @@ SC = KW / 160  # the layout below was drawn at 160 x 240 mm (same 2:3 ratio) and
 KK = 110 / 300 * SC  # bubble 110 mm wide at 160 mm; scale of the 4.7 layout (bubble 300 mm on the 400 mm board)
 
 
-@design("py-app-sign-kolom-looproute", "Kolombord looproute uitgang", "sign", (KW, KH), variants=("rechtdoor", "links", "rechts"),
+@design("py-app-sign-kolom-looproute", "Kolombord looproute uitgang", "sign", (KW, KH),
+        variants=("rechtdoor", "links", "rechts", "rechtdoor-wit", "links-wit", "rechts-wit"),
         cut_contour={"spot": "ThruCut", "stroke_pt": 1, "inset_mm": 0.2, "corner_radius_mm": 25,
                      "note": "Proposal only (the 25 mm corners of handbook 4.7). The print PDF has no cut line: choose straight or "
                              "rounded corners at the printer; the background runs into the bleed, so either works."},
@@ -86,11 +87,13 @@ KK = 110 / 300 * SC  # bubble 110 mm wide at 160 mm; scale of the 4.7 layout (bu
                               "white 0/0/0/0"},
         notes="New design for the walking route to the exit, laid out like the column boards of handbook 4.7 and 4.8 (bubble on top, caption "
               "below, caption left aligned to the bubble) at 400 x 600 mm, with a traffic yellow face (RAL 1023, requested; earlier versions were solid PY-Blauw): "
-              "PY-Blauw bubble (py-atom-shape-bubble-solid), white walking figure and white route arrow, caption 'Uitgang Voetgangers' and the "
+              "PY-Blauw bubble (py-atom-shape-bubble-solid) with white walking figure and white route arrow, or (variants ending in -wit) a "
+              "white bubble with PY-Blauw figure and arrow, caption 'Uitgang Voetgangers' and the "
               "time window in PY-Blauw. The figure always walks towards the arrow (mirrored for links). "
               "Wayfinding only: it does not replace the green escape route signs (NEN-EN-ISO 7010, NEN 6088).")
 def _(variant):
     vid = f"py-app-sign-kolom-looproute-{variant}"
+    direction, wit = variant.removesuffix("-wit"), variant.endswith("-wit")  # -wit: white bubble, PY-Blauw figure and arrow
     d = Doc(vid, "Kolombord looproute uitgang", trim=(KW, KH), bleed=3)
     d.uses("py-tok-color-blauw", "py-tok-color-aqua", "py-tok-color-wit", TOKENS_TYPE[0], TOKENS_TYPE[1],
            "py-comp-bord-picto-bubble-face", "py-prod-bord-mindervaliden")
@@ -99,9 +102,11 @@ def _(variant):
     d.rect(-3, -3, KW + 3, KH + 3, fill=GEEL, gid="bleed-background", variable="background-colour", example=GEEL)
     bx, by, bw = (KW - 300 * KK) / 2, 13 * SC, 300 * KK
     with d.group("py-atom-shape-bubble-solid"):
-        d.place("py-atom-shape-bubble-solid", bx, by, w=bw, recolor={"#F08300": BLAUW})
+        d.place("py-atom-shape-bubble-solid", bx, by, w=bw, recolor={"#F08300": WIT if wit else BLAUW})
+    d.variables["bubble-colour"] = "wit" if wit else "blauw"
     # pictograms at the 4.7 position inside the bubble (centre 146 mm below the bubble top on the 400 board)
-    figure_and_arrow(d, KW / 2, by + 146 * KK, fig_h=176 * KK, arrow_w=112 * KK, gap=26 * KK, direction=variant, recolor={BLAUW: WIT})
+    figure_and_arrow(d, KW / 2, by + 146 * KK, fig_h=176 * KK, arrow_w=112 * KK, gap=26 * KK, direction=direction,
+                     recolor=None if wit else {BLAUW: WIT})
     x = bx + 7.778 * KK  # caption left edge as on 4.7 (7.8 mm right of the bubble)
     cap = 41.967 * KK
     with d.group("variables"):
