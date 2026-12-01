@@ -86,11 +86,11 @@
    "production": {
     "format": "400 x 600 mm (width x height), 3 mm bleed; PDF 406 x 606 mm. Dibond without drill holes, mounted over the existing 40 x 60 column plates with mounting tape",
     "material": "Sign board (for example dibond or forex) or self adhesive foil for the columns",
-    "colour": "Solid PY-Blauw (no verloop, at Rick's request), white bubble and caption, aqua time window. Print PDF in DeviceCMYK with the token values: PY-Blauw 100/83/0/17 (200 percent ink), PY-Aqua 69/0/21/0, white 0/0/0/0"
+    "colour": "Traffic yellow face (RAL 1023, #F7B500, CMYK 0/27/100/3, at Rick's request, like temporary road signs), PY-Blauw bubble, caption and time window, white figure and arrow. Print PDF in DeviceCMYK: PY-Blauw 100/83/0/17, white 0/0/0/0"
    },
    "variables": {
     "rechtdoor": {
-     "background-colour": "#1A3580",
+     "background-colour": "#F7B500",
      "arrow-direction": "omhoog (rechtdoor)",
      "caption-1": "Uitgang",
      "caption-2": "Voetgangers",
@@ -98,7 +98,7 @@
      "when-2": "van 7:00 tot 10:00 uur"
     },
     "links": {
-     "background-colour": "#1A3580",
+     "background-colour": "#F7B500",
      "arrow-direction": "links",
      "caption-1": "Uitgang",
      "caption-2": "Voetgangers",
@@ -106,7 +106,7 @@
      "when-2": "van 7:00 tot 10:00 uur"
     },
     "rechts": {
-     "background-colour": "#1A3580",
+     "background-colour": "#F7B500",
      "arrow-direction": "rechts",
      "caption-1": "Uitgang",
      "caption-2": "Voetgangers",
@@ -126,7 +126,7 @@
     "py-atom-figure-walk",
     "py-atom-arrow-up-plain"
    ],
-   "notes": "New design for the walking route to the exit, laid out like the column boards of handbook 4.7 and 4.8 (bubble on top, caption below, caption left aligned to the bubble) at 400 x 600 mm, with a solid PY-Blauw face instead of the verloop (requested): white bubble (py-atom-shape-bubble-solid), navy walking figure and navy route arrow, caption 'Uitgang Voetgangers' and the time window in aqua (as on the door sticker). The figure always walks towards the arrow (mirrored for links). Wayfinding only: it does not replace the green escape route signs (NEN-EN-ISO 7010, NEN 6088)."
+   "notes": "New design for the walking route to the exit, laid out like the column boards of handbook 4.7 and 4.8 (bubble on top, caption below, caption left aligned to the bubble) at 400 x 600 mm, with a traffic yellow face (RAL 1023, requested; earlier versions were solid PY-Blauw): PY-Blauw bubble (py-atom-shape-bubble-solid), white walking figure and white route arrow, caption 'Uitgang Voetgangers' and the time window in PY-Blauw. The figure always walks towards the arrow (mirrored for links). Wayfinding only: it does not replace the green escape route signs (NEN-EN-ISO 7010, NEN 6088)."
   },
   {
    "id": "py-app-sticker-deur-gesloten",

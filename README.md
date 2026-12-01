@@ -51,13 +51,13 @@ Status is `proposal` until approved.
 
 | ID | What | Size | Variants |
 |---|---|---|---|
-| `py-app-sign-kolom-looproute` | Column sign for the walking route to the exit, laid out like the column boards of handbook 4.7 and 4.8 (solid PY-Blauw face, white bubble with walking figure and route arrow, caption "Uitgang Voetgangers", time window "Op werkdagen van 7:00 tot 10:00 uur" in aqua). Also usable as a column sticker. | 400 x 600 mm (w x h) | `rechtdoor`, `links`, `rechts` |
+| `py-app-sign-kolom-looproute` | Column sign for the walking route to the exit, laid out like the column boards of handbook 4.7 and 4.8 (traffic yellow face, RAL 1023 like temporary road signs; PY-Blauw bubble with white walking figure and route arrow, caption "Uitgang Voetgangers" and time window "Op werkdagen van 7:00 tot 10:00 uur" in PY-Blauw). Also usable as a column sticker. | 400 x 600 mm (w x h) | `rechtdoor`, `links`, `rechts` |
 | `py-app-sticker-deur-gesloten` | Door sticker for pedestrian doors that are closed at set times ("Deur gesloten", time window, follow the walking route, English line). | A3 297 x 420 mm (scales to A4) | `links`, `rechts` |
 | `py-app-sticker-looproute-rond` | Round route sticker (PY-Blauw, route arrow in a white circle, walking figure, "Uitgang"); rotate it so the arrow follows the route. The background fills the whole page, so a shifted cut never shows white. | diameter 100 mm | none |
 | `py-app-sticker-druk-op-de-knop` | Round sticker for a pedestrian door that opens with an exit button (PDZ, dome 94 mm), placed directly above the button (replaces a round "Push" sticker of about 22 to 24 cm): white mushroom button pictogram with press arrow, "Druk op de knop", "om de deur te openen" in aqua, English in medium italic, route arrow pointing down at the button. 200 mm lies flat on the door post (about 21 to 22 cm wide); 250 mm is larger than the current sticker but wraps around the post edges. | diameter 200 or 250 mm | `200mm`, `250mm` |
 
 These are wayfinding signs. They do not replace the green escape route signs (NEN-EN-ISO 7010, NEN 6088).
-The print PDFs are vector files in DeviceCMYK: cairo writes them, `to_cmyk()` replaces every colour with the exact token CMYK (PY-Blauw 100/83/0/17, 200 percent ink; PY-Aqua 69/0/21/0; white no ink) and stops the build on any other colour. 3 mm bleed is in the file, no crop marks, fonts embedded (as Drukwerkdeal asks). They are not formally PDF/X. Set the `cut-contour` group of the SVG master to the ThruCut spot colour when the printer needs the cut line in the file.
+The print PDFs are vector files in DeviceCMYK: cairo writes them, `to_cmyk()` replaces every colour with the exact token CMYK (PY-Blauw 100/83/0/17, 200 percent ink; PY-Aqua 69/0/21/0; white no ink; traffic yellow RAL 1023 as 0/27/100/3, a functional colour for the looproute boards, not a brand token) and stops the build on any other colour. 3 mm bleed is in the file, no crop marks, fonts embedded (as Drukwerkdeal asks). They are not formally PDF/X. Set the `cut-contour` group of the SVG master to the ThruCut spot colour when the printer needs the cut line in the file.
 
 ## Colours
 

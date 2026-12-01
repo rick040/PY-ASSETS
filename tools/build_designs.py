@@ -21,6 +21,9 @@ sys.path.insert(0, HERE)
 from pyassets.compose import Doc, text_width  # noqa: E402
 
 BLAUW, AQUA, WIT = "#1A3580", "#32B9CD", "#FFFFFF"
+# traffic yellow RAL 1023 (verkeersgeel), as on temporary road signs. Functional colour, not a brand token. RAL has no official
+# digital value; #F7B500 with CMYK 0/27/100/3 is the most quoted conversion. Check against a RAL fan deck before a large run.
+GEEL = "#F7B500"
 TOKENS_TYPE = ("py-tok-type-ubuntu-bold", "py-tok-type-ubuntu-medium", "py-tok-type-ubuntu-regular")
 DESIGNS = {}
 
@@ -78,12 +81,13 @@ KK = 110 / 300 * SC  # bubble 110 mm wide at 160 mm; scale of the 4.7 layout (bu
         production={"format": "400 x 600 mm (width x height), 3 mm bleed; PDF 406 x 606 mm. Dibond without drill holes, mounted over the "
                               "existing 40 x 60 column plates with mounting tape",
                     "material": "Sign board (for example dibond or forex) or self adhesive foil for the columns",
-                    "colour": "Solid PY-Blauw (no verloop, at Rick's request), white bubble and caption, aqua time window. "
-                              "Print PDF in DeviceCMYK with the token values: PY-Blauw 100/83/0/17 (200 percent ink), PY-Aqua 69/0/21/0, white 0/0/0/0"},
+                    "colour": "Traffic yellow face (RAL 1023, #F7B500, CMYK 0/27/100/3, at Rick's request, like temporary road signs), "
+                              "PY-Blauw bubble, caption and time window, white figure and arrow. Print PDF in DeviceCMYK: PY-Blauw 100/83/0/17, "
+                              "white 0/0/0/0"},
         notes="New design for the walking route to the exit, laid out like the column boards of handbook 4.7 and 4.8 (bubble on top, caption "
-              "below, caption left aligned to the bubble) at 400 x 600 mm, with a solid PY-Blauw face instead of the verloop (requested): white "
-              "bubble (py-atom-shape-bubble-solid), navy walking figure and navy route arrow, caption 'Uitgang Voetgangers' and the time window "
-              "in aqua (as on the door sticker). The figure always walks towards the arrow (mirrored for links). "
+              "below, caption left aligned to the bubble) at 400 x 600 mm, with a traffic yellow face (RAL 1023, requested; earlier versions were solid PY-Blauw): "
+              "PY-Blauw bubble (py-atom-shape-bubble-solid), white walking figure and white route arrow, caption 'Uitgang Voetgangers' and the "
+              "time window in PY-Blauw. The figure always walks towards the arrow (mirrored for links). "
               "Wayfinding only: it does not replace the green escape route signs (NEN-EN-ISO 7010, NEN 6088).")
 def _(variant):
     vid = f"py-app-sign-kolom-looproute-{variant}"
@@ -91,19 +95,20 @@ def _(variant):
     d.uses("py-tok-color-blauw", "py-tok-color-aqua", "py-tok-color-wit", TOKENS_TYPE[0], TOKENS_TYPE[1],
            "py-comp-bord-picto-bubble-face", "py-prod-bord-mindervaliden")
     # solid PY-Blauw face: the handbook 4.7 and 4.8 boards use the verloop, these looproute boards are solid on request
-    d.rect(-3, -3, KW + 3, KH + 3, fill=BLAUW, gid="bleed-background", variable="background-colour", example=BLAUW)
+    # traffic yellow face (Rick, 01-12-2026), like temporary road signs; white would not read on yellow, so the bubble turns PY-Blauw
+    d.rect(-3, -3, KW + 3, KH + 3, fill=GEEL, gid="bleed-background", variable="background-colour", example=GEEL)
     bx, by, bw = (KW - 300 * KK) / 2, 13 * SC, 300 * KK
     with d.group("py-atom-shape-bubble-solid"):
-        d.place("py-atom-shape-bubble-solid", bx, by, w=bw, recolor={"#F08300": WIT})
+        d.place("py-atom-shape-bubble-solid", bx, by, w=bw, recolor={"#F08300": BLAUW})
     # pictograms at the 4.7 position inside the bubble (centre 146 mm below the bubble top on the 400 board)
-    figure_and_arrow(d, KW / 2, by + 146 * KK, fig_h=176 * KK, arrow_w=112 * KK, gap=26 * KK, direction=variant)
+    figure_and_arrow(d, KW / 2, by + 146 * KK, fig_h=176 * KK, arrow_w=112 * KK, gap=26 * KK, direction=variant, recolor={BLAUW: WIT})
     x = bx + 7.778 * KK  # caption left edge as on 4.7 (7.8 mm right of the bubble)
     cap = 41.967 * KK
     with d.group("variables"):
-        d.text(x, 168 * SC, "Uitgang", size=cap, fill=WIT, weight=700, variable="caption-1")
-        d.text(x, 168 * SC + 50.361 * KK, "Voetgangers", size=cap, fill=WIT, weight=700, variable="caption-2")
-        d.text(x, 205 * SC, "Op werkdagen", size=11.2 * SC, fill=AQUA, weight=500, variable="when-1")
-        d.text(x, 218 * SC, "van 7:00 tot 10:00 uur", size=11.2 * SC, fill=AQUA, weight=500, variable="when-2")
+        d.text(x, 168 * SC, "Uitgang", size=cap, fill=BLAUW, weight=700, variable="caption-1")
+        d.text(x, 168 * SC + 50.361 * KK, "Voetgangers", size=cap, fill=BLAUW, weight=700, variable="caption-2")
+        d.text(x, 205 * SC, "Op werkdagen", size=11.2 * SC, fill=BLAUW, weight=500, variable="when-1")
+        d.text(x, 218 * SC, "van 7:00 tot 10:00 uur", size=11.2 * SC, fill=BLAUW, weight=500, variable="when-2")
     d.cut_contour(0, 0, KW, KH, rx=10 * SC)
     d.guides(KW, KH)
     return d
@@ -243,7 +248,8 @@ def print_svg(svg):
 
 
 # token RGB (as cairo writes it, 6 decimals) to the official CMYK of tokens.json; white is no ink
-CMYK = {"#1A3580": (1.00, 0.83, 0.00, 0.17), "#32B9CD": (0.69, 0.00, 0.21, 0.00), "#FFFFFF": (0, 0, 0, 0)}
+CMYK = {"#1A3580": (1.00, 0.83, 0.00, 0.17), "#32B9CD": (0.69, 0.00, 0.21, 0.00), "#FFFFFF": (0, 0, 0, 0),
+        GEEL: (0.00, 0.27, 1.00, 0.03)}
 _RGB_OP = re.compile(rb"(?<![\w.])([\d.]+) ([\d.]+) ([\d.]+) (rg|RG)\b")
 _GRAY_OP = re.compile(rb"(?<![\w.])([\d.]+) (g|G)\b")
 
