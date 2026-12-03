@@ -11,6 +11,7 @@ laten inrijden. Daarom staan de route naar de inrit, het tarief, de openingstijd
 | `parkingyou-dll-raam-v2-poster.svg` (+ `-preview.png`) | Variant 2, Poster (krachtig). |
 | `parkingyou-dll-raam-v3-figuren.svg` (+ `-preview.png`) | Variant 3, Figuren (verhaal). |
 | `parkingyou-dll-raam-v4-combi.svg` (+ `-preview.png`) | **Gekozen richting:** combinatie van variant 2 en 3, prijs in het beeldmerk. |
+| `parkingyou-dll-raam-v4-combi-schaal-1op10.pdf` | Dezelfde combinatie als vector-PDF op schaal 1:10 (50,9 x 19,6 cm; op ware grootte is het raam breder dan een PDF-pagina mag zijn). Tekst in contouren, kozijnen en matglas als aanduiding zichtbaar. |
 | `parkingyou-dll-raam-v5-billboard.svg` (+ `-preview.png`) | Extra variant: billboard in de middelste twee ruiten, wayfinding en info in de zes ruiten eromheen. |
 
 Elk SVG-bestand: 509,44 x 196,14, zelfde viewBox en ruitindeling als `DLL_Raam.svg` (valt er precies overheen).

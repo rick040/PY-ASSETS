@@ -758,6 +758,32 @@ const {{chromium}} = require('playwright');
         os.remove(tmp)
 
 
+def render_pdf(svg_text, pdf, scale=0.1):
+    """Vector PDF of the print file at a reduced scale (the window is wider than a PDF page may be: 200 inch).
+    Scale 1:10 by default: 1 cm on the page is 10 cm on the window."""
+    tmp = os.path.join(OUT, ".pdf.html")
+    wcm, hcm = W * scale, H * scale
+    svg = svg_text.replace(f'width="{W}cm" height="{H}cm"', f'width="{wcm:.3f}cm" height="{hcm:.3f}cm"')
+    svg = svg.split("?>", 1)[1] if svg.startswith("<?xml") else svg
+    with open(tmp, "w", encoding="utf-8") as f:
+        f.write(f"<!doctype html><html><head><meta charset='utf-8'><style>@page {{ size: {wcm:.3f}cm {hcm:.3f}cm; margin: 0 }}"
+                f" html,body {{ margin:0 }} svg {{ display:block }}</style></head><body>{svg}</body></html>")
+    js = f"""
+const {{chromium}} = require('playwright');
+(async () => {{
+  const b = await chromium.launch();
+  const p = await b.newPage();
+  await p.goto('file://{tmp}');
+  await p.pdf({{path: '{pdf}', width: '{wcm:.3f}cm', height: '{hcm:.3f}cm', printBackground: true, pageRanges: '1'}});
+  await b.close();
+}})();
+"""
+    try:
+        subprocess.run(["node", "-e", js], check=True)
+    finally:
+        os.remove(tmp)
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     only = sys.argv[1:]
@@ -771,6 +797,10 @@ def main():
         png = os.path.join(OUT, f"parkingyou-dll-raam-{key}-preview.png")
         render_png(write(layers, title, preview=True), png)
         print(png)
+        if key == "v4-combi":
+            pdf = os.path.join(OUT, f"parkingyou-dll-raam-{key}-schaal-1op10.pdf")
+            render_pdf(write(layers, title), pdf)
+            print(pdf)
 
 
 if __name__ == "__main__":
