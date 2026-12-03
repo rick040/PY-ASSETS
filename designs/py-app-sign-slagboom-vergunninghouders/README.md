@@ -16,5 +16,6 @@ Opbouw: PY-Blauw vlak, witte platte P (zonder dak, het is geen garage), aqua sch
 Het hele bord is PY-Blauw. Onderin (vanaf 146 mm) zit het bord met drie schroeven op de boom vast, dus daar staat geen tekst.
 
 Open punten voor bestellen:
-* Het formaat 1000 x 200 mm en de schroefposities (x 123, 555 en 917 mm, 164 mm vanaf boven) zijn geschat op de foto van de lege montageplaat. Meet ze op en pas `TRIM` en `HOLES` in `build.py` aan.
+* Breedte 1000 mm is goed: de buitenste schroefgaten zitten 830 mm uit elkaar (gemeten), dus op 85 en 915 mm van links. Het middelste gat staat aangenomen op 500 mm.
+* Nog te meten: de hoogte van het bord (nu 200 mm, geschat) en hoe hoog de gaten zitten (nu 164 mm vanaf boven, geschat). Pas `TRIM` en `HOLES` in `build.py` aan.
 * Enkel- of dubbelzijdig, en materiaal (voorstel: 3 mm aluminium dibond, bedrukt en gelamineerd).

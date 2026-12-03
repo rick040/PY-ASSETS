@@ -24,14 +24,14 @@ ID = "py-app-sign-slagboom-vergunninghouders"
 NAME = "Bord slagboom vergunninghouders"
 NAVY, AQUA, WHITE = "#1A3580", "#32B9CD", "#FFFFFF"
 
-TRIM = (1000.0, 200.0)   # ASSUMPTION: from the photo of the blank mounting plate (about 5 : 1); measure before ordering
+TRIM = (1000.0, 200.0)   # width 1000 mm confirmed (outer screw holes 830 mm apart); height 200 mm estimated from the photo (about 5 : 1)
 BLEED = 3.0
 RADIUS = 0.0             # square corners, as the blank plate in the photo
 # The plate hangs in front of the boom and is screwed to it along a line in the lower part of the plate.
 # All content stays in the band above it; the band below CONTENT_H stays plain navy for the screws.
 CONTENT_H = 140.0
 BAND_Y = 146.0           # content stays above this line; below it are the screws (plate is navy all over)
-HOLES = ((123.0, 164.0), (555.0, 164.0), (917.0, 164.0))  # ASSUMPTION: screw positions estimated from the photo (x from the left, y from the top, mm)
+HOLES = ((85.0, 164.0), (500.0, 164.0), (915.0, 164.0))  # outer holes 830 mm apart (measured), centred on the plate; middle hole assumed centred; y 164 mm estimated from the photo
 HOLE_D = 6.0             # proposal; match the screws
 MARGIN = 30.0            # left and right inner margin
 
@@ -157,8 +157,8 @@ def main():
         "notes": ("New barrier plate in the ParkingYou house style: navy PY-Blauw field, white plain P (no roof, not a garage), aqua dividers, Dutch line in Ubuntu Bold white, "
                   "English line in Ubuntu Regular PY-Aqua, white tow away pictogram, white horizontal logo. ASSUMPTION: trim 1000 x 200 mm is estimated "
                   "from the photo of the blank mounting plate (about 5 : 1). The plate hangs in front of the boom and is screwed to it in the lower part: all content "
-                  "stays above y 146 mm, the navy part below holds the three screws (whole plate is PY-Blauw) (group mounting-holes, magenta rings, not printed; positions "
-                  "x 123, 555 and 917 mm at y 164 mm are estimated from the photo). Measure plate and screw positions before ordering, then change TRIM and HOLES "
+                  "stays above y 146 mm, the navy part below holds the three screws (whole plate is PY-Blauw) (group mounting-holes, magenta rings, not printed; outer holes "
+                  "830 mm apart as measured, at x 85 and 915 mm; middle hole assumed at x 500 mm; y 164 mm estimated from the photo). Measure plate and screw positions before ordering, then change TRIM and HOLES "
                   "in build.py and rebuild. Material proposal: 3 mm aluminium dibond, "
                   "printed and laminated, double sided if the plate is seen from both approaches."),
     }
