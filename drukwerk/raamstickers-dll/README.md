@@ -48,15 +48,15 @@ DLL-teal `#004656` vervangt PY-Blauw, één inktkleur. Eén geheel: de grote vor
 4. **Combinatie (gekozen richting, variant 2 + 3), ingedeeld naar wie wat ziet.** De Vestdijk is eenrichtingsverkeer: automobilisten zien de
    rechterpartij (de gebogen hoek) en de linkerpartij nauwelijks; voetgangers zien juist de linkerpartij.
    * Rechts, voor automobilisten: één teal posterpaneel van boven tot onder met alles uitgespaard. Ruit 7 (als eerste gezien):
-     "Parking DLL", "Avond & weekend open, ma–vr vanaf 17.00" en een P-bordje met "284 ondergronds, 125 op het dek". Ruit 6: de prijs in het ParkingYou-beeldmerk (spreekbel, "€1,50 per half uur",
-     vet cursief en 6,8 graden schuin, regel 19) met "max. € 15 per dag". Ruit 5 (als laatste gezien, vlak voor het stoplicht): routepijl
-     "Inrit Kanaalstraat, bij het stoplicht rechts" en "XX laadpunten". Rechtsonder een afgesneden beeldmerk.
+     "Parking DLL", "Avond & weekend, ma–vr vanaf 17.00" en een P-bordje met "284 ondergronds, 125 op het dek". Ruit 6: de prijs in het ParkingYou-beeldmerk (spreekbel, "€1,50 per half uur",
+     vet cursief en 6,8 graden schuin, regel 19) met "max. € 15 per dag". Ruit 5 (als laatste gezien, vlak voor het stoplicht): grote routepijl
+     met "Inrit Kanaalstraat", en onderin de ruit rustig op één regel een laadpaal-icoon met "XX laadpunten". Rechtsonder een afgesneden beeldmerk.
    * Onderlichten van het paneel, subtiele wayfinding: bij het stoplicht slaan de meeste automobilisten links af richting de Heuvel en staan
-     daar in het weekend in de file; deze garage is rechts. Ruit 5: "Geen zin in wachten? Ga bij het stoplicht rechts". Ruit 6: kruispunt-pictogram
+     daar in het weekend in de file; deze garage is rechts. Ruit 5: "Geen zin in wachten?". Ruit 6: kruispunt-pictogram
      met een dunne pijl links (Heuvel) en een dikke pijl rechts (DLL). Q-Park wordt bewust niet bij naam genoemd.
    * Links, voor voetgangers: logo met kop "Jouw avondje uit start hier!" (ruit 2), "4 min lopen naar het centrum" (ruit 3),
      "Reserveer online op parkingyou.nl" (ruit 4), en daaronder drie grote ParkingYou-poppetjes (ongeveer 1,2 m) die richting de inrit lopen.
-   * Koppen 9 tot 15 cm korps.
+   * Koppen 9 tot 15 cm korps. Bewust rustig gehouden: geen herhaling tussen boven- en onderlicht, per ruit één boodschap met hooguit één regel uitleg.
 
 5. **Billboard (extra variant).** De middelste twee ruiten (4 en 5, aan weerszijden van het middenkozijn) zijn samen één teal billboard van
    boven tot onder: logo en kop "Jouw avondje uit start hier!" (ruit 4), de prijs in het beeldmerk met dagkaart en online-prijs (ruit 5), en een

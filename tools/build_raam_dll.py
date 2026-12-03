@@ -533,17 +533,16 @@ def variant_combi():
     for t in ["Avond &", "weekend"]:
         ko.text(BOLD, t, BOLD.fit("weekend", 11.0, pw(6) - 2 * M), x - 0.4, y, "start")
         y += 11.5
-    ko.text(BOLD, "open", 7.0, x, y - 1.0, "start")
-    ko.text(REG, VARS["open_1"], REG.fit(VARS["open_1"], 6.0, pw(6) - 2 * M), x, y + 8.0, "start")
+    ko.text(REG, VARS["open_1"], REG.fit(VARS["open_1"], 6.0, pw(6) - 2 * M), x, y - 1.5, "start")
     # spaces: underground garage and the parking deck (same entrance, tariff and hours)
     rows = [[(BOLD, VARS["plaatsen_garage"]), (REG, " ondergronds")],
             [(BOLD, VARS["plaatsen_dek"]), (REG, " op het dek")]]
     ps = min((pw(6) - 2 * M) / sum(f.width(t, 1.0) for f, t in r) for r in rows)
     ps = min(ps, 7.6)
     ss = 9.0                                               # P sign instead of the word "Parkeerplaatsen"
-    sign = rect(x, y + 14.0, ss, ss, 1.8)
-    ko.add(minus(sign, text_path(BOLD, "P", 7.4, x + ss / 2, y + 14.0 + ss / 2 + 2.6, "middle")))
-    py = y + 31.0
+    sign = rect(x, y + 20.0, ss, ss, 1.8)
+    ko.add(minus(sign, text_path(BOLD, "P", 7.4, x + ss / 2, y + 20.0 + ss / 2 + 2.6, "middle")))
+    py = y + 37.0
     for r in rows:
         pth, _ = rich(r, ps, x, py)
         ko.add(pth)
@@ -554,29 +553,24 @@ def variant_combi():
     bub, txt, bh = price_bubble(cx(5) - bw / 2, 10.0, bw)
     ko.add(minus(bub, txt))
     y = 10.0 + bh + 14.0
-    ko.text(REG, "max.", 6.4, cx(5), y)
-    ko.text(BOLD, VARS["max_dag"], BOLD.fit(VARS["max_dag"], 11.0, pw(5) - 2 * M), cx(5), y + 11.5)
-    ko.text(BOLD, "per dag", 7.0, cx(5), y + 20.0)
+    ko.text(BOLD, "max. " + VARS["max_dag"], BOLD.fit("max. " + VARS["max_dag"], 9.0, pw(5) - 2 * M), cx(5), y + 4.0)
+    ko.text(REG, "per dag", 6.4, cx(5), y + 12.5)
 
-    # pane 5: route to the entrance and charging points
+    # pane 5: the route on top (arrow, street); the charging points as one quiet line at the bottom of the light
     x = L(4) + M
-    ko.add(route_arrow(x + 1.5, 12.0, 26.0, 5.4))
-    ko.text(REG, "Inrit", 7.0, x, 50.0, "start")
-    ko.text(BOLD, VARS["inrit_straat"], BOLD.fit(VARS["inrit_straat"], 9.4, pw(4) - 2 * M + 1), x - 0.4, 60.0, "start")
-    ko.text(REG, "bij het stoplicht", REG.fit("bij het stoplicht", 6.0, pw(4) - 2 * M), x, 68.5, "start")
-    ko.text(BOLD, "rechts", 6.0, x, 75.5, "start")
-    ev, ew, eh = atom("svg/atom/py-atom-picto-ev.svg", 0, 0, h=22.0)
-    ko.add(place(ev, 1, x, 88.0))
-    ko.text(BOLD, VARS["laadpunten"], 13.0, x - 0.8, 88.0 + eh + 12.0, "start")
-    ko.text(BOLD, "laadpunten", BOLD.fit("laadpunten", 8.4, pw(4) - 2 * M), x, 88.0 + eh + 20.5, "start")
+    ko.add(route_arrow(x + 1.5, 12.0, 30.0, 6.0))
+    ko.text(REG, "Inrit", 7.0, x, 56.0, "start")
+    ko.text(BOLD, VARS["inrit_straat"], BOLD.fit(VARS["inrit_straat"], 9.4, pw(4) - 2 * M + 1), x - 0.4, 66.0, "start")
+    ev, ew, eh = atom("svg/atom/py-atom-picto-ev.svg", 0, 0, h=13.0)
+    ko.add(place(ev, 1, x, 112.0))
+    lp = VARS["laadpunten"] + " laadpunten"
+    ko.text(BOLD, lp, BOLD.fit(lp, 6.0, pw(4) - 2 * M - ew - 2.5), x + ew + 2.5, 112.0 + eh - 3.4, "start")
 
     # lower lights, subtle wayfinding: most drivers turn left at the traffic light towards the Heuvel and queue there
     # at weekends; this garage is right. Question in pane 5, junction pictogram in pane 6: left thin, right bold.
     x = L(4) + M
-    ko.text(BOLD, "Geen zin in", BOLD.fit("Geen zin in", 7.0, pw(4) - 2 * M), x, LOW[0] + 14.0, "start")
-    ko.text(BOLD, "wachten?", BOLD.fit("Geen zin in", 7.0, pw(4) - 2 * M), x, LOW[0] + 22.5, "start")
-    ko.text(REG, "Ga bij het", REG.fit("Ga bij het", 6.0, pw(4) - 2 * M), x, LOW[0] + 33.5, "start")
-    ko.text(BOLD, "stoplicht rechts", BOLD.fit("stoplicht rechts", 6.0, pw(4) - 2 * M), x, LOW[0] + 41.0, "start")
+    ko.text(BOLD, "Geen zin in", BOLD.fit("Geen zin in", 7.0, pw(4) - 2 * M), x, LOW[0] + 22.0, "start")
+    ko.text(BOLD, "wachten?", BOLD.fit("Geen zin in", 7.0, pw(4) - 2 * M), x, LOW[0] + 30.5, "start")
     jx, jy = cx(5), LOW[0] + 25.0                         # junction point
     thin, thick, arm, head = 1.6, 4.2, 14.0, 4.5
     ko.add(polyline_stroke([(jx, LOW[1] - 4.0), (jx, jy)], thick, cap=pathops.LineCap.BUTT_CAP))
