@@ -419,3 +419,18 @@ location page when this was made). Four spots, each 9:16 (`Cruq-<name>`) and 16:
 ```bash
 node scripts/render-locaties.mjs --cruq               # to out/cruquius-9-euro/ and out/cruquius-9-euro-youtube/
 ```
+
+## 4:5 feed versions for Meta (`out/meta-4x5/`)
+
+`scripts/render-4x5.sh` makes 1080x1350 (4:5) versions of the 17 Meta ads (Steden, Maashaven, Cruquius) from the
+rendered 9:16 files, named after the ad (`RTM_02_Lijstje_Hofplein_4x5.mp4`, ...; MH_07 and MH_08 share
+`MH_07-08_ReserverenLoont_4x5.mp4`). The mapping ad name to source file is in the script.
+
+* Flat-blue templates: the band y=190 to 1710 (all key content, inside the 9:16 safe zones) is scaled to 960x1350 and
+  centred on the frame's own corner colour, so fades and the background stay seamless.
+* Amsterdam Light (full-bleed illustration): plain centre crop to 1080x1350.
+* H.264, 60 fps, CRF 18, no audio (the sources have none).
+
+```bash
+bash scripts/render-4x5.sh
+```
