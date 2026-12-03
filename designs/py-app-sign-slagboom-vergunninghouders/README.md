@@ -5,7 +5,8 @@ Vervangt het generieke bord "P Private parking / Parking only for permit holders
 | Bestand | Wat |
 |---|---|
 | `template.svg` | Drukbestand: 1000 x 200 mm plus 3 mm afloop, live Ubuntu-tekst, snijcontour (ThruCut, rechte hoeken), schroefposities als aparte laag `mounting-holes` (niet drukken) |
-| `proof.pdf` | Zelfde ontwerp als PDF-proef |
+| `drukklaar-1000x200mm.pdf` | **Drukbestand voor de drukker**: 1006 x 206 mm (1000 x 200 plus 3 mm afloop rondom), TrimBox en BleedBox gezet, tekst omgezet naar contouren, alleen CMYK (PY-Blauw 100/83/0/17, PY-Aqua 69/0/21/0, wit), geen snijlijn of schroefmarkeringen |
+| `proof.pdf` | Werkproef met snijlijn en schroefposities (niet om te drukken) |
 | `preview.png` | Voorbeeld zoals het bord eruit komt te zien |
 | `mockup.jpg` | Het nieuwe bord op de foto van de slagboom |
 | `spec.json` | Maten, variabelen, gebruikte bouwstenen |

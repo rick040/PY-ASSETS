@@ -121,6 +121,56 @@ def build():
     return d, dict(size_nl=size_nl, size_en=size_en, text_x=tx, avail=avail)
 
 
+# exact print values of the tokens (tokens.json), CMYK 0..1
+CMYK = {NAVY: (1.0, 0.83, 0.0, 0.17), AQUA: (0.69, 0.0, 0.21, 0.0), WHITE: (0.0, 0.0, 0.0, 0.0)}
+
+
+def print_pdf(svg, out):
+    """Print ready PDF: artwork only (no cut line, screw marks or guides), 3 mm bleed, TrimBox and BleedBox set,
+    text converted to outlines, every colour written as the exact CMYK token value (no RGB left)."""
+    import re
+    import subprocess
+    import tempfile
+    import cairosvg
+    import fitz
+    art = re.sub(r'<g id="(mounting-holes|cut-contour|guides)".*?</g>', "", svg, flags=re.S)
+    with tempfile.TemporaryDirectory() as tmp:
+        a, b = os.path.join(tmp, "a.pdf"), os.path.join(tmp, "b.pdf")
+        cairosvg.svg2pdf(bytestring=art.encode(), write_to=a)
+        # outline the text (no fonts needed at the printer)
+        subprocess.run(["gs", "-q", "-dBATCH", "-dNOPAUSE", "-dSAFER", "-sDEVICE=pdfwrite", "-dNoOutputFonts",
+                        "-dCompressPages=false", f"-sOutputFile={b}", a], check=True)
+        doc = fitz.open(b)
+    rgb = {}
+    for hx, c in CMYK.items():
+        rgb[tuple(int(hx[i:i + 2], 16) for i in (1, 3, 5))] = c
+    num = r"(-?\d*\.?\d+)"
+    pat = re.compile(num + r"\s+" + num + r"\s+" + num + r"\s+(rg|RG)\b")
+
+    def rep(m):
+        v = tuple(round(float(m.group(i)) * 255) for i in (1, 2, 3))
+        best = min(rgb, key=lambda k: sum((k[i] - v[i]) ** 2 for i in range(3)))
+        if sum((best[i] - v[i]) ** 2 for i in range(3)) > 12:
+            raise ValueError(f"colour {v} is not a token colour")
+        c = rgb[best]
+        return " ".join(f"{x:g}" for x in c) + (" k" if m.group(4) == "rg" else " K")
+    for xref in range(1, doc.xref_length()):
+        if doc.xref_is_stream(xref):
+            try:
+                data = doc.xref_stream(xref).decode("latin-1")
+            except Exception:
+                continue
+            if re.search(r"\b(rg|RG)\b", data):
+                doc.update_stream(xref, pat.sub(rep, data).encode("latin-1"))
+    page = doc[0]
+    pt = 72 / 25.4
+    W, H = TRIM
+    page.set_bleedbox(page.mediabox)
+    page.set_trimbox(fitz.Rect(BLEED * pt, BLEED * pt, (W + BLEED) * pt, (H + BLEED) * pt))
+    doc.set_metadata({"title": f"{NAME} {W:g} x {H:g} mm (3 mm afloop)", "author": "ParkingYou", "creator": "py-assets build.py"})
+    doc.save(out, garbage=3, deflate=True)
+
+
 def main():
     d, info = build()
     svg = d.svg()
@@ -140,6 +190,7 @@ def main():
     im = Image.open(png); k = im.size[0] / (W + 2 * BLEED); b = round(BLEED * k)
     im.crop((b, b, im.size[0] - b, im.size[1] - b)).save(png)
     cairosvg.svg2pdf(bytestring=svg.encode(), write_to=os.path.join(HERE, "proof.pdf"))
+    print_pdf(svg, os.path.join(HERE, f"drukklaar-{TRIM[0]:g}x{TRIM[1]:g}mm.pdf"))
 
     spec = {
         "id": ID,
