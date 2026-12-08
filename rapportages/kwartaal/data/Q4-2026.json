@@ -1,0 +1,1169 @@
+{
+ "kwartaal": "Q4 2026",
+ "code": "Q4-2026",
+ "periode": "oktober – december 2026",
+ "vorig": "Q3 2026",
+ "vorigjaar": "Q4 2025",
+ "dekking": {
+  "van": null,
+  "tm": null,
+  "dagen": 0,
+  "volledig": false,
+  "vorig": false,
+  "vorigjaar": false,
+  "tekst": null
+ },
+ "voorbeeld": false,
+ "gemaakt": "2026-12-08",
+ "locaties": {
+  "plantage": {
+   "reserveringen": null,
+   "omzet": null,
+   "maanden": [],
+   "kanalen": [],
+   "utm": {},
+   "ads": {
+    "meta": {
+     "nu": {
+      "uitgaven": null,
+      "impressies": null,
+      "bereik": null,
+      "klikken": null,
+      "conversies": null
+     },
+     "vorig": {
+      "uitgaven": null,
+      "impressies": null,
+      "bereik": null,
+      "klikken": null,
+      "conversies": null
+     }
+    },
+    "google": {
+     "nu": {
+      "uitgaven": null,
+      "impressies": null,
+      "bereik": null,
+      "klikken": null,
+      "conversies": null
+     },
+     "vorig": {
+      "uitgaven": null,
+      "impressies": null,
+      "bereik": null,
+      "klikken": null,
+      "conversies": null
+     }
+    }
+   },
+   "uitingen": [
+    {
+     "soort": "Online",
+     "kanaal": "Meta (Facebook en Instagram)",
+     "uiting": "Videoserie: locatiespot en 10 video's",
+     "periode": "Q4 2026",
+     "status": "Gepland",
+     "resultaat": null
+    },
+    {
+     "soort": "Op locatie",
+     "kanaal": "Inrit terrein",
+     "uiting": "Stickers inrit zuilen (voor en achter)",
+     "periode": "Sinds aug 2026",
+     "status": "Live",
+     "resultaat": null
+    },
+    {
+     "soort": "Op locatie",
+     "kanaal": "Betaalautomaten terrein",
+     "uiting": "Stickers betaalautomaat",
+     "periode": "Sinds aug 2026",
+     "status": "Live",
+     "resultaat": null
+    },
+    {
+     "soort": "Op locatie",
+     "kanaal": "Lancaster Hotel Amsterdam",
+     "uiting": "Lobbybord met QR-code",
+     "periode": "Q3 2026",
+     "status": "Gepland",
+     "resultaat": null
+    },
+    {
+     "soort": "Op locatie",
+     "kanaal": "Borden inrit en automaat",
+     "uiting": "Dagkaart-communicatie",
+     "periode": "Q3 2026",
+     "status": "Gepland",
+     "resultaat": null
+    }
+   ],
+   "acties": [
+    {
+     "status": "Lopend",
+     "actie": "Meta Pixel en Conversions API op de reserveringsstap, zodat elke reservering meetbaar is"
+    },
+    {
+     "status": "Lopend",
+     "actie": "Google Ads-conversies koppelen aan afgeronde reserveringen"
+    },
+    {
+     "status": "Gepland",
+     "actie": "Meta-campagne per locatie starten met de videoserie (€5 per dag)"
+    },
+    {
+     "status": "Gepland",
+     "actie": "UTM-codes op alle advertenties en QR-codes"
+    },
+    {
+     "status": "Lopend",
+     "actie": "Lancaster QR-boekingslink en lobbybord"
+    },
+    {
+     "status": "Gepland",
+     "actie": "Lancaster-afspraak vastleggen in overeenkomst"
+    },
+    {
+     "status": "Gepland",
+     "actie": "Co-branded content met 2 buurtpartners"
+    }
+   ],
+   "opdrachtgever": null,
+   "hoogtepunt": null
+  },
+  "cruquius": {
+   "reserveringen": null,
+   "omzet": null,
+   "maanden": [],
+   "kanalen": [],
+   "utm": {},
+   "ads": {
+    "meta": {
+     "nu": {
+      "uitgaven": null,
+      "impressies": null,
+      "bereik": null,
+      "klikken": null,
+      "conversies": null
+     },
+     "vorig": {
+      "uitgaven": null,
+      "impressies": null,
+      "bereik": null,
+      "klikken": null,
+      "conversies": null
+     }
+    },
+    "google": {
+     "nu": {
+      "uitgaven": null,
+      "impressies": null,
+      "bereik": null,
+      "klikken": null,
+      "conversies": null
+     },
+     "vorig": {
+      "uitgaven": null,
+      "impressies": null,
+      "bereik": null,
+      "klikken": null,
+      "conversies": null
+     }
+    }
+   },
+   "uitingen": [
+    {
+     "soort": "Online",
+     "kanaal": "Meta (Facebook en Instagram)",
+     "uiting": "Videoserie: locatiespot en 5 video's",
+     "periode": "Q4 2026",
+     "status": "Gepland",
+     "resultaat": null
+    }
+   ],
+   "acties": [
+    {
+     "status": "Lopend",
+     "actie": "Meta Pixel en Conversions API op de reserveringsstap, zodat elke reservering meetbaar is"
+    },
+    {
+     "status": "Lopend",
+     "actie": "Google Ads-conversies koppelen aan afgeronde reserveringen"
+    },
+    {
+     "status": "Gepland",
+     "actie": "Meta-campagne per locatie starten met de videoserie (€5 per dag)"
+    },
+    {
+     "status": "Gepland",
+     "actie": "UTM-codes op alle advertenties en QR-codes"
+    }
+   ],
+   "opdrachtgever": null,
+   "hoogtepunt": null
+  },
+  "zeeburgerkade": {
+   "reserveringen": null,
+   "omzet": null,
+   "maanden": [],
+   "kanalen": [],
+   "utm": {},
+   "ads": {
+    "meta": {
+     "nu": {
+      "uitgaven": null,
+      "impressies": null,
+      "bereik": null,
+      "klikken": null,
+      "conversies": null
+     },
+     "vorig": {
+      "uitgaven": null,
+      "impressies": null,
+      "bereik": null,
+      "klikken": null,
+      "conversies": null
+     }
+    },
+    "google": {
+     "nu": {
+      "uitgaven": null,
+      "impressies": null,
+      "bereik": null,
+      "klikken": null,
+      "conversies": null
+     },
+     "vorig": {
+      "uitgaven": null,
+      "impressies": null,
+      "bereik": null,
+      "klikken": null,
+      "conversies": null
+     }
+    }
+   },
+   "uitingen": [
+    {
+     "soort": "Online",
+     "kanaal": "Meta (Facebook en Instagram)",
+     "uiting": "Videoserie: locatiespot en 5 video's",
+     "periode": "Q4 2026",
+     "status": "Gepland",
+     "resultaat": null
+    }
+   ],
+   "acties": [
+    {
+     "status": "Lopend",
+     "actie": "Meta Pixel en Conversions API op de reserveringsstap, zodat elke reservering meetbaar is"
+    },
+    {
+     "status": "Lopend",
+     "actie": "Google Ads-conversies koppelen aan afgeronde reserveringen"
+    },
+    {
+     "status": "Gepland",
+     "actie": "Meta-campagne per locatie starten met de videoserie (€5 per dag)"
+    },
+    {
+     "status": "Gepland",
+     "actie": "UTM-codes op alle advertenties en QR-codes"
+    }
+   ],
+   "opdrachtgever": null,
+   "hoogtepunt": null
+  },
+  "bos-en-lommerplantsoen": {
+   "reserveringen": null,
+   "omzet": null,
+   "maanden": [],
+   "kanalen": [],
+   "utm": {},
+   "ads": {
+    "meta": {
+     "nu": {
+      "uitgaven": null,
+      "impressies": null,
+      "bereik": null,
+      "klikken": null,
+      "conversies": null
+     },
+     "vorig": {
+      "uitgaven": null,
+      "impressies": null,
+      "bereik": null,
+      "klikken": null,
+      "conversies": null
+     }
+    },
+    "google": {
+     "nu": {
+      "uitgaven": null,
+      "impressies": null,
+      "bereik": null,
+      "klikken": null,
+      "conversies": null
+     },
+     "vorig": {
+      "uitgaven": null,
+      "impressies": null,
+      "bereik": null,
+      "klikken": null,
+      "conversies": null
+     }
+    }
+   },
+   "uitingen": [
+    {
+     "soort": "Online",
+     "kanaal": "Meta (Facebook en Instagram)",
+     "uiting": "Videoserie: locatiespot en 6 video's",
+     "periode": "Q4 2026",
+     "status": "Gepland",
+     "resultaat": null
+    }
+   ],
+   "acties": [
+    {
+     "status": "Lopend",
+     "actie": "Meta Pixel en Conversions API op de reserveringsstap, zodat elke reservering meetbaar is"
+    },
+    {
+     "status": "Lopend",
+     "actie": "Google Ads-conversies koppelen aan afgeronde reserveringen"
+    },
+    {
+     "status": "Gepland",
+     "actie": "Meta-campagne per locatie starten met de videoserie (€5 per dag)"
+    },
+    {
+     "status": "Gepland",
+     "actie": "UTM-codes op alle advertenties en QR-codes"
+    }
+   ],
+   "opdrachtgever": null,
+   "hoogtepunt": null
+  },
+  "hofplein": {
+   "reserveringen": null,
+   "omzet": null,
+   "maanden": [],
+   "kanalen": [],
+   "utm": {},
+   "ads": {
+    "meta": {
+     "nu": {
+      "uitgaven": null,
+      "impressies": null,
+      "bereik": null,
+      "klikken": null,
+      "conversies": null
+     },
+     "vorig": {
+      "uitgaven": null,
+      "impressies": null,
+      "bereik": null,
+      "klikken": null,
+      "conversies": null
+     }
+    },
+    "google": {
+     "nu": {
+      "uitgaven": null,
+      "impressies": null,
+      "bereik": null,
+      "klikken": null,
+      "conversies": null
+     },
+     "vorig": {
+      "uitgaven": null,
+      "impressies": null,
+      "bereik": null,
+      "klikken": null,
+      "conversies": null
+     }
+    }
+   },
+   "uitingen": [
+    {
+     "soort": "Online",
+     "kanaal": "Meta (Facebook en Instagram)",
+     "uiting": "Videoserie: locatiespot en 10 video's",
+     "periode": "Q4 2026",
+     "status": "Gepland",
+     "resultaat": null
+    }
+   ],
+   "acties": [
+    {
+     "status": "Lopend",
+     "actie": "Meta Pixel en Conversions API op de reserveringsstap, zodat elke reservering meetbaar is"
+    },
+    {
+     "status": "Lopend",
+     "actie": "Google Ads-conversies koppelen aan afgeronde reserveringen"
+    },
+    {
+     "status": "Gepland",
+     "actie": "Meta-campagne per locatie starten met de videoserie (€5 per dag)"
+    },
+    {
+     "status": "Gepland",
+     "actie": "UTM-codes op alle advertenties en QR-codes"
+    }
+   ],
+   "opdrachtgever": null,
+   "hoogtepunt": null
+  },
+  "shopping-center": {
+   "reserveringen": null,
+   "omzet": null,
+   "maanden": [],
+   "kanalen": [],
+   "utm": {},
+   "ads": {
+    "meta": {
+     "nu": {
+      "uitgaven": null,
+      "impressies": null,
+      "bereik": null,
+      "klikken": null,
+      "conversies": null
+     },
+     "vorig": {
+      "uitgaven": null,
+      "impressies": null,
+      "bereik": null,
+      "klikken": null,
+      "conversies": null
+     }
+    },
+    "google": {
+     "nu": {
+      "uitgaven": null,
+      "impressies": null,
+      "bereik": null,
+      "klikken": null,
+      "conversies": null
+     },
+     "vorig": {
+      "uitgaven": null,
+      "impressies": null,
+      "bereik": null,
+      "klikken": null,
+      "conversies": null
+     }
+    }
+   },
+   "uitingen": [
+    {
+     "soort": "Online",
+     "kanaal": "Meta (Facebook en Instagram)",
+     "uiting": "Videoserie: locatiespot en 5 video's",
+     "periode": "Q4 2026",
+     "status": "Gepland",
+     "resultaat": null
+    }
+   ],
+   "acties": [
+    {
+     "status": "Lopend",
+     "actie": "Meta Pixel en Conversions API op de reserveringsstap, zodat elke reservering meetbaar is"
+    },
+    {
+     "status": "Lopend",
+     "actie": "Google Ads-conversies koppelen aan afgeronde reserveringen"
+    },
+    {
+     "status": "Gepland",
+     "actie": "Meta-campagne per locatie starten met de videoserie (€5 per dag)"
+    },
+    {
+     "status": "Gepland",
+     "actie": "UTM-codes op alle advertenties en QR-codes"
+    }
+   ],
+   "opdrachtgever": null,
+   "hoogtepunt": null
+  },
+  "europoint": {
+   "reserveringen": null,
+   "omzet": null,
+   "maanden": [],
+   "kanalen": [],
+   "utm": {},
+   "ads": {
+    "meta": {
+     "nu": {
+      "uitgaven": null,
+      "impressies": null,
+      "bereik": null,
+      "klikken": null,
+      "conversies": null
+     },
+     "vorig": {
+      "uitgaven": null,
+      "impressies": null,
+      "bereik": null,
+      "klikken": null,
+      "conversies": null
+     }
+    },
+    "google": {
+     "nu": {
+      "uitgaven": null,
+      "impressies": null,
+      "bereik": null,
+      "klikken": null,
+      "conversies": null
+     },
+     "vorig": {
+      "uitgaven": null,
+      "impressies": null,
+      "bereik": null,
+      "klikken": null,
+      "conversies": null
+     }
+    }
+   },
+   "uitingen": [
+    {
+     "soort": "Online",
+     "kanaal": "Meta (Facebook en Instagram)",
+     "uiting": "Videoserie: locatiespot en 5 video's",
+     "periode": "Q4 2026",
+     "status": "Gepland",
+     "resultaat": null
+    }
+   ],
+   "acties": [
+    {
+     "status": "Lopend",
+     "actie": "Meta Pixel en Conversions API op de reserveringsstap, zodat elke reservering meetbaar is"
+    },
+    {
+     "status": "Lopend",
+     "actie": "Google Ads-conversies koppelen aan afgeronde reserveringen"
+    },
+    {
+     "status": "Gepland",
+     "actie": "Meta-campagne per locatie starten met de videoserie (€5 per dag)"
+    },
+    {
+     "status": "Gepland",
+     "actie": "UTM-codes op alle advertenties en QR-codes"
+    }
+   ],
+   "opdrachtgever": null,
+   "hoogtepunt": null
+  },
+  "maashaven": {
+   "reserveringen": null,
+   "omzet": null,
+   "maanden": [],
+   "kanalen": [],
+   "utm": {},
+   "ads": {
+    "meta": {
+     "nu": {
+      "uitgaven": null,
+      "impressies": null,
+      "bereik": null,
+      "klikken": null,
+      "conversies": null
+     },
+     "vorig": {
+      "uitgaven": null,
+      "impressies": null,
+      "bereik": null,
+      "klikken": null,
+      "conversies": null
+     }
+    },
+    "google": {
+     "nu": {
+      "uitgaven": null,
+      "impressies": null,
+      "bereik": null,
+      "klikken": null,
+      "conversies": null
+     },
+     "vorig": {
+      "uitgaven": null,
+      "impressies": null,
+      "bereik": null,
+      "klikken": null,
+      "conversies": null
+     }
+    }
+   },
+   "uitingen": [
+    {
+     "soort": "Online",
+     "kanaal": "Meta (Facebook en Instagram)",
+     "uiting": "Videoserie: locatiespot en 4 video's",
+     "periode": "Q4 2026",
+     "status": "Gepland",
+     "resultaat": null
+    }
+   ],
+   "acties": [
+    {
+     "status": "Lopend",
+     "actie": "Meta Pixel en Conversions API op de reserveringsstap, zodat elke reservering meetbaar is"
+    },
+    {
+     "status": "Lopend",
+     "actie": "Google Ads-conversies koppelen aan afgeronde reserveringen"
+    },
+    {
+     "status": "Gepland",
+     "actie": "Meta-campagne per locatie starten met de videoserie (€5 per dag)"
+    },
+    {
+     "status": "Gepland",
+     "actie": "UTM-codes op alle advertenties en QR-codes"
+    }
+   ],
+   "opdrachtgever": null,
+   "hoogtepunt": null
+  },
+  "td-gebouw": {
+   "reserveringen": null,
+   "omzet": null,
+   "maanden": [],
+   "kanalen": [],
+   "utm": {},
+   "ads": {
+    "meta": {
+     "nu": {
+      "uitgaven": null,
+      "impressies": null,
+      "bereik": null,
+      "klikken": null,
+      "conversies": null
+     },
+     "vorig": {
+      "uitgaven": null,
+      "impressies": null,
+      "bereik": null,
+      "klikken": null,
+      "conversies": null
+     }
+    },
+    "google": {
+     "nu": {
+      "uitgaven": null,
+      "impressies": null,
+      "bereik": null,
+      "klikken": null,
+      "conversies": null
+     },
+     "vorig": {
+      "uitgaven": null,
+      "impressies": null,
+      "bereik": null,
+      "klikken": null,
+      "conversies": null
+     }
+    }
+   },
+   "uitingen": [
+    {
+     "soort": "Online",
+     "kanaal": "Meta (Facebook en Instagram)",
+     "uiting": "Videoserie: locatiespot en 13 video's",
+     "periode": "Q4 2026",
+     "status": "Gepland",
+     "resultaat": null
+    },
+    {
+     "soort": "Online",
+     "kanaal": "Social, advertenties en borden",
+     "uiting": "GLOW 2026: reserveer je plek tijdens GLOW",
+     "periode": "7 – 14 nov",
+     "status": "Uitgevoerd",
+     "resultaat": null
+    }
+   ],
+   "acties": [
+    {
+     "status": "Lopend",
+     "actie": "Meta Pixel en Conversions API op de reserveringsstap, zodat elke reservering meetbaar is"
+    },
+    {
+     "status": "Lopend",
+     "actie": "Google Ads-conversies koppelen aan afgeronde reserveringen"
+    },
+    {
+     "status": "Gepland",
+     "actie": "Meta-campagne per locatie starten met de videoserie (€5 per dag)"
+    },
+    {
+     "status": "Gepland",
+     "actie": "UTM-codes op alle advertenties en QR-codes"
+    }
+   ],
+   "opdrachtgever": null,
+   "hoogtepunt": null
+  },
+  "philips-stadion": {
+   "reserveringen": null,
+   "omzet": null,
+   "maanden": [],
+   "kanalen": [],
+   "utm": {},
+   "ads": {
+    "meta": {
+     "nu": {
+      "uitgaven": null,
+      "impressies": null,
+      "bereik": null,
+      "klikken": null,
+      "conversies": null
+     },
+     "vorig": {
+      "uitgaven": null,
+      "impressies": null,
+      "bereik": null,
+      "klikken": null,
+      "conversies": null
+     }
+    },
+    "google": {
+     "nu": {
+      "uitgaven": null,
+      "impressies": null,
+      "bereik": null,
+      "klikken": null,
+      "conversies": null
+     },
+     "vorig": {
+      "uitgaven": null,
+      "impressies": null,
+      "bereik": null,
+      "klikken": null,
+      "conversies": null
+     }
+    }
+   },
+   "uitingen": [
+    {
+     "soort": "Online",
+     "kanaal": "Meta (Facebook en Instagram)",
+     "uiting": "Videoserie: locatiespot en 4 video's",
+     "periode": "Q4 2026",
+     "status": "Gepland",
+     "resultaat": null
+    },
+    {
+     "soort": "Online",
+     "kanaal": "Social, advertenties en borden",
+     "uiting": "GLOW 2026: reserveer je plek tijdens GLOW",
+     "periode": "7 – 14 nov",
+     "status": "Uitgevoerd",
+     "resultaat": null
+    }
+   ],
+   "acties": [
+    {
+     "status": "Lopend",
+     "actie": "Meta Pixel en Conversions API op de reserveringsstap, zodat elke reservering meetbaar is"
+    },
+    {
+     "status": "Lopend",
+     "actie": "Google Ads-conversies koppelen aan afgeronde reserveringen"
+    },
+    {
+     "status": "Gepland",
+     "actie": "Meta-campagne per locatie starten met de videoserie (€5 per dag)"
+    },
+    {
+     "status": "Gepland",
+     "actie": "UTM-codes op alle advertenties en QR-codes"
+    }
+   ],
+   "opdrachtgever": null,
+   "hoogtepunt": null
+  },
+  "philips-bedrijfsschool": {
+   "reserveringen": null,
+   "omzet": null,
+   "maanden": [],
+   "kanalen": [],
+   "utm": {},
+   "ads": {
+    "meta": {
+     "nu": {
+      "uitgaven": null,
+      "impressies": null,
+      "bereik": null,
+      "klikken": null,
+      "conversies": null
+     },
+     "vorig": {
+      "uitgaven": null,
+      "impressies": null,
+      "bereik": null,
+      "klikken": null,
+      "conversies": null
+     }
+    },
+    "google": {
+     "nu": {
+      "uitgaven": null,
+      "impressies": null,
+      "bereik": null,
+      "klikken": null,
+      "conversies": null
+     },
+     "vorig": {
+      "uitgaven": null,
+      "impressies": null,
+      "bereik": null,
+      "klikken": null,
+      "conversies": null
+     }
+    }
+   },
+   "uitingen": [
+    {
+     "soort": "Online",
+     "kanaal": "Meta (Facebook en Instagram)",
+     "uiting": "Videoserie: locatiespot en 5 video's",
+     "periode": "Q4 2026",
+     "status": "Gepland",
+     "resultaat": null
+    },
+    {
+     "soort": "Online",
+     "kanaal": "Social, advertenties en borden",
+     "uiting": "GLOW 2026: reserveer je plek tijdens GLOW",
+     "periode": "7 – 14 nov",
+     "status": "Uitgevoerd",
+     "resultaat": null
+    }
+   ],
+   "acties": [
+    {
+     "status": "Lopend",
+     "actie": "Meta Pixel en Conversions API op de reserveringsstap, zodat elke reservering meetbaar is"
+    },
+    {
+     "status": "Lopend",
+     "actie": "Google Ads-conversies koppelen aan afgeronde reserveringen"
+    },
+    {
+     "status": "Gepland",
+     "actie": "Meta-campagne per locatie starten met de videoserie (€5 per dag)"
+    },
+    {
+     "status": "Gepland",
+     "actie": "UTM-codes op alle advertenties en QR-codes"
+    }
+   ],
+   "opdrachtgever": null,
+   "hoogtepunt": null
+  },
+  "dll-garage": {
+   "reserveringen": null,
+   "omzet": null,
+   "maanden": [],
+   "kanalen": [],
+   "utm": {},
+   "ads": {
+    "meta": {
+     "nu": {
+      "uitgaven": null,
+      "impressies": null,
+      "bereik": null,
+      "klikken": null,
+      "conversies": null
+     },
+     "vorig": {
+      "uitgaven": null,
+      "impressies": null,
+      "bereik": null,
+      "klikken": null,
+      "conversies": null
+     }
+    },
+    "google": {
+     "nu": {
+      "uitgaven": null,
+      "impressies": null,
+      "bereik": null,
+      "klikken": null,
+      "conversies": null
+     },
+     "vorig": {
+      "uitgaven": null,
+      "impressies": null,
+      "bereik": null,
+      "klikken": null,
+      "conversies": null
+     }
+    }
+   },
+   "uitingen": [
+    {
+     "soort": "Online",
+     "kanaal": "Meta (Facebook en Instagram)",
+     "uiting": "Videoserie: locatiespot en 9 video's",
+     "periode": "Q4 2026",
+     "status": "Gepland",
+     "resultaat": null
+    },
+    {
+     "soort": "Online",
+     "kanaal": "Social, advertenties en borden",
+     "uiting": "GLOW 2026: reserveer je plek tijdens GLOW",
+     "periode": "7 – 14 nov",
+     "status": "Uitgevoerd",
+     "resultaat": null
+    }
+   ],
+   "acties": [
+    {
+     "status": "Lopend",
+     "actie": "Meta Pixel en Conversions API op de reserveringsstap, zodat elke reservering meetbaar is"
+    },
+    {
+     "status": "Lopend",
+     "actie": "Google Ads-conversies koppelen aan afgeronde reserveringen"
+    },
+    {
+     "status": "Gepland",
+     "actie": "Meta-campagne per locatie starten met de videoserie (€5 per dag)"
+    },
+    {
+     "status": "Gepland",
+     "actie": "UTM-codes op alle advertenties en QR-codes"
+    }
+   ],
+   "opdrachtgever": null,
+   "hoogtepunt": null
+  },
+  "dll-parkeerdek": {
+   "reserveringen": null,
+   "omzet": null,
+   "maanden": [],
+   "kanalen": [],
+   "utm": {},
+   "ads": {
+    "meta": {
+     "nu": {
+      "uitgaven": null,
+      "impressies": null,
+      "bereik": null,
+      "klikken": null,
+      "conversies": null
+     },
+     "vorig": {
+      "uitgaven": null,
+      "impressies": null,
+      "bereik": null,
+      "klikken": null,
+      "conversies": null
+     }
+    },
+    "google": {
+     "nu": {
+      "uitgaven": null,
+      "impressies": null,
+      "bereik": null,
+      "klikken": null,
+      "conversies": null
+     },
+     "vorig": {
+      "uitgaven": null,
+      "impressies": null,
+      "bereik": null,
+      "klikken": null,
+      "conversies": null
+     }
+    }
+   },
+   "uitingen": [
+    {
+     "soort": "Online",
+     "kanaal": "Meta (Facebook en Instagram)",
+     "uiting": "Videoserie: locatiespot en 4 video's",
+     "periode": "Q4 2026",
+     "status": "Gepland",
+     "resultaat": null
+    },
+    {
+     "soort": "Online",
+     "kanaal": "Social, advertenties en borden",
+     "uiting": "GLOW 2026: reserveer je plek tijdens GLOW",
+     "periode": "7 – 14 nov",
+     "status": "Uitgevoerd",
+     "resultaat": null
+    }
+   ],
+   "acties": [
+    {
+     "status": "Lopend",
+     "actie": "Meta Pixel en Conversions API op de reserveringsstap, zodat elke reservering meetbaar is"
+    },
+    {
+     "status": "Lopend",
+     "actie": "Google Ads-conversies koppelen aan afgeronde reserveringen"
+    },
+    {
+     "status": "Gepland",
+     "actie": "Meta-campagne per locatie starten met de videoserie (€5 per dag)"
+    },
+    {
+     "status": "Gepland",
+     "actie": "UTM-codes op alle advertenties en QR-codes"
+    }
+   ],
+   "opdrachtgever": null,
+   "hoogtepunt": null
+  },
+  "evoluon": {
+   "reserveringen": null,
+   "omzet": null,
+   "maanden": [],
+   "kanalen": [],
+   "utm": {},
+   "ads": {
+    "meta": {
+     "nu": {
+      "uitgaven": null,
+      "impressies": null,
+      "bereik": null,
+      "klikken": null,
+      "conversies": null
+     },
+     "vorig": {
+      "uitgaven": null,
+      "impressies": null,
+      "bereik": null,
+      "klikken": null,
+      "conversies": null
+     }
+    },
+    "google": {
+     "nu": {
+      "uitgaven": null,
+      "impressies": null,
+      "bereik": null,
+      "klikken": null,
+      "conversies": null
+     },
+     "vorig": {
+      "uitgaven": null,
+      "impressies": null,
+      "bereik": null,
+      "klikken": null,
+      "conversies": null
+     }
+    }
+   },
+   "uitingen": [
+    {
+     "soort": "Online",
+     "kanaal": "Meta (Facebook en Instagram)",
+     "uiting": "Videoserie: locatiespot en 4 video's",
+     "periode": "Q4 2026",
+     "status": "Gepland",
+     "resultaat": null
+    }
+   ],
+   "acties": [
+    {
+     "status": "Lopend",
+     "actie": "Meta Pixel en Conversions API op de reserveringsstap, zodat elke reservering meetbaar is"
+    },
+    {
+     "status": "Lopend",
+     "actie": "Google Ads-conversies koppelen aan afgeronde reserveringen"
+    },
+    {
+     "status": "Gepland",
+     "actie": "Meta-campagne per locatie starten met de videoserie (€5 per dag)"
+    },
+    {
+     "status": "Gepland",
+     "actie": "UTM-codes op alle advertenties en QR-codes"
+    }
+   ],
+   "opdrachtgever": null,
+   "hoogtepunt": null
+  },
+  "at-the-park": {
+   "reserveringen": null,
+   "omzet": null,
+   "maanden": [],
+   "kanalen": [],
+   "utm": {},
+   "ads": {
+    "meta": {
+     "nu": {
+      "uitgaven": null,
+      "impressies": null,
+      "bereik": null,
+      "klikken": null,
+      "conversies": null
+     },
+     "vorig": {
+      "uitgaven": null,
+      "impressies": null,
+      "bereik": null,
+      "klikken": null,
+      "conversies": null
+     }
+    },
+    "google": {
+     "nu": {
+      "uitgaven": null,
+      "impressies": null,
+      "bereik": null,
+      "klikken": null,
+      "conversies": null
+     },
+     "vorig": {
+      "uitgaven": null,
+      "impressies": null,
+      "bereik": null,
+      "klikken": null,
+      "conversies": null
+     }
+    }
+   },
+   "uitingen": [
+    {
+     "soort": "Online",
+     "kanaal": "Meta (Facebook en Instagram)",
+     "uiting": "Videoserie: locatiespot en 5 video's",
+     "periode": "Q4 2026",
+     "status": "Gepland",
+     "resultaat": null
+    }
+   ],
+   "acties": [
+    {
+     "status": "Lopend",
+     "actie": "Meta Pixel en Conversions API op de reserveringsstap, zodat elke reservering meetbaar is"
+    },
+    {
+     "status": "Lopend",
+     "actie": "Google Ads-conversies koppelen aan afgeronde reserveringen"
+    },
+    {
+     "status": "Gepland",
+     "actie": "Meta-campagne per locatie starten met de videoserie (€5 per dag)"
+    },
+    {
+     "status": "Gepland",
+     "actie": "UTM-codes op alle advertenties en QR-codes"
+    }
+   ],
+   "opdrachtgever": null,
+   "hoogtepunt": null
+  }
+ }
+}
