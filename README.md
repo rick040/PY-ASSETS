@@ -18,6 +18,7 @@ Elements can be combined into new signage, price stickers (deelfolie), info pylo
 | `drukwerk/geurhanger-aroman/` | Print-ready PDF (CMYK, `CutContour` cut line) for the Aroman air freshener in the shape of the beeldmerk, standard (56 cm²) and large (64 cm²), built by `tools/build_geurhanger.py`. |
 | `drukwerk/raamstickers-dll/` | Window stickers for the two window sets of the DLL building on the Vestdijk (Parking DLL): three print SVG variants on the grid of the previous design (watermark, poster, figures; ParkingYou language in DLL teal `#004656` on frosted film), previews and a comparison sheet, built by `tools/build_raam_dll.py`. |
 | `drukwerk/pyloon-houthavenkade/` | Print-ready PDF (CMYK, 400 x 1000 mm plus 3 mm bleed), editable SVG and preview of the info pylon for Houthavenkade (Zaandam), built from the Maashaven template by `tools/build_pyloon_houthavenkade.py`. |
+| `rapportages/kwartaal/` | Kwartaalpresentaties marketing per reserveerlocatie (PowerPoint per locatie uit Aeroparker-exports en Meta- en Google-cijfers), zie de README daar. |
 | `docs/print-rules.md` | Decisions, colour drift, layout and copy drift, production findings and the rules observed in print (observed in print, not official handbook rules). |
 | `docs/print-phase1-inventory.md` | The PM-137 inventory the print build is based on. |
 | `source/print/` | The 22 print source PDFs (20 print files, the partner package slide and `TerminalStickers_September2026.pdf`, one sheet with 21 terminal stickers). |

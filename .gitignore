@@ -6,3 +6,7 @@ source/*.pdf
 remotion/node_modules/
 remotion/public/svg/
 remotion/public/fonts/
+rapportages/kwartaal/node_modules/
+rapportages/kwartaal/invoer/*/aeroparker/
+rapportages/kwartaal/out/
+rapportages/kwartaal/data/*-voorbeeld.json

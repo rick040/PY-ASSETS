@@ -1,0 +1,508 @@
+[
+  {
+    "slug": "plantage",
+    "id": 35,
+    "naam": "Parking Plantage",
+    "stad": "Amsterdam",
+    "kenmerken": [
+      "15 Laadpalen",
+      "483 Parkeerplaatsen",
+      "24/7 Open",
+      "10 min. van centrum"
+    ],
+    "prijs": "€6,98 per uur",
+    "url": "https://parkingyou.nl/nl/locaties/amsterdam/parking-plantage/id=35",
+    "aeroparker": {
+      "namen": [
+        "Plantage"
+      ],
+      "codes": [
+        "PLA",
+        "LAN"
+      ]
+    },
+    "meta_adset": "Amsterdam Plantage",
+    "videos": 11,
+    "videoseries": [
+      "Locatiespot reel",
+      "Zoekvideo \"Voordelig parkeren in Amsterdam?\"",
+      "Zoekvideo \"Naar de dierentuin?\"",
+      "Het lijstje",
+      "Het bordje",
+      "Het kaartje carre",
+      "Het kaartje nemo",
+      "Het kaartje scheepvaartmuseum",
+      "Het kaartje opera-ballet",
+      "Vroeg boeken loont",
+      "Amsterdam Light (8)"
+    ]
+  },
+  {
+    "slug": "cruquius",
+    "id": 27,
+    "naam": "Parking Cruquius",
+    "stad": "Amsterdam",
+    "kenmerken": [
+      "24/7 Open",
+      " Overdekte garage",
+      "€25 dagtarief",
+      " Lift en rolstoeltoegang"
+    ],
+    "prijs": "vanaf €2,60 per uur",
+    "url": "https://parkingyou.nl/nl/locaties/amsterdam/parking-cruquius/id=27",
+    "aeroparker": {
+      "namen": [
+        "Cruquius"
+      ],
+      "codes": [
+        "CRU"
+      ]
+    },
+    "meta_adset": "Amsterdam Oostelijk Havengebied",
+    "videos": 6,
+    "videoseries": [
+      "Locatiespot reel",
+      "Zoekvideo \"Voordelig parkeren in Amsterdam?\"",
+      "Het appje",
+      "Het lijstje",
+      "Het bordje",
+      "Vroeg boeken loont"
+    ]
+  },
+  {
+    "slug": "zeeburgerkade",
+    "id": 45,
+    "naam": "Parking Zeeburgerkade",
+    "stad": "Amsterdam",
+    "kenmerken": [
+      "120 Parkeerplaatsen",
+      "24/7 Open",
+      " Overdekte garage",
+      " Elektrisch laden"
+    ],
+    "prijs": "vanaf €2,60 per uur",
+    "url": "https://parkingyou.nl/nl/locaties/amsterdam/parking-zeeburgerkade/id=45",
+    "aeroparker": {
+      "namen": [
+        "Zeeburgerkade"
+      ],
+      "codes": [
+        "ZEE",
+        "ZBK"
+      ]
+    },
+    "meta_adset": "Amsterdam Oostelijk Havengebied",
+    "videos": 6,
+    "videoseries": [
+      "Locatiespot reel",
+      "Zoekvideo \"Voordelig parkeren in Amsterdam?\"",
+      "Het appje",
+      "Het lijstje",
+      "Het bordje",
+      "Vroeg boeken loont"
+    ]
+  },
+  {
+    "slug": "bos-en-lommerplantsoen",
+    "id": 21,
+    "naam": "Parking Bos en Lommerplantsoen",
+    "stad": "Amsterdam",
+    "kenmerken": [
+      "168 Parkeerplaatsen",
+      "24/7 Open",
+      "15 min. tram naar centrum",
+      " Elektrisch laden"
+    ],
+    "prijs": "€5,00 per uur",
+    "url": "https://parkingyou.nl/nl/locaties/amsterdam/parking-bos-en-lommerplantsoen/id=21",
+    "aeroparker": {
+      "namen": [
+        "Bos en Lommer"
+      ],
+      "codes": [
+        "BEL"
+      ]
+    },
+    "meta_adset": "Amsterdam Bos en Lommerplantsoen",
+    "videos": 7,
+    "videoseries": [
+      "Locatiespot reel",
+      "Zoekvideo \"Voordelig parkeren in Amsterdam?\"",
+      "Zoekvideo \"Parkeren in Amsterdam West?\"",
+      "Het appje",
+      "Het lijstje",
+      "Het bordje",
+      "Vroeg boeken loont"
+    ]
+  },
+  {
+    "slug": "hofplein",
+    "id": 9,
+    "naam": "Parking Hofplein",
+    "stad": "Rotterdam",
+    "kenmerken": [
+      "8 min. van centrum",
+      "24/7 Open",
+      "€15 weekenddagtarief",
+      " Overdekte garage"
+    ],
+    "prijs": "€4,00 per uur",
+    "url": "https://parkingyou.nl/nl/locaties/rotterdam/parking-hofplein/id=9",
+    "aeroparker": {
+      "namen": [
+        "Hofplein"
+      ],
+      "codes": [
+        "HOF"
+      ]
+    },
+    "meta_adset": "Rotterdam Hofplein",
+    "videos": 11,
+    "videoseries": [
+      "Locatiespot reel",
+      "Zoekvideo \"Dagje Rotterdam?\"",
+      "Het appje",
+      "Het lijstje",
+      "Het bordje",
+      "Het kaartje markthal",
+      "Het kaartje kubuswoningen",
+      "Het kaartje de-doelen",
+      "Het kaartje maritiem-museum",
+      "Het kaartje pathe-schouwburgplein",
+      "Vroeg boeken loont"
+    ]
+  },
+  {
+    "slug": "shopping-center",
+    "id": 1,
+    "naam": "Parking Shopping Center",
+    "stad": "Rotterdam",
+    "kenmerken": [
+      "3 min. van centrum",
+      "24/7 Open",
+      "€12,50 dagtarief",
+      " Overdekte garage"
+    ],
+    "prijs": "€1,00 eerste uur",
+    "url": "https://parkingyou.nl/nl/locaties/rotterdam/parking-shopping-center/id=1",
+    "aeroparker": {
+      "namen": [
+        "Shopping Center"
+      ],
+      "codes": [
+        "SCR"
+      ]
+    },
+    "meta_adset": "Rotterdam Shopping Center",
+    "videos": 6,
+    "videoseries": [
+      "Locatiespot reel",
+      "Zoekvideo \"Dagje Rotterdam?\"",
+      "Het appje",
+      "Het lijstje",
+      "Het bordje",
+      "Vroeg boeken loont"
+    ]
+  },
+  {
+    "slug": "europoint",
+    "id": 11,
+    "naam": "Parking Europoint",
+    "stad": "Rotterdam",
+    "kenmerken": [
+      "24/7 Open",
+      "€15 max. per dag",
+      " Overdekte garage",
+      " Cameratoezicht"
+    ],
+    "prijs": "€3,00 per uur",
+    "url": "https://parkingyou.nl/nl/locaties/rotterdam/parking-europoint/id=11",
+    "aeroparker": {
+      "namen": [
+        "Europoint"
+      ],
+      "codes": [
+        "EUR"
+      ]
+    },
+    "meta_adset": "Rotterdam Europoint",
+    "videos": 6,
+    "videoseries": [
+      "Locatiespot reel",
+      "Zoekvideo \"Dagje Rotterdam?\"",
+      "Het appje",
+      "Het lijstje",
+      "Het bordje",
+      "Vroeg boeken loont"
+    ]
+  },
+  {
+    "slug": "maashaven",
+    "id": 129,
+    "naam": "Parking Maashaven",
+    "stad": "Rotterdam",
+    "kenmerken": [
+      "95 Parkeerplaatsen",
+      "7 min. naar de Maassilo",
+      "€25 per dag gereserveerd",
+      " Rolstoeltoegankelijk"
+    ],
+    "prijs": "€8,00 per uur",
+    "url": "https://parkingyou.nl/nl/locaties/rotterdam/parking-maashaven/id=129",
+    "aeroparker": {
+      "namen": [
+        "Maashaven"
+      ],
+      "codes": [
+        "MAA",
+        "MHV"
+      ]
+    },
+    "meta_adset": "Rotterdam Maashaven",
+    "videos": 5,
+    "videoseries": [
+      "Locatiespot reel",
+      "Zoekvideo \"Dagje Rotterdam?\"",
+      "Het appje",
+      "Het lijstje",
+      "Het bordje"
+    ]
+  },
+  {
+    "slug": "td-gebouw",
+    "id": 17,
+    "naam": "Parking TD-gebouw",
+    "stad": "Eindhoven",
+    "kenmerken": [
+      "97 Parkeerplaatsen",
+      "24/7 Open",
+      "10 min. van centrum",
+      "€15 dagtarief"
+    ],
+    "prijs": "€4,50 per uur",
+    "url": "https://parkingyou.nl/nl/locaties/eindhoven/parking-td-gebouw/id=17",
+    "aeroparker": {
+      "namen": [
+        "TD-Gebouw",
+        "TD Gebouw"
+      ],
+      "codes": [
+        "TDG"
+      ]
+    },
+    "meta_adset": "Eindhoven TD-gebouw",
+    "videos": 14,
+    "videoseries": [
+      "Locatiespot reel",
+      "Zoekvideo \"Avondje PSV?\"",
+      "Het appje",
+      "Het lijstje",
+      "Het bordje",
+      "Het kaartje muziekgebouw-eindhoven",
+      "Het kaartje effenaar",
+      "Het kaartje van-abbemuseum",
+      "Het kaartje philips-museum",
+      "Het kaartje stratumseind",
+      "Het kaartje markt-eindhoven",
+      "Het kaartje pathe-eindhoven",
+      "Het kaartje parktheater",
+      "Vroeg boeken loont"
+    ]
+  },
+  {
+    "slug": "philips-stadion",
+    "id": 7,
+    "naam": "Parking Philips Stadion",
+    "stad": "Eindhoven",
+    "kenmerken": [
+      "700 Parkeerplaatsen",
+      "24/7 Open",
+      "9 min. van centrum",
+      "€15 dagtarief"
+    ],
+    "prijs": "€3,00 per uur",
+    "url": "https://parkingyou.nl/nl/locaties/eindhoven/parking-philips-stadion/id=7",
+    "aeroparker": {
+      "namen": [
+        "Philips Stadion",
+        "Stadion"
+      ],
+      "codes": [
+        "PSV",
+        "PHS"
+      ]
+    },
+    "meta_adset": "Eindhoven Philips",
+    "videos": 5,
+    "videoseries": [
+      "Locatiespot reel",
+      "Zoekvideo \"Dagje Eindhoven?\"",
+      "Het appje",
+      "Het lijstje",
+      "Het bordje"
+    ]
+  },
+  {
+    "slug": "philips-bedrijfsschool",
+    "id": 31,
+    "naam": "Parking Philips Bedrijfsschool",
+    "stad": "Eindhoven",
+    "kenmerken": [
+      "176 Parkeerplaatsen",
+      "24/7 Open",
+      "10 min. van centrum",
+      " Elektrisch laden"
+    ],
+    "prijs": "vanaf €1,95 per uur",
+    "url": "https://parkingyou.nl/nl/locaties/eindhoven/parking-philips-bedrijfsschool/id=31",
+    "aeroparker": {
+      "namen": [
+        "Bedrijfsschool"
+      ],
+      "codes": [
+        "BSG"
+      ]
+    },
+    "meta_adset": "Eindhoven Philips",
+    "videos": 6,
+    "videoseries": [
+      "Locatiespot reel",
+      "Zoekvideo \"Dagje Eindhoven?\"",
+      "Het appje",
+      "Het lijstje",
+      "Het bordje",
+      "Vroeg boeken loont"
+    ]
+  },
+  {
+    "slug": "dll-garage",
+    "id": 5,
+    "naam": "Parking DLL (Garage)",
+    "stad": "Eindhoven",
+    "kenmerken": [
+      "284 Parkeerplaatsen",
+      "4 min. van centrum",
+      "Ma-vr vanaf 17:00 open",
+      " Elektrisch laden"
+    ],
+    "prijs": "€3,00 per uur",
+    "url": "https://parkingyou.nl/nl/locaties/eindhoven/parking-dll-garage/id=5",
+    "aeroparker": {
+      "namen": [
+        "DLL Garage"
+      ],
+      "codes": [
+        "DLL Garage"
+      ]
+    },
+    "meta_adset": "Eindhoven DLL",
+    "videos": 10,
+    "videoseries": [
+      "Locatiespot reel",
+      "Zoekvideo \"Avondje PSV?\"",
+      "Het appje",
+      "Het lijstje",
+      "Het bordje",
+      "Het kaartje muziekgebouw-eindhoven",
+      "Het kaartje effenaar",
+      "Het kaartje stratumseind",
+      "Het kaartje pathe-eindhoven",
+      "Het kaartje parktheater"
+    ]
+  },
+  {
+    "slug": "dll-parkeerdek",
+    "id": 101,
+    "naam": "Parking DLL parkeerdek",
+    "stad": "Eindhoven",
+    "kenmerken": [
+      "125 Parkeerplaatsen",
+      "4 min. van centrum",
+      "Ma-vr vanaf 17:00 open",
+      "€15 dagtarief"
+    ],
+    "prijs": "€3,00 per uur",
+    "url": "https://parkingyou.nl/nl/locaties/eindhoven/parking-dll-parkeerdek-centrum/id=101",
+    "aeroparker": {
+      "namen": [
+        "DLL Parkeerdek"
+      ],
+      "codes": [
+        "DLL Parkeerdek"
+      ]
+    },
+    "meta_adset": "Eindhoven DLL",
+    "videos": 5,
+    "videoseries": [
+      "Locatiespot reel",
+      "Zoekvideo \"Avondje PSV?\"",
+      "Het appje",
+      "Het lijstje",
+      "Het bordje"
+    ]
+  },
+  {
+    "slug": "evoluon",
+    "id": 103,
+    "naam": "Parking Evoluon",
+    "stad": "Eindhoven",
+    "kenmerken": [
+      "350 Parkeerplaatsen",
+      "24/7 Open",
+      "€10 dagtarief",
+      " Elektrisch laden"
+    ],
+    "prijs": "€2,00 per uur",
+    "url": "https://parkingyou.nl/nl/locaties/eindhoven/parking-evoluon/id=103",
+    "aeroparker": {
+      "namen": [
+        "Evoluon"
+      ],
+      "codes": [
+        "EVO"
+      ]
+    },
+    "meta_adset": "Eindhoven Evoluon",
+    "videos": 5,
+    "videoseries": [
+      "Locatiespot reel",
+      "Zoekvideo \"Dagje Eindhoven?\"",
+      "Het appje",
+      "Het lijstje",
+      "Het bordje"
+    ]
+  },
+  {
+    "slug": "at-the-park",
+    "id": 53,
+    "naam": "Parking At the Park",
+    "stad": "Rijswijk",
+    "kenmerken": [
+      "7 min. van station",
+      "24/7 Open",
+      "€12 dagtarief",
+      " Elektrisch laden"
+    ],
+    "prijs": "€1,85 per uur",
+    "url": "https://parkingyou.nl/nl/locaties/regio-zuid-holland/parking-at-the-park/id=53",
+    "aeroparker": {
+      "namen": [
+        "At the Park"
+      ],
+      "codes": [
+        "ATP",
+        "RIJ"
+      ]
+    },
+    "meta_adset": "Rijswijk At the Park",
+    "videos": 6,
+    "videoseries": [
+      "Locatiespot reel",
+      "Zoekvideo \"Parkeren bij Den Haag?\"",
+      "Het appje",
+      "Het lijstje",
+      "Het bordje",
+      "Vroeg boeken loont"
+    ]
+  }
+]
