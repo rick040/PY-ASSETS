@@ -6,7 +6,8 @@
     "sub": "Reserveer voordelig<br>je parkeerplek",
     "foto": "Vriendinnen of stel met tassen vol cadeaus in een verlichte winkelstraat, lachend, wintermuts.",
     "focus": "50% 30%",
-    "planning": "15 tot 23 december"
+    "planning": "15 tot 23 december",
+    "layout": "klassiek"
   },
   {
     "nr": "02",
@@ -15,7 +16,8 @@
     "sub": "Parkeer voordelig<br>om de hoek",
     "foto": "Gezin met cadeaus voor een voordeur, of een knuffel bij binnenkomst. Warm licht, kerstkrans.",
     "focus": "50% 30%",
-    "planning": "18 tot 26 december"
+    "planning": "18 tot 26 december",
+    "layout": "cirkel"
   },
   {
     "nr": "03",
@@ -24,7 +26,8 @@
     "sub": "Jouw parkeerplek staat<br>al voor je klaar",
     "foto": "Stel of vrienden tussen kraampjes op een kerstmarkt, lichtjes in de bokeh, warme drank in de hand.",
     "focus": "50% 30%",
-    "planning": "1 tot 20 december"
+    "planning": "1 tot 20 december",
+    "layout": "fullbleed"
   },
   {
     "nr": "04",
@@ -33,7 +36,8 @@
     "sub": "Tafel geboekt?<br>Boek je parkeerplek erbij",
     "foto": "Gedekte feesttafel in een restaurant, gezelschap dat proost of lacht, kaarslicht.",
     "focus": "50% 35%",
-    "planning": "15 tot 26 december"
+    "planning": "15 tot 26 december",
+    "layout": "kaart"
   },
   {
     "nr": "05",
@@ -42,7 +46,8 @@
     "sub": "Zeker van je plek,<br>ook voor je auto",
     "foto": "Publiek in een theater of concertzaal met warm podiumlicht, of een koor met kaarsen.",
     "focus": "50% 30%",
-    "planning": "8 tot 30 december"
+    "planning": "8 tot 30 december",
+    "layout": "ticket"
   },
   {
     "nr": "06",
@@ -51,7 +56,12 @@
     "sub": "Reserveer vooraf, dan<br>hoef je niet te zoeken",
     "foto": "Gezin of stel dat ingepakt door een winterse binnenstad wandelt, kinderen op de voorgrond.",
     "focus": "50% 30%",
-    "planning": "20 tot 26 december"
+    "planning": "20 tot 26 december",
+    "layout": "split",
+    "badge": [
+      "26",
+      "dec"
+    ]
   },
   {
     "nr": "07",
@@ -60,7 +70,13 @@
     "sub": "Parkeer centraal en<br>loop de route",
     "foto": "Mensen die een lichtroute lopen of kijken naar kerstverlichting boven een straat of gracht, avond.",
     "focus": "50% 30%",
-    "planning": "1 december tot half januari"
+    "planning": "1 december tot half januari",
+    "layout": "collage",
+    "fotos": {
+      "1": "Kerstverlichting boven een straat of gracht, avond, breed beeld.",
+      "2": "Close-up: handen om een beker warme chocomel, lichtjes in de bokeh.",
+      "3": "Stel of gezin dat omhoog kijkt naar de verlichting."
+    }
   },
   {
     "nr": "08",
@@ -69,7 +85,8 @@
     "sub": "Parkeer voordelig<br>in de stad",
     "foto": "Kinderen of stel op een buitenijsbaan in de stad, hand in hand, lichtjes erboven.",
     "focus": "50% 30%",
-    "planning": "december en kerstvakantie"
+    "planning": "december en kerstvakantie",
+    "layout": "polaroid"
   },
   {
     "nr": "09",
@@ -78,6 +95,7 @@
     "sub": "Even de stad in?<br>Reserveer je plek",
     "foto": "Iemand met een cadeautas in een winkel of winkelstraat, ontspannen, na de feestdagen.",
     "focus": "50% 30%",
-    "planning": "27 december tot 6 januari"
+    "planning": "27 december tot 6 januari",
+    "layout": "label"
   }
 ]

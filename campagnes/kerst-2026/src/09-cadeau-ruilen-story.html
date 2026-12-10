@@ -2,25 +2,24 @@
 <html lang="nl">
 <head>
 <meta charset="utf-8">
-<title>Kerst 09 cadeau-ruilen (story)</title>
+<title>Kerst 09 cadeau-ruilen (story, label)</title>
 <style>
   @font-face { font-family: 'Ubuntu'; font-weight: 400; src: url('../../../fonts/Ubuntu-Regular.ttf'); }
   @font-face { font-family: 'Ubuntu'; font-weight: 500; src: url('../../../fonts/Ubuntu-Medium.ttf'); }
+  @font-face { font-family: 'Ubuntu'; font-weight: 500; font-style: italic; src: url('../../../fonts/Ubuntu-MediumItalic.ttf'); }
   @font-face { font-family: 'Ubuntu'; font-weight: 700; src: url('../../../fonts/Ubuntu-Bold.ttf'); }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { width: 1080px; height: 1920px; overflow: hidden; }
   body { font-family: 'Ubuntu', sans-serif; background: #fff; position: relative; }
-  .header { position: absolute; inset: 0 0 auto 0; height: 400px; background: #fff;
-            display: flex; align-items: center; justify-content: center; z-index: 3; }
-  .header { align-items: flex-end; padding-bottom: 70px; }
-  .logo { display: flex; align-items: center; color: #1A3580; font-size: 52px; letter-spacing: -0.01em; line-height: 1; }
-  .logo .lv { font-weight: 700; }
-  .logo .lp { font-weight: 400; }
+  .head { position: absolute; inset: 0 0 auto 0; background: #fff; display: flex; align-items: center; justify-content: center; z-index: 3; }
+  .logo { display: flex; align-items: center; letter-spacing: -0.01em; line-height: 1; }
+  .logo .lv { font-weight: 700; } .logo .lp { font-weight: 400; }
   .logo sup { font-size: 0.3em; align-self: flex-start; margin: 0.15em 0.35em 0 0.08em; }
-  .logo-img { height: 65px; width: auto; }
-  .photo { position: absolute; left: 0; right: 0; top: 400px; bottom: 0;
-           background-size: cover; background-repeat: no-repeat; }
-  .placeholder { background: linear-gradient(180deg, #2a3550 0%, #3d4a66 45%, #5b6c84 100%); }
+  .kop { font-weight: 700; line-height: 0.98; letter-spacing: -0.012em; white-space: nowrap; }
+  .sub { line-height: 1.16; white-space: nowrap; }
+  .deco { position: absolute; pointer-events: none; }
+  .ph { position: absolute; inset: 0; background-size: cover; background-repeat: no-repeat; }
+  .ph.empty { background: linear-gradient(180deg, #2a3550 0%, #3d4a66 45%, #5b6c84 100%); display: flex; align-items: center; justify-content: center; }
   .bokeh { position: absolute; inset: 0; opacity: 0.55;
     background:
       radial-gradient(circle at 12% 12%, rgba(255,196,120,.9) 0 34px, transparent 70px),
@@ -30,45 +29,47 @@
       radial-gradient(circle at 6% 42%, rgba(150,210,255,.6) 0 30px, transparent 66px),
       radial-gradient(circle at 60% 6%, rgba(255,240,200,.6) 0 18px, transparent 44px),
       radial-gradient(circle at 46% 30%, rgba(255,200,130,.5) 0 28px, transparent 60px); }
-  .ph-box { position: absolute; left: 50%; top: 30%; transform: translate(-50%, -50%);
-            width: 640px; padding: 34px 40px; border: 3px dashed rgba(255,255,255,.8); border-radius: 28px;
-            background: rgba(20,30,55,.35); color: #fff; text-align: center; }
-  .ph-title { font-weight: 700; font-size: 34px; margin: 10px 0 10px; text-transform: uppercase; letter-spacing: 0.06em; }
-  .ph-text { font-size: 26px; line-height: 1.35; opacity: .95; }
-  .ph-file { margin-top: 16px; font-size: 22px; font-weight: 500; opacity: .75; }
-  .fade { position: absolute; left: 0; right: 0; top: 400px; bottom: 0; z-index: 1;
-    background: linear-gradient(180deg,
-      rgba(50,185,205,0) 42%,
-      rgba(50,185,205,.55) 60%,
-      rgba(66,190,208,.86) 76%,
-      rgba(80,196,212,.94) 100%); }
-  .copy { position: absolute; left: 72px; right: 72px; bottom: 380px; z-index: 2; color: #fff;
-          text-shadow: 0 2px 28px rgba(10,45,90,.22); }
-  .kop { font-weight: 700; font-size: 116px; line-height: 0.98; letter-spacing: -0.012em; white-space: nowrap; }
-  .sub { font-weight: 700; font-size: 60px; line-height: 1.16; margin-top: 47px; white-space: nowrap; }
+  .ph-in { position: relative; border: 3px dashed rgba(255,255,255,.8); border-radius: 24px; background: rgba(20,30,55,.35);
+           color: #fff; text-align: center; padding: 28px 34px; max-width: 86%; }
+  .ph-title { font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; margin: 8px 0; }
+  .ph-file { margin-top: 12px; font-weight: 500; opacity: .75; }
+  .ph-l .ph-in { width: 620px; } .ph-l .ph-title { font-size: 32px; } .ph-l .ph-text { font-size: 25px; line-height: 1.35; } .ph-l .ph-file { font-size: 21px; }
+  .ph-m .ph-in { width: 470px; } .ph-m .ph-title { font-size: 28px; } .ph-m .ph-text { font-size: 22px; line-height: 1.35; } .ph-m .ph-file { font-size: 18px; }
+  .ph-s .ph-in { padding: 18px 16px; } .ph-s svg { width: 44px; height: 36px; } .ph-s .ph-title { font-size: 20px; } .ph-s .ph-file { font-size: 14px; }
+  .photo{position:absolute;left:0;right:0;top:400px;bottom:0;overflow:hidden}
+        .tagwrap{position:absolute;left:40px;bottom:400px;width:820px;transform:rotate(-5deg);filter:drop-shadow(0 22px 34px rgba(0,20,60,.35))}
+        .tag{background:#fff;clip-path:polygon(15% 0,100% 0,100% 100%,15% 100%,0 50%);padding:56px 56px 60px 170px;border-radius:0 26px 26px 0}
+        .hole{position:absolute;left:62px;top:50%;width:46px;height:46px;margin-top:-23px;border-radius:50%;border:9px solid #32B9CD;background:#e7f6f9}
+        .touw{position:absolute;left:0;top:0;overflow:visible}
 </style>
 </head>
 <body>
-  <div class="header"><div class="logo" aria-label="voordeligparkeren.nl">
+<div class="head" style="height:400px;align-items:flex-end;padding-bottom:70px"><div class="logo" style="color:#1A3580;font-size:52px" aria-label="voordeligparkeren.nl">
       <span class="lv">voordelig</span><span class="lp">parkeren.nl</span><sup>®</sup>
-      <svg class="chev" viewBox="0 0 30 40" width="32.24" height="43.16" aria-hidden="true">
+      <svg viewBox="0 0 30 40" width="32.24" height="43.16" aria-hidden="true">
         <polygon points="0,0 13,0 30,20 17,20" fill="#32B9CD" opacity="0.65"/>
         <polygon points="17,20 30,20 13,40 0,40" fill="#32B9CD"/>
       </svg>
     </div></div>
-  <div class="photo placeholder">
+        <div class="photo"><div class="ph empty ph-l" style="align-items:flex-start;padding-top:140px">
       <div class="bokeh"></div>
-      <div class="ph-box">
-        <svg viewBox="0 0 48 40" width="64" height="54" aria-hidden="true"><path d="M6 10h8l4-6h12l4 6h8a2 2 0 0 1 2 2v22a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V12a2 2 0 0 1 2-2z" fill="none" stroke="#fff" stroke-width="2.4"/><circle cx="24" cy="22" r="8" fill="none" stroke="#fff" stroke-width="2.4"/></svg>
-        <div class="ph-title">Foto plaatsen</div>
+      <div class="ph-in"><svg viewBox="0 0 48 40" width="58" height="48" aria-hidden="true"><path d="M6 10h8l4-6h12l4 6h8a2 2 0 0 1 2 2v22a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V12a2 2 0 0 1 2-2z" fill="none" stroke="#fff" stroke-width="2.4"/><circle cx="24" cy="22" r="8" fill="none" stroke="#fff" stroke-width="2.4"/></svg><div class="ph-title">Foto plaatsen</div>
         <div class="ph-text">Iemand met een cadeautas in een winkel of winkelstraat, ontspannen, na de feestdagen.</div>
-        <div class="ph-file">fotos/09-cadeau-ruilen.jpg</div>
-      </div>
-    </div>
-  <div class="fade"></div>
-  <div class="copy">
-    <div class="kop">Cadeautje<br>ruilen?</div>
-    <div class="sub">Even de stad in?<br>Reserveer je plek</div>
-  </div>
+        <div class="ph-file">fotos/09-cadeau-ruilen.jpg</div></div>
+    </div></div>
+        <div class="tagwrap">
+          <div class="tag"><div class="kop" style="font-size:100px;color:#1A3580;text-align:left">Cadeautje<br>ruilen?</div>
+   <div class="sub" style="font-size:52px;color:#1A3580;margin-top:29px;text-align:left;font-weight:700">Even de stad in?<br>Reserveer je plek</div></div>
+          <div class="hole"></div>
+          <svg class="touw" width="10" height="10"><path d="M85 210 C 40 120, 130 40, 60 -220" stroke="#32B9CD" stroke-width="7" fill="none" stroke-linecap="round"/></svg>
+        </div>
+        <svg class="deco" viewBox="0 0 24 24" width="31" height="31"
+      style="left:700px;top:1479px;color:#fff;opacity:0.94;transform:rotate(21deg)"><path d="M12 1v22M2.5 6.5l19 11M2.5 17.5l19-11M12 1 9.6 3.4M12 1l2.4 2.4M12 23l-2.4-2.4M12 23l2.4-2.4M2.5 6.5l.9 3.3M2.5 6.5l3.3-.9M21.5 17.5l-.9-3.3M21.5 17.5l-3.3.9M2.5 17.5l3.3.9M2.5 17.5l.9-3.3M21.5 6.5l-3.3-.9M21.5 6.5l-.9 3.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" fill="none"/></svg><svg class="deco" viewBox="0 0 24 24" width="30" height="30"
+      style="left:730px;top:1609px;color:#fff;opacity:0.63;transform:rotate(54deg)"><path d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z" fill="currentColor"/></svg><svg class="deco" viewBox="0 0 24 24" width="35" height="35"
+      style="left:913px;top:1402px;color:#fff;opacity:0.62;transform:rotate(27deg)"><path d="M12 1v22M2.5 6.5l19 11M2.5 17.5l19-11M12 1 9.6 3.4M12 1l2.4 2.4M12 23l-2.4-2.4M12 23l2.4-2.4M2.5 6.5l.9 3.3M2.5 6.5l3.3-.9M21.5 17.5l-.9-3.3M21.5 17.5l-3.3.9M2.5 17.5l3.3.9M2.5 17.5l.9-3.3M21.5 6.5l-3.3-.9M21.5 6.5l-.9 3.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" fill="none"/></svg><svg class="deco" viewBox="0 0 24 24" width="26" height="26"
+      style="left:882px;top:1492px;color:#fff;opacity:0.86;transform:rotate(54deg)"><path d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z" fill="currentColor"/></svg><svg class="deco" viewBox="0 0 24 24" width="26" height="26"
+      style="left:855px;top:1573px;color:#fff;opacity:0.73;transform:rotate(41deg)"><path d="M12 1v22M2.5 6.5l19 11M2.5 17.5l19-11M12 1 9.6 3.4M12 1l2.4 2.4M12 23l-2.4-2.4M12 23l2.4-2.4M2.5 6.5l.9 3.3M2.5 6.5l3.3-.9M21.5 17.5l-.9-3.3M21.5 17.5l-3.3.9M2.5 17.5l3.3.9M2.5 17.5l.9-3.3M21.5 6.5l-3.3-.9M21.5 6.5l-.9 3.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" fill="none"/></svg><svg class="deco" viewBox="0 0 24 24" width="42" height="42"
+      style="left:950px;top:1528px;color:#fff;opacity:0.61;transform:rotate(56deg)"><path d="M12 1v22M2.5 6.5l19 11M2.5 17.5l19-11M12 1 9.6 3.4M12 1l2.4 2.4M12 23l-2.4-2.4M12 23l2.4-2.4M2.5 6.5l.9 3.3M2.5 6.5l3.3-.9M21.5 17.5l-.9-3.3M21.5 17.5l-3.3.9M2.5 17.5l3.3.9M2.5 17.5l.9-3.3M21.5 6.5l-3.3-.9M21.5 6.5l-.9 3.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" fill="none"/></svg><svg class="deco" viewBox="0 0 24 24" width="33" height="33"
+      style="left:965px;top:1593px;color:#fff;opacity:0.62;transform:rotate(6deg)"><path d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z" fill="currentColor"/></svg>
 </body>
 </html>
