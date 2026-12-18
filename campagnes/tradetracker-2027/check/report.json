@@ -15,9 +15,9 @@
   "text": [
    {
     "text": "Hofplein",
-    "cls": "abs t naam",
+    "cls": "abs t naam fit",
     "fontSize": 14,
-    "color": "rgb(50, 185, 205)",
+    "color": "rgb(255, 255, 255)",
     "bg": "rgb(26, 53, 128)",
     "inside": true,
     "overflow": false,
@@ -26,14 +26,15 @@
      9,
      58,
      16
-    ]
+    ],
+    "hitsCta": false
    },
    {
     "text": "Reserveer",
-    "cls": "abs cta",
+    "cls": "abs cta fit",
     "fontSize": 11,
-    "color": "rgb(26, 53, 128)",
-    "bg": "rgb(50, 185, 205)",
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
     "inside": true,
     "overflow": false,
     "box": [
@@ -41,7 +42,8 @@
      31,
      66,
      19
-    ]
+    ],
+    "hitsCta": false
    }
   ]
  },
@@ -73,13 +75,14 @@
      11,
      189,
      18
-    ]
+    ],
+    "hitsCta": false
    },
    {
     "text": "Hofplein, Rotterdam",
     "cls": "t naam",
     "fontSize": 14,
-    "color": "rgb(50, 185, 205)",
+    "color": "rgb(255, 255, 255)",
     "bg": "rgb(26, 53, 128)",
     "inside": true,
     "overflow": false,
@@ -88,14 +91,15 @@
      32,
      189,
      16
-    ]
+    ],
+    "hitsCta": false
    },
    {
     "text": "Reserveer nu",
     "cls": "abs cta",
     "fontSize": 14,
-    "color": "rgb(26, 53, 128)",
-    "bg": "rgb(50, 185, 205)",
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
     "inside": true,
     "overflow": false,
     "box": [
@@ -103,7 +107,8 @@
      16,
      112,
      28
-    ]
+    ],
+    "hitsCta": false
    }
   ]
  },
@@ -135,13 +140,14 @@
      18,
      329,
      23
-    ]
+    ],
+    "hitsCta": false
    },
    {
     "text": "Parkeren bij Hofplein, Rotterdam",
     "cls": "t naam",
     "fontSize": 16,
-    "color": "rgb(50, 185, 205)",
+    "color": "rgb(255, 255, 255)",
     "bg": "rgb(26, 53, 128)",
     "inside": true,
     "overflow": false,
@@ -150,14 +156,15 @@
      46,
      329,
      18
-    ]
+    ],
+    "hitsCta": false
    },
    {
     "text": "Reserveer nu",
     "cls": "abs cta",
     "fontSize": 16,
-    "color": "rgb(26, 53, 128)",
-    "bg": "rgb(50, 185, 205)",
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
     "inside": true,
     "overflow": false,
     "box": [
@@ -165,7 +172,8 @@
      26,
      133,
      36
-    ]
+    ],
+    "hitsCta": false
    }
   ]
  },
@@ -186,7 +194,7 @@
     "je plek bij"
    ],
    "naam": "Hofplein",
-   "cta": "Reserveer nu"
+   "cta": "Reserveer nu"
   },
   "fonts": [
    "400",
@@ -206,7 +214,8 @@
      140,
      96,
      23
-    ]
+    ],
+    "hitsCta": false
    },
    {
     "text": "auto naar",
@@ -221,7 +230,8 @@
      163,
      96,
      23
-    ]
+    ],
+    "hitsCta": false
    },
    {
     "text": "je hotel?",
@@ -236,7 +246,8 @@
      186,
      96,
      23
-    ]
+    ],
+    "hitsCta": false
    },
    {
     "text": "Zeker van",
@@ -251,7 +262,8 @@
      241,
      96,
      20
-    ]
+    ],
+    "hitsCta": false
    },
    {
     "text": "je plek bij",
@@ -266,13 +278,14 @@
      261,
      96,
      20
-    ]
+    ],
+    "hitsCta": false
    },
    {
     "text": "Hofplein",
-    "cls": "t naam",
+    "cls": "t naam fit",
     "fontSize": 17,
-    "color": "rgb(50, 185, 205)",
+    "color": "rgb(255, 255, 255)",
     "bg": "rgb(26, 53, 128)",
     "inside": true,
     "overflow": false,
@@ -281,22 +294,24 @@
      284,
      96,
      20
-    ]
+    ],
+    "hitsCta": false
    },
    {
-    "text": "Reserveer nu",
+    "text": "Reserveer nu",
     "cls": "abs cta",
-    "fontSize": 14,
-    "color": "rgb(26, 53, 128)",
-    "bg": "rgb(50, 185, 205)",
+    "fontSize": 13,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
     "inside": true,
     "overflow": false,
     "box": [
      10,
-     538,
+     536,
      100,
-     34
-    ]
+     36
+    ],
+    "hitsCta": false
    }
   ]
  },
@@ -329,7 +344,8 @@
      82,
      260,
      30
-    ]
+    ],
+    "hitsCta": false
    },
    {
     "text": "Reserveer vooraf bij Hofplein, overdekt in Rotterdam.",
@@ -344,14 +360,15 @@
      120,
      230,
      41
-    ]
+    ],
+    "hitsCta": false
    },
    {
     "text": "Reserveer nu",
     "cls": "abs cta",
     "fontSize": 15,
-    "color": "rgb(26, 53, 128)",
-    "bg": "rgb(50, 185, 205)",
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
     "inside": true,
     "overflow": false,
     "box": [
@@ -359,7 +376,8 @@
      189,
      126,
      35
-    ]
+    ],
+    "hitsCta": false
    }
   ]
  },
@@ -396,7 +414,8 @@
      172,
      430,
      45
-    ]
+    ],
+    "hitsCta": false
    },
    {
     "text": "naar je hotel?",
@@ -411,7 +430,8 @@
      217,
      430,
      45
-    ]
+    ],
+    "hitsCta": false
    },
    {
     "text": "Zeker van je plek tijdens je verblijf.",
@@ -426,13 +446,14 @@
      278,
      360,
      28
-    ]
+    ],
+    "hitsCta": false
    },
    {
     "text": "Hofplein, Rotterdam",
     "cls": "t naam",
     "fontSize": 21,
-    "color": "rgb(50, 185, 205)",
+    "color": "rgb(255, 255, 255)",
     "bg": "rgb(26, 53, 128)",
     "inside": true,
     "overflow": false,
@@ -441,14 +462,15 @@
      320,
      430,
      24
-    ]
+    ],
+    "hitsCta": false
    },
    {
     "text": "Reserveer je plek",
     "cls": "abs cta",
     "fontSize": 20,
-    "color": "rgb(26, 53, 128)",
-    "bg": "rgb(50, 185, 205)",
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
     "inside": true,
     "overflow": false,
     "box": [
@@ -456,7 +478,4279 @@
      408,
      210,
      48
-    ]
+    ],
+    "hitsCta": false
+   }
+  ]
+ },
+ "Hofplein_restaurant_120x60_v1": {
+  "locatie": "Hofplein",
+  "doelgroep": "restaurant",
+  "formaat": "120x60",
+  "w": 120,
+  "h": 60,
+  "tekst": {
+   "naam": "Hofplein",
+   "cta": "Bekijk"
+  },
+  "fonts": [
+   "700"
+  ],
+  "text": [
+   {
+    "text": "Hofplein",
+    "cls": "abs t naam fit",
+    "fontSize": 14,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     46,
+     9,
+     58,
+     16
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "Bekijk",
+    "cls": "abs cta fit",
+    "fontSize": 11,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     46,
+     31,
+     45,
+     19
+    ],
+    "hitsCta": false
+   }
+  ]
+ },
+ "Hofplein_restaurant_468x60_v1": {
+  "locatie": "Hofplein",
+  "doelgroep": "restaurant",
+  "formaat": "468x60",
+  "w": 468,
+  "h": 60,
+  "tekst": {
+   "kop": "Parkeer in de buurt",
+   "sub": "Hofplein, Rotterdam",
+   "cta": "Bekijk parkeren"
+  },
+  "fonts": [
+   "700"
+  ],
+  "text": [
+   {
+    "text": "Parkeer in de buurt",
+    "cls": "t kop",
+    "fontSize": 16,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     150,
+     11,
+     147,
+     18
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "Hofplein, Rotterdam",
+    "cls": "t naam",
+    "fontSize": 14,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     150,
+     32,
+     147,
+     16
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "Bekijk parkeren",
+    "cls": "abs cta",
+    "fontSize": 14,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     327,
+     16,
+     129,
+     28
+    ],
+    "hitsCta": false
+   }
+  ]
+ },
+ "Hofplein_restaurant_728x90_v1": {
+  "locatie": "Hofplein",
+  "doelgroep": "restaurant",
+  "formaat": "728x90",
+  "w": 728,
+  "h": 90,
+  "tekst": {
+   "kop": "Avondje uit? Parkeer in de buurt.",
+   "sub": "Parkeren bij Hofplein, Rotterdam",
+   "cta": "Bekijk parkeren"
+  },
+  "fonts": [
+   "700"
+  ],
+  "text": [
+   {
+    "text": "Avondje uit? Parkeer in de buurt.",
+    "cls": "t kop",
+    "fontSize": 20,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     204,
+     18,
+     311,
+     23
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "Parkeren bij Hofplein, Rotterdam",
+    "cls": "t naam",
+    "fontSize": 16,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     204,
+     46,
+     311,
+     18
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "Bekijk parkeren",
+    "cls": "abs cta",
+    "fontSize": 16,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     558,
+     26,
+     152,
+     36
+    ],
+    "hitsCta": false
+   }
+  ]
+ },
+ "Hofplein_restaurant_120x600_v1": {
+  "locatie": "Hofplein",
+  "doelgroep": "restaurant",
+  "formaat": "120x600",
+  "w": 120,
+  "h": 600,
+  "tekst": {
+   "kop": [
+    "Avondje",
+    "uit?"
+   ],
+   "sub": [
+    "Parkeer in",
+    "de buurt bij"
+   ],
+   "naam": "Hofplein",
+   "cta": "Bekijk parkeren"
+  },
+  "fonts": [
+   "400",
+   "700"
+  ],
+  "text": [
+   {
+    "text": "Avondje",
+    "cls": "t kop",
+    "fontSize": 19,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     12,
+     140,
+     96,
+     23
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "uit?",
+    "cls": "t kop",
+    "fontSize": 19,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     12,
+     163,
+     96,
+     23
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "Parkeer in",
+    "cls": "t sub",
+    "fontSize": 15,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     12,
+     219,
+     96,
+     20
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "de buurt bij",
+    "cls": "t sub",
+    "fontSize": 15,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     12,
+     238,
+     96,
+     20
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "Hofplein",
+    "cls": "t naam fit",
+    "fontSize": 17,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     12,
+     262,
+     96,
+     20
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "Bekijk parkeren",
+    "cls": "abs cta",
+    "fontSize": 13,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     10,
+     521,
+     100,
+     51
+    ],
+    "hitsCta": false
+   }
+  ]
+ },
+ "Hofplein_restaurant_300x250_v1": {
+  "locatie": "Hofplein",
+  "doelgroep": "restaurant",
+  "formaat": "300x250",
+  "w": 300,
+  "h": 250,
+  "tekst": {
+   "kop": "Parkeer in de buurt",
+   "sub": "Uit eten in Rotterdam? Parkeer bij Hofplein, zonder zoeken.",
+   "cta": "Bekijk parkeren"
+  },
+  "fonts": [
+   "400",
+   "700"
+  ],
+  "text": [
+   {
+    "text": "Parkeer in de buurt",
+    "cls": "t kop",
+    "fontSize": 26,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     20,
+     82,
+     260,
+     30
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "Uit eten in Rotterdam? Parkeer bij Hofplein, zonder zoeken.",
+    "cls": "sub",
+    "fontSize": 15,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     20,
+     120,
+     230,
+     41
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "Bekijk parkeren",
+    "cls": "abs cta",
+    "fontSize": 15,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     20,
+     189,
+     145,
+     35
+    ],
+    "hitsCta": false
+   }
+  ]
+ },
+ "Hofplein_restaurant_500x500_v1": {
+  "locatie": "Hofplein",
+  "doelgroep": "restaurant",
+  "formaat": "500x500",
+  "w": 500,
+  "h": 500,
+  "tekst": {
+   "kop": [
+    "Avondje uit",
+    "in Rotterdam?"
+   ],
+   "sub": "Parkeer in de buurt, zonder zoeken.",
+   "naam": "Hofplein, Rotterdam",
+   "cta": "Bekijk parkeren"
+  },
+  "fonts": [
+   "400",
+   "700"
+  ],
+  "text": [
+   {
+    "text": "Avondje uit",
+    "cls": "t kop",
+    "fontSize": 40,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     36,
+     172,
+     430,
+     45
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "in Rotterdam?",
+    "cls": "t kop",
+    "fontSize": 40,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     36,
+     217,
+     430,
+     45
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "Parkeer in de buurt, zonder zoeken.",
+    "cls": "sub",
+    "fontSize": 21,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     36,
+     278,
+     360,
+     28
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "Hofplein, Rotterdam",
+    "cls": "t naam",
+    "fontSize": 21,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     36,
+     320,
+     430,
+     24
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "Bekijk parkeren",
+    "cls": "abs cta",
+    "fontSize": 20,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     36,
+     408,
+     194,
+     48
+    ],
+    "hitsCta": false
+   }
+  ]
+ },
+ "Plantage_hotel_120x60_v1": {
+  "locatie": "Plantage",
+  "doelgroep": "hotel",
+  "formaat": "120x60",
+  "w": 120,
+  "h": 60,
+  "tekst": {
+   "naam": "Plantage",
+   "cta": "Reserveer"
+  },
+  "fonts": [
+   "700"
+  ],
+  "text": [
+   {
+    "text": "Plantage",
+    "cls": "abs t naam fit",
+    "fontSize": 14,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     46,
+     9,
+     60,
+     16
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "Reserveer",
+    "cls": "abs cta fit",
+    "fontSize": 11,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     46,
+     31,
+     66,
+     19
+    ],
+    "hitsCta": false
+   }
+  ]
+ },
+ "Plantage_hotel_468x60_v1": {
+  "locatie": "Plantage",
+  "doelgroep": "hotel",
+  "formaat": "468x60",
+  "w": 468,
+  "h": 60,
+  "tekst": {
+   "kop": "Zeker van je parkeerplek",
+   "sub": "Plantage, Amsterdam",
+   "cta": "Reserveer nu"
+  },
+  "fonts": [
+   "700"
+  ],
+  "text": [
+   {
+    "text": "Zeker van je parkeerplek",
+    "cls": "t kop",
+    "fontSize": 16,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     150,
+     11,
+     189,
+     18
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "Plantage, Amsterdam",
+    "cls": "t naam",
+    "fontSize": 14,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     150,
+     32,
+     189,
+     16
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "Reserveer nu",
+    "cls": "abs cta",
+    "fontSize": 14,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     344,
+     16,
+     112,
+     28
+    ],
+    "hitsCta": false
+   }
+  ]
+ },
+ "Plantage_hotel_728x90_v1": {
+  "locatie": "Plantage",
+  "doelgroep": "hotel",
+  "formaat": "728x90",
+  "w": 728,
+  "h": 90,
+  "tekst": {
+   "kop": "Zeker van je plek tijdens je verblijf",
+   "sub": "Parkeren bij Plantage, Amsterdam",
+   "cta": "Reserveer nu"
+  },
+  "fonts": [
+   "700"
+  ],
+  "text": [
+   {
+    "text": "Zeker van je plek tijdens je verblijf",
+    "cls": "t kop",
+    "fontSize": 20,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     204,
+     18,
+     329,
+     23
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "Parkeren bij Plantage, Amsterdam",
+    "cls": "t naam",
+    "fontSize": 16,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     204,
+     46,
+     329,
+     18
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "Reserveer nu",
+    "cls": "abs cta",
+    "fontSize": 16,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     577,
+     26,
+     133,
+     36
+    ],
+    "hitsCta": false
+   }
+  ]
+ },
+ "Plantage_hotel_120x600_v1": {
+  "locatie": "Plantage",
+  "doelgroep": "hotel",
+  "formaat": "120x600",
+  "w": 120,
+  "h": 600,
+  "tekst": {
+   "kop": [
+    "Met de",
+    "auto naar",
+    "je hotel?"
+   ],
+   "sub": [
+    "Zeker van",
+    "je plek bij"
+   ],
+   "naam": "Plantage",
+   "cta": "Reserveer nu"
+  },
+  "fonts": [
+   "400",
+   "700"
+  ],
+  "text": [
+   {
+    "text": "Met de",
+    "cls": "t kop",
+    "fontSize": 19,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     12,
+     140,
+     96,
+     23
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "auto naar",
+    "cls": "t kop",
+    "fontSize": 19,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     12,
+     163,
+     96,
+     23
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "je hotel?",
+    "cls": "t kop",
+    "fontSize": 19,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     12,
+     186,
+     96,
+     23
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "Zeker van",
+    "cls": "t sub",
+    "fontSize": 15,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     12,
+     241,
+     96,
+     20
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "je plek bij",
+    "cls": "t sub",
+    "fontSize": 15,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     12,
+     261,
+     96,
+     20
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "Plantage",
+    "cls": "t naam fit",
+    "fontSize": 17,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     12,
+     284,
+     96,
+     20
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "Reserveer nu",
+    "cls": "abs cta",
+    "fontSize": 13,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     10,
+     536,
+     100,
+     36
+    ],
+    "hitsCta": false
+   }
+  ]
+ },
+ "Plantage_hotel_300x250_v1": {
+  "locatie": "Plantage",
+  "doelgroep": "hotel",
+  "formaat": "300x250",
+  "w": 300,
+  "h": 250,
+  "tekst": {
+   "kop": "Zeker van je plek",
+   "sub": "Reserveer vooraf bij Plantage in Amsterdam.",
+   "cta": "Reserveer nu"
+  },
+  "fonts": [
+   "400",
+   "700"
+  ],
+  "text": [
+   {
+    "text": "Zeker van je plek",
+    "cls": "t kop",
+    "fontSize": 26,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     20,
+     82,
+     260,
+     30
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "Reserveer vooraf bij Plantage in Amsterdam.",
+    "cls": "sub",
+    "fontSize": 15,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     20,
+     120,
+     230,
+     41
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "Reserveer nu",
+    "cls": "abs cta",
+    "fontSize": 15,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     20,
+     189,
+     126,
+     35
+    ],
+    "hitsCta": false
+   }
+  ]
+ },
+ "Plantage_hotel_500x500_v1": {
+  "locatie": "Plantage",
+  "doelgroep": "hotel",
+  "formaat": "500x500",
+  "w": 500,
+  "h": 500,
+  "tekst": {
+   "kop": [
+    "Met de auto",
+    "naar je hotel?"
+   ],
+   "sub": "Zeker van je plek tijdens je verblijf.",
+   "naam": "Plantage, Amsterdam",
+   "cta": "Reserveer je plek"
+  },
+  "fonts": [
+   "400",
+   "700"
+  ],
+  "text": [
+   {
+    "text": "Met de auto",
+    "cls": "t kop",
+    "fontSize": 40,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     36,
+     172,
+     430,
+     45
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "naar je hotel?",
+    "cls": "t kop",
+    "fontSize": 40,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     36,
+     217,
+     430,
+     45
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "Zeker van je plek tijdens je verblijf.",
+    "cls": "sub",
+    "fontSize": 21,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     36,
+     278,
+     360,
+     28
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "Plantage, Amsterdam",
+    "cls": "t naam",
+    "fontSize": 21,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     36,
+     320,
+     430,
+     24
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "Reserveer je plek",
+    "cls": "abs cta",
+    "fontSize": 20,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     36,
+     408,
+     210,
+     48
+    ],
+    "hitsCta": false
+   }
+  ]
+ },
+ "Plantage_restaurant_120x60_v1": {
+  "locatie": "Plantage",
+  "doelgroep": "restaurant",
+  "formaat": "120x60",
+  "w": 120,
+  "h": 60,
+  "tekst": {
+   "naam": "Plantage",
+   "cta": "Bekijk"
+  },
+  "fonts": [
+   "700"
+  ],
+  "text": [
+   {
+    "text": "Plantage",
+    "cls": "abs t naam fit",
+    "fontSize": 14,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     46,
+     9,
+     60,
+     16
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "Bekijk",
+    "cls": "abs cta fit",
+    "fontSize": 11,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     46,
+     31,
+     45,
+     19
+    ],
+    "hitsCta": false
+   }
+  ]
+ },
+ "Plantage_restaurant_468x60_v1": {
+  "locatie": "Plantage",
+  "doelgroep": "restaurant",
+  "formaat": "468x60",
+  "w": 468,
+  "h": 60,
+  "tekst": {
+   "kop": "Parkeer in de buurt",
+   "sub": "Plantage, Amsterdam",
+   "cta": "Bekijk parkeren"
+  },
+  "fonts": [
+   "700"
+  ],
+  "text": [
+   {
+    "text": "Parkeer in de buurt",
+    "cls": "t kop",
+    "fontSize": 16,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     150,
+     11,
+     147,
+     18
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "Plantage, Amsterdam",
+    "cls": "t naam",
+    "fontSize": 14,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     150,
+     32,
+     147,
+     16
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "Bekijk parkeren",
+    "cls": "abs cta",
+    "fontSize": 14,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     327,
+     16,
+     129,
+     28
+    ],
+    "hitsCta": false
+   }
+  ]
+ },
+ "Plantage_restaurant_728x90_v1": {
+  "locatie": "Plantage",
+  "doelgroep": "restaurant",
+  "formaat": "728x90",
+  "w": 728,
+  "h": 90,
+  "tekst": {
+   "kop": "Avondje uit? Parkeer in de buurt.",
+   "sub": "Parkeren bij Plantage, Amsterdam",
+   "cta": "Bekijk parkeren"
+  },
+  "fonts": [
+   "700"
+  ],
+  "text": [
+   {
+    "text": "Avondje uit? Parkeer in de buurt.",
+    "cls": "t kop",
+    "fontSize": 20,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     204,
+     18,
+     311,
+     23
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "Parkeren bij Plantage, Amsterdam",
+    "cls": "t naam",
+    "fontSize": 16,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     204,
+     46,
+     311,
+     18
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "Bekijk parkeren",
+    "cls": "abs cta",
+    "fontSize": 16,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     558,
+     26,
+     152,
+     36
+    ],
+    "hitsCta": false
+   }
+  ]
+ },
+ "Plantage_restaurant_120x600_v1": {
+  "locatie": "Plantage",
+  "doelgroep": "restaurant",
+  "formaat": "120x600",
+  "w": 120,
+  "h": 600,
+  "tekst": {
+   "kop": [
+    "Avondje",
+    "uit?"
+   ],
+   "sub": [
+    "Parkeer in",
+    "de buurt bij"
+   ],
+   "naam": "Plantage",
+   "cta": "Bekijk parkeren"
+  },
+  "fonts": [
+   "400",
+   "700"
+  ],
+  "text": [
+   {
+    "text": "Avondje",
+    "cls": "t kop",
+    "fontSize": 19,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     12,
+     140,
+     96,
+     23
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "uit?",
+    "cls": "t kop",
+    "fontSize": 19,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     12,
+     163,
+     96,
+     23
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "Parkeer in",
+    "cls": "t sub",
+    "fontSize": 15,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     12,
+     219,
+     96,
+     20
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "de buurt bij",
+    "cls": "t sub",
+    "fontSize": 15,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     12,
+     238,
+     96,
+     20
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "Plantage",
+    "cls": "t naam fit",
+    "fontSize": 17,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     12,
+     262,
+     96,
+     20
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "Bekijk parkeren",
+    "cls": "abs cta",
+    "fontSize": 13,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     10,
+     521,
+     100,
+     51
+    ],
+    "hitsCta": false
+   }
+  ]
+ },
+ "Plantage_restaurant_300x250_v1": {
+  "locatie": "Plantage",
+  "doelgroep": "restaurant",
+  "formaat": "300x250",
+  "w": 300,
+  "h": 250,
+  "tekst": {
+   "kop": "Parkeer in de buurt",
+   "sub": "Uit eten in Amsterdam? Parkeer bij Plantage, zonder zoeken.",
+   "cta": "Bekijk parkeren"
+  },
+  "fonts": [
+   "400",
+   "700"
+  ],
+  "text": [
+   {
+    "text": "Parkeer in de buurt",
+    "cls": "t kop",
+    "fontSize": 26,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     20,
+     82,
+     260,
+     30
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "Uit eten in Amsterdam? Parkeer bij Plantage, zonder zoeken.",
+    "cls": "sub",
+    "fontSize": 15,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     20,
+     120,
+     230,
+     41
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "Bekijk parkeren",
+    "cls": "abs cta",
+    "fontSize": 15,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     20,
+     189,
+     145,
+     35
+    ],
+    "hitsCta": false
+   }
+  ]
+ },
+ "Plantage_restaurant_500x500_v1": {
+  "locatie": "Plantage",
+  "doelgroep": "restaurant",
+  "formaat": "500x500",
+  "w": 500,
+  "h": 500,
+  "tekst": {
+   "kop": [
+    "Avondje uit",
+    "in Amsterdam?"
+   ],
+   "sub": "Parkeer in de buurt, zonder zoeken.",
+   "naam": "Plantage, Amsterdam",
+   "cta": "Bekijk parkeren"
+  },
+  "fonts": [
+   "400",
+   "700"
+  ],
+  "text": [
+   {
+    "text": "Avondje uit",
+    "cls": "t kop",
+    "fontSize": 40,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     36,
+     172,
+     430,
+     45
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "in Amsterdam?",
+    "cls": "t kop",
+    "fontSize": 40,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     36,
+     217,
+     430,
+     45
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "Parkeer in de buurt, zonder zoeken.",
+    "cls": "sub",
+    "fontSize": 21,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     36,
+     278,
+     360,
+     28
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "Plantage, Amsterdam",
+    "cls": "t naam",
+    "fontSize": 21,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     36,
+     320,
+     430,
+     24
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "Bekijk parkeren",
+    "cls": "abs cta",
+    "fontSize": 20,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     36,
+     408,
+     194,
+     48
+    ],
+    "hitsCta": false
+   }
+  ]
+ },
+ "Cruquius_hotel_120x60_v1": {
+  "locatie": "Cruquius",
+  "doelgroep": "hotel",
+  "formaat": "120x60",
+  "w": 120,
+  "h": 60,
+  "tekst": {
+   "naam": "Cruquius",
+   "cta": "Reserveer"
+  },
+  "fonts": [
+   "700"
+  ],
+  "text": [
+   {
+    "text": "Cruquius",
+    "cls": "abs t naam fit",
+    "fontSize": 14,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     46,
+     9,
+     59,
+     16
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "Reserveer",
+    "cls": "abs cta fit",
+    "fontSize": 11,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     46,
+     31,
+     66,
+     19
+    ],
+    "hitsCta": false
+   }
+  ]
+ },
+ "Cruquius_hotel_468x60_v1": {
+  "locatie": "Cruquius",
+  "doelgroep": "hotel",
+  "formaat": "468x60",
+  "w": 468,
+  "h": 60,
+  "tekst": {
+   "kop": "Zeker van je parkeerplek",
+   "sub": "Cruquius, Amsterdam",
+   "cta": "Reserveer nu"
+  },
+  "fonts": [
+   "700"
+  ],
+  "text": [
+   {
+    "text": "Zeker van je parkeerplek",
+    "cls": "t kop",
+    "fontSize": 16,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     150,
+     11,
+     189,
+     18
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "Cruquius, Amsterdam",
+    "cls": "t naam",
+    "fontSize": 14,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     150,
+     32,
+     189,
+     16
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "Reserveer nu",
+    "cls": "abs cta",
+    "fontSize": 14,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     344,
+     16,
+     112,
+     28
+    ],
+    "hitsCta": false
+   }
+  ]
+ },
+ "Cruquius_hotel_728x90_v1": {
+  "locatie": "Cruquius",
+  "doelgroep": "hotel",
+  "formaat": "728x90",
+  "w": 728,
+  "h": 90,
+  "tekst": {
+   "kop": "Zeker van je plek tijdens je verblijf",
+   "sub": "Parkeren bij Cruquius, Amsterdam",
+   "cta": "Reserveer nu"
+  },
+  "fonts": [
+   "700"
+  ],
+  "text": [
+   {
+    "text": "Zeker van je plek tijdens je verblijf",
+    "cls": "t kop",
+    "fontSize": 20,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     204,
+     18,
+     329,
+     23
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "Parkeren bij Cruquius, Amsterdam",
+    "cls": "t naam",
+    "fontSize": 16,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     204,
+     46,
+     329,
+     18
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "Reserveer nu",
+    "cls": "abs cta",
+    "fontSize": 16,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     577,
+     26,
+     133,
+     36
+    ],
+    "hitsCta": false
+   }
+  ]
+ },
+ "Cruquius_hotel_120x600_v1": {
+  "locatie": "Cruquius",
+  "doelgroep": "hotel",
+  "formaat": "120x600",
+  "w": 120,
+  "h": 600,
+  "tekst": {
+   "kop": [
+    "Met de",
+    "auto naar",
+    "je hotel?"
+   ],
+   "sub": [
+    "Zeker van",
+    "je plek bij"
+   ],
+   "naam": "Cruquius",
+   "cta": "Reserveer nu"
+  },
+  "fonts": [
+   "400",
+   "700"
+  ],
+  "text": [
+   {
+    "text": "Met de",
+    "cls": "t kop",
+    "fontSize": 19,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     12,
+     140,
+     96,
+     23
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "auto naar",
+    "cls": "t kop",
+    "fontSize": 19,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     12,
+     163,
+     96,
+     23
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "je hotel?",
+    "cls": "t kop",
+    "fontSize": 19,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     12,
+     186,
+     96,
+     23
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "Zeker van",
+    "cls": "t sub",
+    "fontSize": 15,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     12,
+     241,
+     96,
+     20
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "je plek bij",
+    "cls": "t sub",
+    "fontSize": 15,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     12,
+     261,
+     96,
+     20
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "Cruquius",
+    "cls": "t naam fit",
+    "fontSize": 17,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     12,
+     284,
+     96,
+     20
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "Reserveer nu",
+    "cls": "abs cta",
+    "fontSize": 13,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     10,
+     536,
+     100,
+     36
+    ],
+    "hitsCta": false
+   }
+  ]
+ },
+ "Cruquius_hotel_300x250_v1": {
+  "locatie": "Cruquius",
+  "doelgroep": "hotel",
+  "formaat": "300x250",
+  "w": 300,
+  "h": 250,
+  "tekst": {
+   "kop": "Zeker van je plek",
+   "sub": "Reserveer vooraf bij Cruquius, overdekt in Amsterdam.",
+   "cta": "Reserveer nu"
+  },
+  "fonts": [
+   "400",
+   "700"
+  ],
+  "text": [
+   {
+    "text": "Zeker van je plek",
+    "cls": "t kop",
+    "fontSize": 26,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     20,
+     82,
+     260,
+     30
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "Reserveer vooraf bij Cruquius, overdekt in Amsterdam.",
+    "cls": "sub",
+    "fontSize": 15,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     20,
+     120,
+     230,
+     41
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "Reserveer nu",
+    "cls": "abs cta",
+    "fontSize": 15,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     20,
+     189,
+     126,
+     35
+    ],
+    "hitsCta": false
+   }
+  ]
+ },
+ "Cruquius_hotel_500x500_v1": {
+  "locatie": "Cruquius",
+  "doelgroep": "hotel",
+  "formaat": "500x500",
+  "w": 500,
+  "h": 500,
+  "tekst": {
+   "kop": [
+    "Met de auto",
+    "naar je hotel?"
+   ],
+   "sub": "Zeker van je plek tijdens je verblijf.",
+   "naam": "Cruquius, Amsterdam",
+   "cta": "Reserveer je plek"
+  },
+  "fonts": [
+   "400",
+   "700"
+  ],
+  "text": [
+   {
+    "text": "Met de auto",
+    "cls": "t kop",
+    "fontSize": 40,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     36,
+     172,
+     430,
+     45
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "naar je hotel?",
+    "cls": "t kop",
+    "fontSize": 40,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     36,
+     217,
+     430,
+     45
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "Zeker van je plek tijdens je verblijf.",
+    "cls": "sub",
+    "fontSize": 21,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     36,
+     278,
+     360,
+     28
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "Cruquius, Amsterdam",
+    "cls": "t naam",
+    "fontSize": 21,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     36,
+     320,
+     430,
+     24
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "Reserveer je plek",
+    "cls": "abs cta",
+    "fontSize": 20,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     36,
+     408,
+     210,
+     48
+    ],
+    "hitsCta": false
+   }
+  ]
+ },
+ "Cruquius_restaurant_120x60_v1": {
+  "locatie": "Cruquius",
+  "doelgroep": "restaurant",
+  "formaat": "120x60",
+  "w": 120,
+  "h": 60,
+  "tekst": {
+   "naam": "Cruquius",
+   "cta": "Bekijk"
+  },
+  "fonts": [
+   "700"
+  ],
+  "text": [
+   {
+    "text": "Cruquius",
+    "cls": "abs t naam fit",
+    "fontSize": 14,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     46,
+     9,
+     59,
+     16
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "Bekijk",
+    "cls": "abs cta fit",
+    "fontSize": 11,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     46,
+     31,
+     45,
+     19
+    ],
+    "hitsCta": false
+   }
+  ]
+ },
+ "Cruquius_restaurant_468x60_v1": {
+  "locatie": "Cruquius",
+  "doelgroep": "restaurant",
+  "formaat": "468x60",
+  "w": 468,
+  "h": 60,
+  "tekst": {
+   "kop": "Parkeer in de buurt",
+   "sub": "Cruquius, Amsterdam",
+   "cta": "Bekijk parkeren"
+  },
+  "fonts": [
+   "700"
+  ],
+  "text": [
+   {
+    "text": "Parkeer in de buurt",
+    "cls": "t kop",
+    "fontSize": 16,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     150,
+     11,
+     147,
+     18
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "Cruquius, Amsterdam",
+    "cls": "t naam",
+    "fontSize": 14,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     150,
+     32,
+     147,
+     16
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "Bekijk parkeren",
+    "cls": "abs cta",
+    "fontSize": 14,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     327,
+     16,
+     129,
+     28
+    ],
+    "hitsCta": false
+   }
+  ]
+ },
+ "Cruquius_restaurant_728x90_v1": {
+  "locatie": "Cruquius",
+  "doelgroep": "restaurant",
+  "formaat": "728x90",
+  "w": 728,
+  "h": 90,
+  "tekst": {
+   "kop": "Avondje uit? Parkeer in de buurt.",
+   "sub": "Parkeren bij Cruquius, Amsterdam",
+   "cta": "Bekijk parkeren"
+  },
+  "fonts": [
+   "700"
+  ],
+  "text": [
+   {
+    "text": "Avondje uit? Parkeer in de buurt.",
+    "cls": "t kop",
+    "fontSize": 20,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     204,
+     18,
+     311,
+     23
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "Parkeren bij Cruquius, Amsterdam",
+    "cls": "t naam",
+    "fontSize": 16,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     204,
+     46,
+     311,
+     18
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "Bekijk parkeren",
+    "cls": "abs cta",
+    "fontSize": 16,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     558,
+     26,
+     152,
+     36
+    ],
+    "hitsCta": false
+   }
+  ]
+ },
+ "Cruquius_restaurant_120x600_v1": {
+  "locatie": "Cruquius",
+  "doelgroep": "restaurant",
+  "formaat": "120x600",
+  "w": 120,
+  "h": 600,
+  "tekst": {
+   "kop": [
+    "Avondje",
+    "uit?"
+   ],
+   "sub": [
+    "Parkeer in",
+    "de buurt bij"
+   ],
+   "naam": "Cruquius",
+   "cta": "Bekijk parkeren"
+  },
+  "fonts": [
+   "400",
+   "700"
+  ],
+  "text": [
+   {
+    "text": "Avondje",
+    "cls": "t kop",
+    "fontSize": 19,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     12,
+     140,
+     96,
+     23
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "uit?",
+    "cls": "t kop",
+    "fontSize": 19,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     12,
+     163,
+     96,
+     23
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "Parkeer in",
+    "cls": "t sub",
+    "fontSize": 15,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     12,
+     219,
+     96,
+     20
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "de buurt bij",
+    "cls": "t sub",
+    "fontSize": 15,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     12,
+     238,
+     96,
+     20
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "Cruquius",
+    "cls": "t naam fit",
+    "fontSize": 17,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     12,
+     262,
+     96,
+     20
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "Bekijk parkeren",
+    "cls": "abs cta",
+    "fontSize": 13,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     10,
+     521,
+     100,
+     51
+    ],
+    "hitsCta": false
+   }
+  ]
+ },
+ "Cruquius_restaurant_300x250_v1": {
+  "locatie": "Cruquius",
+  "doelgroep": "restaurant",
+  "formaat": "300x250",
+  "w": 300,
+  "h": 250,
+  "tekst": {
+   "kop": "Parkeer in de buurt",
+   "sub": "Uit eten in Amsterdam? Parkeer bij Cruquius, zonder zoeken.",
+   "cta": "Bekijk parkeren"
+  },
+  "fonts": [
+   "400",
+   "700"
+  ],
+  "text": [
+   {
+    "text": "Parkeer in de buurt",
+    "cls": "t kop",
+    "fontSize": 26,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     20,
+     82,
+     260,
+     30
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "Uit eten in Amsterdam? Parkeer bij Cruquius, zonder zoeken.",
+    "cls": "sub",
+    "fontSize": 15,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     20,
+     120,
+     230,
+     41
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "Bekijk parkeren",
+    "cls": "abs cta",
+    "fontSize": 15,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     20,
+     189,
+     145,
+     35
+    ],
+    "hitsCta": false
+   }
+  ]
+ },
+ "Cruquius_restaurant_500x500_v1": {
+  "locatie": "Cruquius",
+  "doelgroep": "restaurant",
+  "formaat": "500x500",
+  "w": 500,
+  "h": 500,
+  "tekst": {
+   "kop": [
+    "Avondje uit",
+    "in Amsterdam?"
+   ],
+   "sub": "Parkeer in de buurt, zonder zoeken.",
+   "naam": "Cruquius, Amsterdam",
+   "cta": "Bekijk parkeren"
+  },
+  "fonts": [
+   "400",
+   "700"
+  ],
+  "text": [
+   {
+    "text": "Avondje uit",
+    "cls": "t kop",
+    "fontSize": 40,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     36,
+     172,
+     430,
+     45
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "in Amsterdam?",
+    "cls": "t kop",
+    "fontSize": 40,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     36,
+     217,
+     430,
+     45
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "Parkeer in de buurt, zonder zoeken.",
+    "cls": "sub",
+    "fontSize": 21,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     36,
+     278,
+     360,
+     28
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "Cruquius, Amsterdam",
+    "cls": "t naam",
+    "fontSize": 21,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     36,
+     320,
+     430,
+     24
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "Bekijk parkeren",
+    "cls": "abs cta",
+    "fontSize": 20,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     36,
+     408,
+     194,
+     48
+    ],
+    "hitsCta": false
+   }
+  ]
+ },
+ "Evoluon_hotel_120x60_v1": {
+  "locatie": "Evoluon",
+  "doelgroep": "hotel",
+  "formaat": "120x60",
+  "w": 120,
+  "h": 60,
+  "tekst": {
+   "naam": "Evoluon",
+   "cta": "Reserveer"
+  },
+  "fonts": [
+   "700"
+  ],
+  "text": [
+   {
+    "text": "Evoluon",
+    "cls": "abs t naam fit",
+    "fontSize": 14,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     46,
+     9,
+     54,
+     16
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "Reserveer",
+    "cls": "abs cta fit",
+    "fontSize": 11,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     46,
+     31,
+     66,
+     19
+    ],
+    "hitsCta": false
+   }
+  ]
+ },
+ "Evoluon_hotel_468x60_v1": {
+  "locatie": "Evoluon",
+  "doelgroep": "hotel",
+  "formaat": "468x60",
+  "w": 468,
+  "h": 60,
+  "tekst": {
+   "kop": "Zeker van je parkeerplek",
+   "sub": "Evoluon, Eindhoven",
+   "cta": "Reserveer nu"
+  },
+  "fonts": [
+   "700"
+  ],
+  "text": [
+   {
+    "text": "Zeker van je parkeerplek",
+    "cls": "t kop",
+    "fontSize": 16,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     150,
+     11,
+     189,
+     18
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "Evoluon, Eindhoven",
+    "cls": "t naam",
+    "fontSize": 14,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     150,
+     32,
+     189,
+     16
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "Reserveer nu",
+    "cls": "abs cta",
+    "fontSize": 14,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     344,
+     16,
+     112,
+     28
+    ],
+    "hitsCta": false
+   }
+  ]
+ },
+ "Evoluon_hotel_728x90_v1": {
+  "locatie": "Evoluon",
+  "doelgroep": "hotel",
+  "formaat": "728x90",
+  "w": 728,
+  "h": 90,
+  "tekst": {
+   "kop": "Zeker van je plek tijdens je verblijf",
+   "sub": "Parkeren bij Evoluon, Eindhoven",
+   "cta": "Reserveer nu"
+  },
+  "fonts": [
+   "700"
+  ],
+  "text": [
+   {
+    "text": "Zeker van je plek tijdens je verblijf",
+    "cls": "t kop",
+    "fontSize": 20,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     204,
+     18,
+     329,
+     23
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "Parkeren bij Evoluon, Eindhoven",
+    "cls": "t naam",
+    "fontSize": 16,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     204,
+     46,
+     329,
+     18
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "Reserveer nu",
+    "cls": "abs cta",
+    "fontSize": 16,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     577,
+     26,
+     133,
+     36
+    ],
+    "hitsCta": false
+   }
+  ]
+ },
+ "Evoluon_hotel_120x600_v1": {
+  "locatie": "Evoluon",
+  "doelgroep": "hotel",
+  "formaat": "120x600",
+  "w": 120,
+  "h": 600,
+  "tekst": {
+   "kop": [
+    "Met de",
+    "auto naar",
+    "je hotel?"
+   ],
+   "sub": [
+    "Zeker van",
+    "je plek bij"
+   ],
+   "naam": "Evoluon",
+   "cta": "Reserveer nu"
+  },
+  "fonts": [
+   "400",
+   "700"
+  ],
+  "text": [
+   {
+    "text": "Met de",
+    "cls": "t kop",
+    "fontSize": 19,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     12,
+     140,
+     96,
+     23
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "auto naar",
+    "cls": "t kop",
+    "fontSize": 19,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     12,
+     163,
+     96,
+     23
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "je hotel?",
+    "cls": "t kop",
+    "fontSize": 19,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     12,
+     186,
+     96,
+     23
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "Zeker van",
+    "cls": "t sub",
+    "fontSize": 15,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     12,
+     241,
+     96,
+     20
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "je plek bij",
+    "cls": "t sub",
+    "fontSize": 15,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     12,
+     261,
+     96,
+     20
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "Evoluon",
+    "cls": "t naam fit",
+    "fontSize": 17,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     12,
+     284,
+     96,
+     20
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "Reserveer nu",
+    "cls": "abs cta",
+    "fontSize": 13,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     10,
+     536,
+     100,
+     36
+    ],
+    "hitsCta": false
+   }
+  ]
+ },
+ "Evoluon_hotel_300x250_v1": {
+  "locatie": "Evoluon",
+  "doelgroep": "hotel",
+  "formaat": "300x250",
+  "w": 300,
+  "h": 250,
+  "tekst": {
+   "kop": "Zeker van je plek",
+   "sub": "Reserveer vooraf bij Evoluon in Eindhoven.",
+   "cta": "Reserveer nu"
+  },
+  "fonts": [
+   "400",
+   "700"
+  ],
+  "text": [
+   {
+    "text": "Zeker van je plek",
+    "cls": "t kop",
+    "fontSize": 26,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     20,
+     82,
+     260,
+     30
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "Reserveer vooraf bij Evoluon in Eindhoven.",
+    "cls": "sub",
+    "fontSize": 15,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     20,
+     120,
+     230,
+     41
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "Reserveer nu",
+    "cls": "abs cta",
+    "fontSize": 15,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     20,
+     189,
+     126,
+     35
+    ],
+    "hitsCta": false
+   }
+  ]
+ },
+ "Evoluon_hotel_500x500_v1": {
+  "locatie": "Evoluon",
+  "doelgroep": "hotel",
+  "formaat": "500x500",
+  "w": 500,
+  "h": 500,
+  "tekst": {
+   "kop": [
+    "Met de auto",
+    "naar je hotel?"
+   ],
+   "sub": "Zeker van je plek tijdens je verblijf.",
+   "naam": "Evoluon, Eindhoven",
+   "cta": "Reserveer je plek"
+  },
+  "fonts": [
+   "400",
+   "700"
+  ],
+  "text": [
+   {
+    "text": "Met de auto",
+    "cls": "t kop",
+    "fontSize": 40,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     36,
+     172,
+     430,
+     45
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "naar je hotel?",
+    "cls": "t kop",
+    "fontSize": 40,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     36,
+     217,
+     430,
+     45
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "Zeker van je plek tijdens je verblijf.",
+    "cls": "sub",
+    "fontSize": 21,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     36,
+     278,
+     360,
+     28
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "Evoluon, Eindhoven",
+    "cls": "t naam",
+    "fontSize": 21,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     36,
+     320,
+     430,
+     24
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "Reserveer je plek",
+    "cls": "abs cta",
+    "fontSize": 20,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     36,
+     408,
+     210,
+     48
+    ],
+    "hitsCta": false
+   }
+  ]
+ },
+ "Evoluon_restaurant_120x60_v1": {
+  "locatie": "Evoluon",
+  "doelgroep": "restaurant",
+  "formaat": "120x60",
+  "w": 120,
+  "h": 60,
+  "tekst": {
+   "naam": "Evoluon",
+   "cta": "Bekijk"
+  },
+  "fonts": [
+   "700"
+  ],
+  "text": [
+   {
+    "text": "Evoluon",
+    "cls": "abs t naam fit",
+    "fontSize": 14,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     46,
+     9,
+     54,
+     16
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "Bekijk",
+    "cls": "abs cta fit",
+    "fontSize": 11,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     46,
+     31,
+     45,
+     19
+    ],
+    "hitsCta": false
+   }
+  ]
+ },
+ "Evoluon_restaurant_468x60_v1": {
+  "locatie": "Evoluon",
+  "doelgroep": "restaurant",
+  "formaat": "468x60",
+  "w": 468,
+  "h": 60,
+  "tekst": {
+   "kop": "Parkeer in de buurt",
+   "sub": "Evoluon, Eindhoven",
+   "cta": "Bekijk parkeren"
+  },
+  "fonts": [
+   "700"
+  ],
+  "text": [
+   {
+    "text": "Parkeer in de buurt",
+    "cls": "t kop",
+    "fontSize": 16,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     150,
+     11,
+     147,
+     18
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "Evoluon, Eindhoven",
+    "cls": "t naam",
+    "fontSize": 14,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     150,
+     32,
+     147,
+     16
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "Bekijk parkeren",
+    "cls": "abs cta",
+    "fontSize": 14,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     327,
+     16,
+     129,
+     28
+    ],
+    "hitsCta": false
+   }
+  ]
+ },
+ "Evoluon_restaurant_728x90_v1": {
+  "locatie": "Evoluon",
+  "doelgroep": "restaurant",
+  "formaat": "728x90",
+  "w": 728,
+  "h": 90,
+  "tekst": {
+   "kop": "Avondje uit? Parkeer in de buurt.",
+   "sub": "Parkeren bij Evoluon, Eindhoven",
+   "cta": "Bekijk parkeren"
+  },
+  "fonts": [
+   "700"
+  ],
+  "text": [
+   {
+    "text": "Avondje uit? Parkeer in de buurt.",
+    "cls": "t kop",
+    "fontSize": 20,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     204,
+     18,
+     311,
+     23
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "Parkeren bij Evoluon, Eindhoven",
+    "cls": "t naam",
+    "fontSize": 16,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     204,
+     46,
+     311,
+     18
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "Bekijk parkeren",
+    "cls": "abs cta",
+    "fontSize": 16,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     558,
+     26,
+     152,
+     36
+    ],
+    "hitsCta": false
+   }
+  ]
+ },
+ "Evoluon_restaurant_120x600_v1": {
+  "locatie": "Evoluon",
+  "doelgroep": "restaurant",
+  "formaat": "120x600",
+  "w": 120,
+  "h": 600,
+  "tekst": {
+   "kop": [
+    "Avondje",
+    "uit?"
+   ],
+   "sub": [
+    "Parkeer in",
+    "de buurt bij"
+   ],
+   "naam": "Evoluon",
+   "cta": "Bekijk parkeren"
+  },
+  "fonts": [
+   "400",
+   "700"
+  ],
+  "text": [
+   {
+    "text": "Avondje",
+    "cls": "t kop",
+    "fontSize": 19,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     12,
+     140,
+     96,
+     23
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "uit?",
+    "cls": "t kop",
+    "fontSize": 19,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     12,
+     163,
+     96,
+     23
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "Parkeer in",
+    "cls": "t sub",
+    "fontSize": 15,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     12,
+     219,
+     96,
+     20
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "de buurt bij",
+    "cls": "t sub",
+    "fontSize": 15,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     12,
+     238,
+     96,
+     20
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "Evoluon",
+    "cls": "t naam fit",
+    "fontSize": 17,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     12,
+     262,
+     96,
+     20
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "Bekijk parkeren",
+    "cls": "abs cta",
+    "fontSize": 13,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     10,
+     521,
+     100,
+     51
+    ],
+    "hitsCta": false
+   }
+  ]
+ },
+ "Evoluon_restaurant_300x250_v1": {
+  "locatie": "Evoluon",
+  "doelgroep": "restaurant",
+  "formaat": "300x250",
+  "w": 300,
+  "h": 250,
+  "tekst": {
+   "kop": "Parkeer in de buurt",
+   "sub": "Uit eten in Eindhoven? Parkeer bij Evoluon, zonder zoeken.",
+   "cta": "Bekijk parkeren"
+  },
+  "fonts": [
+   "400",
+   "700"
+  ],
+  "text": [
+   {
+    "text": "Parkeer in de buurt",
+    "cls": "t kop",
+    "fontSize": 26,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     20,
+     82,
+     260,
+     30
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "Uit eten in Eindhoven? Parkeer bij Evoluon, zonder zoeken.",
+    "cls": "sub",
+    "fontSize": 15,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     20,
+     120,
+     230,
+     41
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "Bekijk parkeren",
+    "cls": "abs cta",
+    "fontSize": 15,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     20,
+     189,
+     145,
+     35
+    ],
+    "hitsCta": false
+   }
+  ]
+ },
+ "Evoluon_restaurant_500x500_v1": {
+  "locatie": "Evoluon",
+  "doelgroep": "restaurant",
+  "formaat": "500x500",
+  "w": 500,
+  "h": 500,
+  "tekst": {
+   "kop": [
+    "Avondje uit",
+    "in Eindhoven?"
+   ],
+   "sub": "Parkeer in de buurt, zonder zoeken.",
+   "naam": "Evoluon, Eindhoven",
+   "cta": "Bekijk parkeren"
+  },
+  "fonts": [
+   "400",
+   "700"
+  ],
+  "text": [
+   {
+    "text": "Avondje uit",
+    "cls": "t kop",
+    "fontSize": 40,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     36,
+     172,
+     430,
+     45
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "in Eindhoven?",
+    "cls": "t kop",
+    "fontSize": 40,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     36,
+     217,
+     430,
+     45
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "Parkeer in de buurt, zonder zoeken.",
+    "cls": "sub",
+    "fontSize": 21,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     36,
+     278,
+     360,
+     28
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "Evoluon, Eindhoven",
+    "cls": "t naam",
+    "fontSize": 21,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     36,
+     320,
+     430,
+     24
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "Bekijk parkeren",
+    "cls": "abs cta",
+    "fontSize": 20,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     36,
+     408,
+     194,
+     48
+    ],
+    "hitsCta": false
+   }
+  ]
+ },
+ "DLL_hotel_120x60_v1": {
+  "locatie": "DLL",
+  "doelgroep": "hotel",
+  "formaat": "120x60",
+  "w": 120,
+  "h": 60,
+  "tekst": {
+   "naam": "DLL Garage",
+   "cta": "Reserveer"
+  },
+  "fonts": [
+   "700"
+  ],
+  "text": [
+   {
+    "text": "DLL Garage",
+    "cls": "abs t naam fit",
+    "fontSize": 12.5,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     46,
+     9,
+     69,
+     14
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "Reserveer",
+    "cls": "abs cta fit",
+    "fontSize": 11,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     46,
+     31,
+     66,
+     19
+    ],
+    "hitsCta": false
+   }
+  ]
+ },
+ "DLL_hotel_468x60_v1": {
+  "locatie": "DLL",
+  "doelgroep": "hotel",
+  "formaat": "468x60",
+  "w": 468,
+  "h": 60,
+  "tekst": {
+   "kop": "Zeker van je parkeerplek",
+   "sub": "DLL Garage, Eindhoven",
+   "cta": "Reserveer nu"
+  },
+  "fonts": [
+   "700"
+  ],
+  "text": [
+   {
+    "text": "Zeker van je parkeerplek",
+    "cls": "t kop",
+    "fontSize": 16,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     150,
+     11,
+     189,
+     18
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "DLL Garage, Eindhoven",
+    "cls": "t naam",
+    "fontSize": 14,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     150,
+     32,
+     189,
+     16
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "Reserveer nu",
+    "cls": "abs cta",
+    "fontSize": 14,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     344,
+     16,
+     112,
+     28
+    ],
+    "hitsCta": false
+   }
+  ]
+ },
+ "DLL_hotel_728x90_v1": {
+  "locatie": "DLL",
+  "doelgroep": "hotel",
+  "formaat": "728x90",
+  "w": 728,
+  "h": 90,
+  "tekst": {
+   "kop": "Zeker van je plek tijdens je verblijf",
+   "sub": "Parkeren bij DLL Garage, Eindhoven",
+   "cta": "Reserveer nu"
+  },
+  "fonts": [
+   "700"
+  ],
+  "text": [
+   {
+    "text": "Zeker van je plek tijdens je verblijf",
+    "cls": "t kop",
+    "fontSize": 20,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     204,
+     18,
+     329,
+     23
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "Parkeren bij DLL Garage, Eindhoven",
+    "cls": "t naam",
+    "fontSize": 16,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     204,
+     46,
+     329,
+     18
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "Reserveer nu",
+    "cls": "abs cta",
+    "fontSize": 16,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     577,
+     26,
+     133,
+     36
+    ],
+    "hitsCta": false
+   }
+  ]
+ },
+ "DLL_hotel_120x600_v1": {
+  "locatie": "DLL",
+  "doelgroep": "hotel",
+  "formaat": "120x600",
+  "w": 120,
+  "h": 600,
+  "tekst": {
+   "kop": [
+    "Met de",
+    "auto naar",
+    "je hotel?"
+   ],
+   "sub": [
+    "Zeker van",
+    "je plek bij"
+   ],
+   "naam": "DLL Garage",
+   "cta": "Reserveer nu"
+  },
+  "fonts": [
+   "400",
+   "700"
+  ],
+  "text": [
+   {
+    "text": "Met de",
+    "cls": "t kop",
+    "fontSize": 19,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     12,
+     140,
+     96,
+     23
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "auto naar",
+    "cls": "t kop",
+    "fontSize": 19,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     12,
+     163,
+     96,
+     23
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "je hotel?",
+    "cls": "t kop",
+    "fontSize": 19,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     12,
+     186,
+     96,
+     23
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "Zeker van",
+    "cls": "t sub",
+    "fontSize": 15,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     12,
+     241,
+     96,
+     20
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "je plek bij",
+    "cls": "t sub",
+    "fontSize": 15,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     12,
+     261,
+     96,
+     20
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "DLL Garage",
+    "cls": "t naam fit",
+    "fontSize": 17,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     12,
+     284,
+     96,
+     20
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "Reserveer nu",
+    "cls": "abs cta",
+    "fontSize": 13,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     10,
+     536,
+     100,
+     36
+    ],
+    "hitsCta": false
+   }
+  ]
+ },
+ "DLL_hotel_300x250_v1": {
+  "locatie": "DLL",
+  "doelgroep": "hotel",
+  "formaat": "300x250",
+  "w": 300,
+  "h": 250,
+  "tekst": {
+   "kop": "Zeker van je plek",
+   "sub": "Reserveer vooraf bij DLL Garage, overdekt in Eindhoven.",
+   "cta": "Reserveer nu"
+  },
+  "fonts": [
+   "400",
+   "700"
+  ],
+  "text": [
+   {
+    "text": "Zeker van je plek",
+    "cls": "t kop",
+    "fontSize": 26,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     20,
+     82,
+     260,
+     30
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "Reserveer vooraf bij DLL Garage, overdekt in Eindhoven.",
+    "cls": "sub",
+    "fontSize": 15,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     20,
+     120,
+     230,
+     41
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "Reserveer nu",
+    "cls": "abs cta",
+    "fontSize": 15,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     20,
+     189,
+     126,
+     35
+    ],
+    "hitsCta": false
+   }
+  ]
+ },
+ "DLL_hotel_500x500_v1": {
+  "locatie": "DLL",
+  "doelgroep": "hotel",
+  "formaat": "500x500",
+  "w": 500,
+  "h": 500,
+  "tekst": {
+   "kop": [
+    "Met de auto",
+    "naar je hotel?"
+   ],
+   "sub": "Zeker van je plek tijdens je verblijf.",
+   "naam": "DLL Garage, Eindhoven",
+   "cta": "Reserveer je plek"
+  },
+  "fonts": [
+   "400",
+   "700"
+  ],
+  "text": [
+   {
+    "text": "Met de auto",
+    "cls": "t kop",
+    "fontSize": 40,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     36,
+     172,
+     430,
+     45
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "naar je hotel?",
+    "cls": "t kop",
+    "fontSize": 40,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     36,
+     217,
+     430,
+     45
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "Zeker van je plek tijdens je verblijf.",
+    "cls": "sub",
+    "fontSize": 21,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     36,
+     278,
+     360,
+     28
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "DLL Garage, Eindhoven",
+    "cls": "t naam",
+    "fontSize": 21,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     36,
+     320,
+     430,
+     24
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "Reserveer je plek",
+    "cls": "abs cta",
+    "fontSize": 20,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     36,
+     408,
+     210,
+     48
+    ],
+    "hitsCta": false
+   }
+  ]
+ },
+ "DLL_restaurant_120x60_v1": {
+  "locatie": "DLL",
+  "doelgroep": "restaurant",
+  "formaat": "120x60",
+  "w": 120,
+  "h": 60,
+  "tekst": {
+   "naam": "DLL Garage",
+   "cta": "Bekijk"
+  },
+  "fonts": [
+   "700"
+  ],
+  "text": [
+   {
+    "text": "DLL Garage",
+    "cls": "abs t naam fit",
+    "fontSize": 12.5,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     46,
+     9,
+     69,
+     14
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "Bekijk",
+    "cls": "abs cta fit",
+    "fontSize": 11,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     46,
+     31,
+     45,
+     19
+    ],
+    "hitsCta": false
+   }
+  ]
+ },
+ "DLL_restaurant_468x60_v1": {
+  "locatie": "DLL",
+  "doelgroep": "restaurant",
+  "formaat": "468x60",
+  "w": 468,
+  "h": 60,
+  "tekst": {
+   "kop": "Parkeer in de buurt",
+   "sub": "DLL Garage, Eindhoven",
+   "cta": "Bekijk parkeren"
+  },
+  "fonts": [
+   "700"
+  ],
+  "text": [
+   {
+    "text": "Parkeer in de buurt",
+    "cls": "t kop",
+    "fontSize": 16,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     150,
+     11,
+     154,
+     18
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "DLL Garage, Eindhoven",
+    "cls": "t naam",
+    "fontSize": 14,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     150,
+     32,
+     154,
+     16
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "Bekijk parkeren",
+    "cls": "abs cta",
+    "fontSize": 14,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     327,
+     16,
+     129,
+     28
+    ],
+    "hitsCta": false
+   }
+  ]
+ },
+ "DLL_restaurant_728x90_v1": {
+  "locatie": "DLL",
+  "doelgroep": "restaurant",
+  "formaat": "728x90",
+  "w": 728,
+  "h": 90,
+  "tekst": {
+   "kop": "Avondje uit? Parkeer in de buurt.",
+   "sub": "Parkeren bij DLL Garage, Eindhoven",
+   "cta": "Bekijk parkeren"
+  },
+  "fonts": [
+   "700"
+  ],
+  "text": [
+   {
+    "text": "Avondje uit? Parkeer in de buurt.",
+    "cls": "t kop",
+    "fontSize": 20,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     204,
+     18,
+     311,
+     23
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "Parkeren bij DLL Garage, Eindhoven",
+    "cls": "t naam",
+    "fontSize": 16,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     204,
+     46,
+     311,
+     18
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "Bekijk parkeren",
+    "cls": "abs cta",
+    "fontSize": 16,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     558,
+     26,
+     152,
+     36
+    ],
+    "hitsCta": false
+   }
+  ]
+ },
+ "DLL_restaurant_120x600_v1": {
+  "locatie": "DLL",
+  "doelgroep": "restaurant",
+  "formaat": "120x600",
+  "w": 120,
+  "h": 600,
+  "tekst": {
+   "kop": [
+    "Avondje",
+    "uit?"
+   ],
+   "sub": [
+    "Parkeer in",
+    "de buurt bij"
+   ],
+   "naam": "DLL Garage",
+   "cta": "Bekijk parkeren"
+  },
+  "fonts": [
+   "400",
+   "700"
+  ],
+  "text": [
+   {
+    "text": "Avondje",
+    "cls": "t kop",
+    "fontSize": 19,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     12,
+     140,
+     96,
+     23
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "uit?",
+    "cls": "t kop",
+    "fontSize": 19,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     12,
+     163,
+     96,
+     23
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "Parkeer in",
+    "cls": "t sub",
+    "fontSize": 15,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     12,
+     219,
+     96,
+     20
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "de buurt bij",
+    "cls": "t sub",
+    "fontSize": 15,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     12,
+     238,
+     96,
+     20
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "DLL Garage",
+    "cls": "t naam fit",
+    "fontSize": 17,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     12,
+     262,
+     96,
+     20
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "Bekijk parkeren",
+    "cls": "abs cta",
+    "fontSize": 13,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     10,
+     521,
+     100,
+     51
+    ],
+    "hitsCta": false
+   }
+  ]
+ },
+ "DLL_restaurant_300x250_v1": {
+  "locatie": "DLL",
+  "doelgroep": "restaurant",
+  "formaat": "300x250",
+  "w": 300,
+  "h": 250,
+  "tekst": {
+   "kop": "Parkeer in de buurt",
+   "sub": "Uit eten in Eindhoven? Parkeer bij DLL Garage, zonder zoeken.",
+   "cta": "Bekijk parkeren"
+  },
+  "fonts": [
+   "400",
+   "700"
+  ],
+  "text": [
+   {
+    "text": "Parkeer in de buurt",
+    "cls": "t kop",
+    "fontSize": 26,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     20,
+     82,
+     260,
+     30
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "Uit eten in Eindhoven? Parkeer bij DLL Garage, zonder zoeken.",
+    "cls": "sub",
+    "fontSize": 15,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     20,
+     120,
+     230,
+     41
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "Bekijk parkeren",
+    "cls": "abs cta",
+    "fontSize": 15,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     20,
+     189,
+     145,
+     35
+    ],
+    "hitsCta": false
+   }
+  ]
+ },
+ "DLL_restaurant_500x500_v1": {
+  "locatie": "DLL",
+  "doelgroep": "restaurant",
+  "formaat": "500x500",
+  "w": 500,
+  "h": 500,
+  "tekst": {
+   "kop": [
+    "Avondje uit",
+    "in Eindhoven?"
+   ],
+   "sub": "Parkeer in de buurt, zonder zoeken.",
+   "naam": "DLL Garage, Eindhoven",
+   "cta": "Bekijk parkeren"
+  },
+  "fonts": [
+   "400",
+   "700"
+  ],
+  "text": [
+   {
+    "text": "Avondje uit",
+    "cls": "t kop",
+    "fontSize": 40,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     36,
+     172,
+     430,
+     45
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "in Eindhoven?",
+    "cls": "t kop",
+    "fontSize": 40,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     36,
+     217,
+     430,
+     45
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "Parkeer in de buurt, zonder zoeken.",
+    "cls": "sub",
+    "fontSize": 21,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     36,
+     278,
+     360,
+     28
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "DLL Garage, Eindhoven",
+    "cls": "t naam",
+    "fontSize": 21,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     36,
+     320,
+     430,
+     24
+    ],
+    "hitsCta": false
+   },
+   {
+    "text": "Bekijk parkeren",
+    "cls": "abs cta",
+    "fontSize": 20,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     36,
+     408,
+     194,
+     48
+    ],
+    "hitsCta": false
    }
   ]
  }

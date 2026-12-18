@@ -54,26 +54,26 @@ html,body{background:#fff}
 .logo{display:block}
 .t{white-space:nowrap;line-height:1.15}
 .kop{font-weight:700;color:${C.wit}}
-.sub{font-weight:400;color:${C.wit}}
-.naam{font-weight:700;color:${C.aqua}}
-.cta{display:inline-block;background:${C.aqua};color:${C.blauw};font-weight:700;white-space:nowrap;line-height:1}
+.sub{font-weight:400;color:${C.wit};text-wrap:balance}
+.naam{font-weight:700;color:${C.wit}}
+.cta{display:inline-block;background:${C.blauw};color:${C.wit};box-shadow:inset 0 0 0 2px ${C.wit};font-weight:700;white-space:nowrap;line-height:1}
 .abs{position:absolute}
 `;
 
 const fill = (s, loc) => {
   if (Array.isArray(s)) return s.map((x) => fill(x, loc));
-  return String(s).replace(/\{naam\}/g, loc.naam).replace(/\{stad\}/g, loc.stad).replace(/\{feit\}/g, loc.feit);
+  return String(s).replace(/\{naam\}/g, loc.naam.replace(/ /g, '\u00a0')).replace(/\{stad\}/g, loc.stad).replace(/\{feit\}/g, loc.feit);
 };
 
 // ---------- layouts per formaat ----------
-// Vaste plekken: logo links of boven, locatienaam in PY-Aqua, CTA rechts of onder in PY-Aqua met PY-Blauw tekst (4,8:1),
+// Vaste plekken: logo links of boven, locatienaam in PY-Aqua, CTA rechts of onder: witte tekst met witte rand op PY-Blauw (11,3:1). Alle tekst wit; PY-Aqua alleen voor lijnen en strip,
 // verloopstrip langs de onderrand.
 const L = {
   '120x60': (t) => `
     <div class="b" style="width:120px;height:60px">
       <div class="abs" style="left:7px;top:9px">${logo('beeldmerk', 38)}</div>
-      <div class="abs t naam" style="left:46px;top:9px;font-size:14px">${t.naam}</div>
-      <div class="abs cta" style="left:46px;top:31px;font-size:11px;padding:4px 6px;border-radius:3px">${t.cta}</div>
+      <div class="abs t naam fit" data-min="11" style="left:46px;top:9px;font-size:14px">${t.naam}</div>
+      <div class="abs cta fit" data-min="11" style="left:46px;top:31px;font-size:11px;padding:4px 6px;border-radius:3px">${t.cta}</div>
       <div class="strip" style="height:3px"></div>
     </div>`,
 
@@ -110,9 +110,9 @@ const L = {
         ${t.kop.map((r) => `<div class="t kop" style="font-size:19px;line-height:1.2">${r}</div>`).join('')}
         <div style="width:28px;height:3px;background:${C.aqua};margin:16px 0 14px"></div>
         ${t.sub.map((r) => `<div class="t sub" style="font-size:15px;line-height:1.3">${r}</div>`).join('')}
-        <div class="t naam" style="font-size:17px;margin-top:4px">${t.naam}</div>
+        <div class="t naam fit" data-min="12" style="font-size:17px;margin-top:4px">${t.naam}</div>
       </div>
-      <div class="abs cta" style="left:10px;right:10px;bottom:28px;text-align:center;font-size:14px;padding:10px 0;border-radius:4px">${t.cta}</div>
+      <div class="abs cta" style="left:10px;right:10px;bottom:28px;text-align:center;font-size:13px;line-height:1.2;white-space:normal;padding:10px 4px;border-radius:4px">${t.cta}</div>
       <div class="strip" style="height:6px"></div>
     </div>`,
 
@@ -146,6 +146,21 @@ function page(inner) {
   return `<!doctype html><html lang="nl"><head><meta charset="utf-8"><style>${CSS}</style></head><body>${inner}</body></html>`;
 }
 
+// Lange locatienamen (zoals DLL Garage) en knopteksten krimpen tot ze passen, nooit kleiner dan data-min.
+function fit() {
+  const root = document.querySelector('.b');
+  const rr = root.getBoundingClientRect();
+  for (const el of root.querySelectorAll('.fit')) {
+    const min = parseFloat(el.dataset.min);
+    let fs = parseFloat(getComputedStyle(el).fontSize);
+    const tooWide = () => el.scrollWidth > el.clientWidth + 0.5 || el.getBoundingClientRect().right > rr.right - 5;
+    while (tooWide() && fs > min) {
+      fs -= 0.5;
+      el.style.fontSize = fs + 'px';
+    }
+  }
+}
+
 // ---------- meten in de browser: lettergrootte, kleur, achtergrond, overloop ----------
 function measure() {
   const root = document.querySelector('.b');
@@ -170,6 +185,16 @@ function measure() {
       inside: r.left >= rb.left - 0.5 && r.top >= rb.top - 0.5 && r.right <= rb.right + 0.5 && r.bottom <= rb.bottom + 0.5,
       overflow: el.scrollWidth > el.clientWidth + 1,
       box: [Math.round(r.left - rb.left), Math.round(r.top - rb.top), Math.round(r.width), Math.round(r.height)],
+      // Tekst die de knop raakt (tekstbreedte via een Range, niet de blokbreedte).
+      hitsCta: (() => {
+        const c = root.querySelector('.cta');
+        if (!c || el === c) return false;
+        const rg = document.createRange();
+        rg.selectNodeContents(el);
+        const tr = rg.getBoundingClientRect();
+        const cr = c.getBoundingClientRect();
+        return tr.right > cr.left - 4 && tr.left < cr.right + 4 && tr.bottom > cr.top && tr.top < cr.bottom;
+      })(),
     });
   }
   return out;
@@ -198,6 +223,7 @@ async function main() {
         fs.writeFileSync(htmlPath, page(L[fmt](t)));
         await pageObj.goto(pathToFileURL(htmlPath).href);
         await pageObj.evaluate(() => document.fonts.ready);
+        await pageObj.evaluate(fit);
         await pageObj.waitForTimeout(50);
         const el = await pageObj.$('.b');
         await el.screenshot({path: path.join(DIR, 'renders/png', `${name}.png`)});

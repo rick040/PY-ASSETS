@@ -5,10 +5,10 @@ Eén basisontwerp in zes formaten (120 x 60, 468 x 60, 728 x 90, 120 x 600, 300 
 
 ## Huisstijl (alleen uit deze repo)
 
-* Kleuren uit `tokens.json` (handboek 1.3): vlak PY-Blauw `#1A3580`, locatienaam PY-Aqua `#32B9CD`, knop PY-Aqua met tekst in PY-Blauw (4,8:1); geen oranje, verloopstrip `py-tok-gradient-verloop` langs de onderrand.
+* Kleuren uit `tokens.json` (handboek 1.3): vlak PY-Blauw `#1A3580`, alle tekst wit (11,3:1), knop met witte rand en witte tekst. PY-Aqua `#32B9CD` alleen voor lijntjes en de verloopstrip `py-tok-gradient-verloop` langs de onderrand, nooit voor tekst. Geen oranje.
 * Logo's ongewijzigd uit `svg/atom/`: `py-atom-logo-horizontal-reverse` (liggend), `py-atom-logo-stacked-reverse` (staand, 120 x 600), `py-atom-logo-beeldmerk-reverse` (120 x 60), `py-atom-logo-beeldmerk-watermark` als achtergrondvorm.
 * Lettertype Ubuntu Bold (kop, locatie, knop) en Regular (subregel) uit `fonts/`.
-* Alleen blauw en lichtblauw (PY-Blauw, PY-Aqua) plus wit. Geen oranje, geen foto's, geen partnerlogo's.
+* Geen foto's, geen partnerlogo's.
 
 ## Bouwen
 
@@ -32,5 +32,7 @@ Alleen feiten met een bron (`bron_feit` in `banners.json`); zonder feit valt de 
 
 ## Status
 
-* v1 Hofplein hotel: klaar voor beoordeling.
-* Daarna: Hofplein restaurant, en hotel en restaurant voor Plantage, Cruquius, Evoluon en DLL Garage.
+* v1 klaar: Hofplein, Plantage, Cruquius, Evoluon en DLL Garage, elk voor hotel en restaurant, in zes formaten. Dat zijn 60 banners als PNG en JPG, en alle 60 staan in `check/checklist.md` op OK.
+* Contactvel per locatie en doelgroep: `contactvel_<Locatie>_<doelgroep>.png`.
+* Lange locatienamen breken nooit af. Op 120 x 60 krimpt de naam tot hij past, nooit kleiner dan 11 px (DLL Garage: 12,5 px).
+* Plantage en Evoluon hebben geen bijzin "overdekt" omdat daar geen bron voor is.
