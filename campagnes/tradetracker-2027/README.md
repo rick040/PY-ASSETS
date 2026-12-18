@@ -5,10 +5,10 @@ Eén basisontwerp in zes formaten (120 x 60, 468 x 60, 728 x 90, 120 x 600, 300 
 
 ## Huisstijl (alleen uit deze repo)
 
-* Kleuren uit `tokens.json` (handboek 1.3): vlak PY-Blauw `#1A3580`, locatienaam PY-Aqua `#32B9CD`, knop PY-Oranje `#F08300` met tekst in PY-Zwart `#1D1D1B` (6,4:1; PY-Blauw op oranje haalt maar 4,26:1), verloopstrip `py-tok-gradient-verloop` langs de onderrand.
+* Kleuren uit `tokens.json` (handboek 1.3): vlak PY-Blauw `#1A3580`, locatienaam PY-Aqua `#32B9CD`, knop PY-Aqua met tekst in PY-Blauw (4,8:1); geen oranje, verloopstrip `py-tok-gradient-verloop` langs de onderrand.
 * Logo's ongewijzigd uit `svg/atom/`: `py-atom-logo-horizontal-reverse` (liggend), `py-atom-logo-stacked-reverse` (staand, 120 x 600), `py-atom-logo-beeldmerk-reverse` (120 x 60), `py-atom-logo-beeldmerk-watermark` als achtergrondvorm.
 * Lettertype Ubuntu Bold (kop, locatie, knop) en Regular (subregel) uit `fonts/`.
-* Geen foto's, geen partnerlogo's, geen andere kleuren.
+* Alleen blauw en lichtblauw (PY-Blauw, PY-Aqua) plus wit. Geen oranje, geen foto's, geen partnerlogo's.
 
 ## Bouwen
 

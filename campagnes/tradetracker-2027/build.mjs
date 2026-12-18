@@ -21,9 +21,7 @@ const data = JSON.parse(fs.readFileSync(path.join(DIR, 'banners.json'), 'utf8'))
 const C = {
   blauw: tokens.colors['py-tok-color-blauw'].hex, // #1A3580
   aqua: tokens.colors['py-tok-color-aqua'].hex, // #32B9CD
-  oranje: tokens.colors['py-tok-color-oranje'].hex, // #F08300
   wit: tokens.colors['py-tok-color-wit'].hex, // #FFFFFF
-  zwart: tokens.colors['py-tok-color-zwart'].hex, // #1D1D1B, knoptekst: 6,4:1 op oranje (blauw haalt 4,26:1)
 };
 const STOPS = tokens.gradients['py-tok-gradient-verloop'].stops;
 const VERLOOP = `linear-gradient(90deg, ${STOPS.map((s) => `${s.hex} ${Math.round(s.offset * 100)}%`).join(', ')})`;
@@ -58,7 +56,7 @@ html,body{background:#fff}
 .kop{font-weight:700;color:${C.wit}}
 .sub{font-weight:400;color:${C.wit}}
 .naam{font-weight:700;color:${C.aqua}}
-.cta{display:inline-block;background:${C.oranje};color:${C.zwart};font-weight:700;white-space:nowrap;line-height:1}
+.cta{display:inline-block;background:${C.aqua};color:${C.blauw};font-weight:700;white-space:nowrap;line-height:1}
 .abs{position:absolute}
 `;
 
@@ -68,7 +66,7 @@ const fill = (s, loc) => {
 };
 
 // ---------- layouts per formaat ----------
-// Vaste plekken: logo links of boven, locatienaam in PY-Aqua, CTA rechts of onder in PY-Oranje,
+// Vaste plekken: logo links of boven, locatienaam in PY-Aqua, CTA rechts of onder in PY-Aqua met PY-Blauw tekst (4,8:1),
 // verloopstrip langs de onderrand.
 const L = {
   '120x60': (t) => `
