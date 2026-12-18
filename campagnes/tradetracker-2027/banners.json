@@ -1,0 +1,22 @@
+{
+  "_uitleg": "Data voor de TradeTracker-banners. {naam}, {stad} en {feit} worden per locatie ingevuld. Alleen feiten uit een bron gebruiken; feit leeg laten als er geen bevestigd feit is.",
+  "locaties": {
+    "Hofplein": {"naam": "Hofplein", "stad": "Rotterdam", "feit": "overdekt", "bron_feit": "Notion kennisbank: overdekte locaties (Hofplein)"},
+    "Plantage": {"naam": "Plantage", "stad": "Amsterdam", "feit": "", "bron_feit": ""},
+    "Cruquius": {"naam": "Cruquius", "stad": "Amsterdam", "feit": "overdekt", "bron_feit": "Notion kennisbank: overdekte locaties (Cruquius)"},
+    "Evoluon": {"naam": "Evoluon", "stad": "Eindhoven", "feit": "", "bron_feit": ""},
+    "DLL": {"naam": "DLL Garage", "stad": "Eindhoven", "feit": "overdekt", "bron_feit": "Notion kennisbank: overdekte locaties (DLL garage)"}
+  },
+  "doelgroepen": {
+    "hotel": {
+      "120x60":  {"naam": "{naam}", "cta": "Reserveer"},
+      "468x60":  {"kop": "Zeker van je parkeerplek", "sub": "{naam}, {stad}", "cta": "Reserveer nu"},
+      "728x90":  {"kop": "Zeker van je plek tijdens je verblijf", "sub": "Parkeren bij {naam}, {stad}", "cta": "Reserveer nu"},
+      "120x600": {"kop": ["Met de", "auto naar", "je hotel?"], "sub": ["Zeker van", "je plek bij"], "naam": "{naam}", "cta": "Reserveer nu"},
+      "300x250": {"kop": "Zeker van je plek", "sub": "Reserveer vooraf bij {naam}, {feit} in {stad}.", "sub_zonder_feit": "Reserveer vooraf bij {naam} in {stad}.", "cta": "Reserveer nu"},
+      "500x500": {"kop": ["Met de auto", "naar je hotel?"], "sub": "Zeker van je plek tijdens je verblijf.", "naam": "{naam}, {stad}", "cta": "Reserveer je plek"}
+    }
+  },
+  "formaten": ["120x60", "468x60", "728x90", "120x600", "300x250", "500x500"],
+  "versie": "v1"
+}

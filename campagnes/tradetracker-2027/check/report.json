@@ -1,0 +1,463 @@
+{
+ "Hofplein_hotel_120x60_v1": {
+  "locatie": "Hofplein",
+  "doelgroep": "hotel",
+  "formaat": "120x60",
+  "w": 120,
+  "h": 60,
+  "tekst": {
+   "naam": "Hofplein",
+   "cta": "Reserveer"
+  },
+  "fonts": [
+   "700"
+  ],
+  "text": [
+   {
+    "text": "Hofplein",
+    "cls": "abs t naam",
+    "fontSize": 14,
+    "color": "rgb(50, 185, 205)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     46,
+     9,
+     58,
+     16
+    ]
+   },
+   {
+    "text": "Reserveer",
+    "cls": "abs cta",
+    "fontSize": 11,
+    "color": "rgb(29, 29, 27)",
+    "bg": "rgb(240, 131, 0)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     46,
+     31,
+     66,
+     19
+    ]
+   }
+  ]
+ },
+ "Hofplein_hotel_468x60_v1": {
+  "locatie": "Hofplein",
+  "doelgroep": "hotel",
+  "formaat": "468x60",
+  "w": 468,
+  "h": 60,
+  "tekst": {
+   "kop": "Zeker van je parkeerplek",
+   "sub": "Hofplein, Rotterdam",
+   "cta": "Reserveer nu"
+  },
+  "fonts": [
+   "700"
+  ],
+  "text": [
+   {
+    "text": "Zeker van je parkeerplek",
+    "cls": "t kop",
+    "fontSize": 16,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     150,
+     11,
+     189,
+     18
+    ]
+   },
+   {
+    "text": "Hofplein, Rotterdam",
+    "cls": "t naam",
+    "fontSize": 14,
+    "color": "rgb(50, 185, 205)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     150,
+     32,
+     189,
+     16
+    ]
+   },
+   {
+    "text": "Reserveer nu",
+    "cls": "abs cta",
+    "fontSize": 14,
+    "color": "rgb(29, 29, 27)",
+    "bg": "rgb(240, 131, 0)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     344,
+     16,
+     112,
+     28
+    ]
+   }
+  ]
+ },
+ "Hofplein_hotel_728x90_v1": {
+  "locatie": "Hofplein",
+  "doelgroep": "hotel",
+  "formaat": "728x90",
+  "w": 728,
+  "h": 90,
+  "tekst": {
+   "kop": "Zeker van je plek tijdens je verblijf",
+   "sub": "Parkeren bij Hofplein, Rotterdam",
+   "cta": "Reserveer nu"
+  },
+  "fonts": [
+   "700"
+  ],
+  "text": [
+   {
+    "text": "Zeker van je plek tijdens je verblijf",
+    "cls": "t kop",
+    "fontSize": 20,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     204,
+     18,
+     329,
+     23
+    ]
+   },
+   {
+    "text": "Parkeren bij Hofplein, Rotterdam",
+    "cls": "t naam",
+    "fontSize": 16,
+    "color": "rgb(50, 185, 205)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     204,
+     46,
+     329,
+     18
+    ]
+   },
+   {
+    "text": "Reserveer nu",
+    "cls": "abs cta",
+    "fontSize": 16,
+    "color": "rgb(29, 29, 27)",
+    "bg": "rgb(240, 131, 0)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     577,
+     26,
+     133,
+     36
+    ]
+   }
+  ]
+ },
+ "Hofplein_hotel_120x600_v1": {
+  "locatie": "Hofplein",
+  "doelgroep": "hotel",
+  "formaat": "120x600",
+  "w": 120,
+  "h": 600,
+  "tekst": {
+   "kop": [
+    "Met de",
+    "auto naar",
+    "je hotel?"
+   ],
+   "sub": [
+    "Zeker van",
+    "je plek bij"
+   ],
+   "naam": "Hofplein",
+   "cta": "Reserveer nu"
+  },
+  "fonts": [
+   "400",
+   "700"
+  ],
+  "text": [
+   {
+    "text": "Met de",
+    "cls": "t kop",
+    "fontSize": 19,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     12,
+     140,
+     96,
+     23
+    ]
+   },
+   {
+    "text": "auto naar",
+    "cls": "t kop",
+    "fontSize": 19,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     12,
+     163,
+     96,
+     23
+    ]
+   },
+   {
+    "text": "je hotel?",
+    "cls": "t kop",
+    "fontSize": 19,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     12,
+     186,
+     96,
+     23
+    ]
+   },
+   {
+    "text": "Zeker van",
+    "cls": "t sub",
+    "fontSize": 15,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     12,
+     241,
+     96,
+     20
+    ]
+   },
+   {
+    "text": "je plek bij",
+    "cls": "t sub",
+    "fontSize": 15,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     12,
+     261,
+     96,
+     20
+    ]
+   },
+   {
+    "text": "Hofplein",
+    "cls": "t naam",
+    "fontSize": 17,
+    "color": "rgb(50, 185, 205)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     12,
+     284,
+     96,
+     20
+    ]
+   },
+   {
+    "text": "Reserveer nu",
+    "cls": "abs cta",
+    "fontSize": 14,
+    "color": "rgb(29, 29, 27)",
+    "bg": "rgb(240, 131, 0)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     10,
+     538,
+     100,
+     34
+    ]
+   }
+  ]
+ },
+ "Hofplein_hotel_300x250_v1": {
+  "locatie": "Hofplein",
+  "doelgroep": "hotel",
+  "formaat": "300x250",
+  "w": 300,
+  "h": 250,
+  "tekst": {
+   "kop": "Zeker van je plek",
+   "sub": "Reserveer vooraf bij Hofplein, overdekt in Rotterdam.",
+   "cta": "Reserveer nu"
+  },
+  "fonts": [
+   "400",
+   "700"
+  ],
+  "text": [
+   {
+    "text": "Zeker van je plek",
+    "cls": "t kop",
+    "fontSize": 26,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     20,
+     82,
+     260,
+     30
+    ]
+   },
+   {
+    "text": "Reserveer vooraf bij Hofplein, overdekt in Rotterdam.",
+    "cls": "sub",
+    "fontSize": 15,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     20,
+     120,
+     230,
+     41
+    ]
+   },
+   {
+    "text": "Reserveer nu",
+    "cls": "abs cta",
+    "fontSize": 15,
+    "color": "rgb(29, 29, 27)",
+    "bg": "rgb(240, 131, 0)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     20,
+     189,
+     126,
+     35
+    ]
+   }
+  ]
+ },
+ "Hofplein_hotel_500x500_v1": {
+  "locatie": "Hofplein",
+  "doelgroep": "hotel",
+  "formaat": "500x500",
+  "w": 500,
+  "h": 500,
+  "tekst": {
+   "kop": [
+    "Met de auto",
+    "naar je hotel?"
+   ],
+   "sub": "Zeker van je plek tijdens je verblijf.",
+   "naam": "Hofplein, Rotterdam",
+   "cta": "Reserveer je plek"
+  },
+  "fonts": [
+   "400",
+   "700"
+  ],
+  "text": [
+   {
+    "text": "Met de auto",
+    "cls": "t kop",
+    "fontSize": 40,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     36,
+     172,
+     430,
+     45
+    ]
+   },
+   {
+    "text": "naar je hotel?",
+    "cls": "t kop",
+    "fontSize": 40,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     36,
+     217,
+     430,
+     45
+    ]
+   },
+   {
+    "text": "Zeker van je plek tijdens je verblijf.",
+    "cls": "sub",
+    "fontSize": 21,
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     36,
+     278,
+     360,
+     28
+    ]
+   },
+   {
+    "text": "Hofplein, Rotterdam",
+    "cls": "t naam",
+    "fontSize": 21,
+    "color": "rgb(50, 185, 205)",
+    "bg": "rgb(26, 53, 128)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     36,
+     320,
+     430,
+     24
+    ]
+   },
+   {
+    "text": "Reserveer je plek",
+    "cls": "abs cta",
+    "fontSize": 20,
+    "color": "rgb(29, 29, 27)",
+    "bg": "rgb(240, 131, 0)",
+    "inside": true,
+    "overflow": false,
+    "box": [
+     36,
+     408,
+     210,
+     48
+    ]
+   }
+  ]
+ }
+}
