@@ -8,6 +8,7 @@ ticket button of the inrijzuil. The pictograms (hand on button, chevron, ticket)
 
 Variants:
   beeld-tekst   pictogram row, "Druk op knop" bold and "Press button" italic, arrow
+  beeld-klein   pictogram row, one small line "Druk op knop voor parkeerticket" (3.6 mm), arrow
   beeld         pictogram row and arrow only, no text
 
 Output (drukwerk/terminalsticker-druk-op-knop/), per variant:
@@ -15,7 +16,7 @@ Output (drukwerk/terminalsticker-druk-op-knop/), per variant:
   parkingyou-terminalsticker-druk-op-knop-<variant>.pdf           print file: DeviceCMYK token blue, Ubuntu embedded,
                                                                   TrimBox and BleedBox, cut line as spot CutContour
   parkingyou-terminalsticker-druk-op-knop-<variant>-preview.png   RGB preview (magenta line = cut line, does not print)
-plus parkingyou-terminalsticker-druk-op-knop-varianten.png (both variants at the same scale).
+plus parkingyou-terminalsticker-druk-op-knop-varianten.png (all variants at the same scale).
 
 Usage: python3 -I tools/build_sticker_druk_op_knop.py
 Needs: reportlab, cairosvg, pymupdf, fonttools, Pillow, the Ubuntu fonts from fonts/ installed (~/.fonts plus fc-cache).
@@ -50,12 +51,15 @@ ARROW = [(1.455, 4.605), (3.872, 6.279), (6.279, 4.605), (5.818, 3.674), (4.474,
          (3.258, 4.435), (1.915, 3.674)]
 
 FACES = {"bold": ("Ubuntu-Bold.ttf", "Ubuntu", ' font-weight="bold"'),
+         "regular": ("Ubuntu-Regular.ttf", "Ubuntu", ""),
          "italic": ("Ubuntu-MediumItalic.ttf", "Ubuntu Medium", ' font-style="italic"')}
 
 # variant: text lines (variable, face, size, text, baseline from trim top), disc top, trim height. Pictogram row: y 4.5 to 19.5.
 VARIANTS = {
     "beeld-tekst": {"lines": [("text-nl", "bold", 6.0, "Druk op knop", 28.6), ("text-en", "italic", 4.4, "Press button", 34.0)],
                     "disc_y": 37.2, "h": 47.9},
+    "beeld-klein": {"lines": [("text-nl", [("bold", "Druk op knop"), ("regular", " voor parkeerticket")], 3.6, None, 26.6)],
+                    "disc_y": 29.6, "h": 40.3},
     "beeld": {"lines": [], "disc_y": 25.0, "h": 35.7},
 }
 
@@ -108,7 +112,13 @@ def width(face, size, s):
 def layout(v):
     spec = VARIANTS[v]
     cx = BLEED + W_TRIM / 2
-    lines = [(var, f, sz, t, round(cx - width(f, sz, t) / 2, 3), BLEED + y, BLUE) for var, f, sz, t, y in spec["lines"]]
+    lines = []
+    for var, f, sz, t, y in spec["lines"]:
+        segs = f if isinstance(f, list) else [(f, t)]   # a line may mix faces: [(face, text), ...]
+        x = cx - sum(width(a, sz, b) for a, b in segs) / 2
+        for i, (a, b) in enumerate(segs):
+            lines.append((var if len(segs) == 1 else f"{var}-{i + 1}", a, sz, b, round(x, 3), BLEED + y, BLUE))
+            x += width(a, sz, b)
     lines.append(("ticket-p", "bold", P_SIZE, "P", cx - 38.5 / 2 + P_POS[0], BLEED + 4.5 + P_POS[1], WHITE))
     return {"w": W_TRIM, "h": spec["h"], "lines": lines, "groups": groups(cx),
             "disc": (round(cx - DISC / 2, 3), BLEED + spec["disc_y"])}
